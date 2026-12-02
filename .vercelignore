@@ -1,0 +1,3 @@
+# Only the study-guide folder is the website; skip the source slides and media.
+*.pptx
+*.gif

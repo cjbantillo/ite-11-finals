@@ -74,235 +74,383 @@
 <!-- 3 -->
 <section class="sec" id="solve">
   <h2><span class="no">3</span>How to solve it</h2>
-  <p class="prose">This section covers every kind of problem in the Topic 7 slides. We start with graphing: lines through a point and circles. Then we move on to functions: deciding whether something is a function  evaluating functions (including piecewise ones)  finding the domain  combining functions  and finally inverse functions.</p>
-  <p class="prose">Most of these come down to one or two ideas used carefully. The worked solutions point out where people usually slip up.</p>
-  <div class="method-index"><a href="#m-lines">Lines</a><a href="#m-circles">Circles</a><a href="#m-func">Is it a function?</a><a href="#m-eval">Evaluating &amp; piecewise</a><a href="#m-domain">Domain</a><a href="#m-comb">Combining functions</a><a href="#m-inv">Inverse functions</a></div>
+  <div class="focus"><b>Main focus of the slides</b>Part 1 is about <b>graphing</b>: plot points from a table of values, find intercepts, graph lines using slope, and write circles. Part 2 is about <b>functions</b>: deciding if something is a function, function notation, piecewise functions, and the domain. Part 3 <b>graphs functions</b> (including piecewise ones), <b>combines</b> them (sum, difference, product, quotient, composition), and finds <b>inverses</b>. Almost every slide does the same thing: <b>plug values in</b> and simplify carefully.</div>
+  <p class="prose">This section follows the three Topic 7 slide decks in order, with the slides' own examples and steps. Try each part, then click <b>Show Solution</b>.</p>
+  <div class="flow"><span>Part 1: Graphing, lines, circles</span><i>→</i><span>Part 2: Functions, notation, domain</span><i>→</i><span>Part 3: Graphing functions, combining, inverses</span></div>
+  <div class="method-index"><a href="#m-graph">Graphing with a table</a><a href="#m-int">Intercepts</a><a href="#m-lines">Lines</a><a href="#m-circles">Circles</a><a href="#m-func">Is it a function?</a><a href="#m-eval">Function notation</a><a href="#m-domain">Domain</a><a href="#m-gfunc">Graphing functions</a><a href="#m-comb">Combining functions</a><a href="#m-inv">Inverse functions</a></div>
   <div class="notes-bar"><button type="button">Show All Solutions</button><button type="button">Hide All Solutions</button></div>
 
-  <!-- ============ Lines ============ -->
-  <h3 class="mh" id="m-lines">Parallel and Perpendicular Lines</h3>
-  <p class="prose">When a line is written as $y = mx + b$  the number $m$ is its <b>slope</b>. Two lines are <b>parallel</b> if they have the same slope. Two lines are <b>perpendicular</b> if their slopes are negative reciprocals of each other: flip the fraction and change the sign. Once we know the slope $m$ and a point $(x_1  y_1)$  the line is</p>
-  <p class="prose">$$y = y_1 + m(x - x_1)$$</p>
-  <p class="caution">You can only read the slope off the equation AFTER it's solved for $y$. The 3 in $10y + 3x = -2$ is NOT the slope.</p>
+  <!-- ============ Graphing with a table ============ -->
+  <h3 class="mh" id="m-graph">The Cartesian Plane and Graphing with a Table <span class="slide-ref">Part 1</span></h3>
+  <p class="prose">A point is written $(x, y)$: go $x$ left or right, then $y$ up or down. The axes divide the plane into four <b>quadrants</b>. Quadrant I has $x \gt 0, y \gt 0$; Quadrant II has $x \lt 0, y \gt 0$; Quadrant III has $x \lt 0, y \lt 0$; Quadrant IV has $x \gt 0, y \lt 0$.</p>
+  <p class="prose">To <b>sketch the graph</b> of an equation, the slides build a table: pick some $x$ values, plug each into the equation to get $y$, plot the points, and connect them with a smooth curve.</p>
 
   <div class="pex">
-    <p class="pex-title"><b>Example 1</b> Find the equation of the line through $(8  2)$ that is</p>
+    <p class="pex-title"><b>Example 1</b> Sketch the graph of $y = (x - 1)^2 - 4$.</p>
+    <details class="sol"><summary><span class="pl">a</span> $y = (x - 1)^2 - 4$ <span class="tog"></span></summary><div class="sol-body">
+      <p>Pick $x$ values on both sides of the middle and plug each one in. For example, at $x = -2$: $y = (-2 - 1)^2 - 4 = 9 - 4 = 5$.</p>
+      <table class="vt"><tr><th>x</th><td>−2</td><td>−1</td><td>0</td><td>1</td><td>2</td><td>3</td><td>4</td></tr><tr><th>y</th><td>5</td><td>0</td><td>−3</td><td>−4</td><td>−3</td><td>0</td><td>5</td></tr></table>
+      <p>Plot the seven points and connect them. The graph is a U-shaped parabola, lowest at $(1, -4)$, and symmetric on both sides of $x = 1$.</p>
+      <p class="final-ans">A parabola through $(-2, 5)$, $(-1, 0)$, $(0, -3)$, $(1, -4)$, $(2, -3)$, $(3, 0)$, $(4, 5)$</p>
+    </div></details>
+  </div>
+
+  <!-- ============ Intercepts ============ -->
+  <h3 class="mh" id="m-int">Intercepts <span class="slide-ref">Part 1</span></h3>
+  <p class="prose">The <b>intercepts</b> are where the graph crosses the axes.</p>
+  <ul class="notes-list">
+    <li><b>y-intercept:</b> set $x = 0$ and solve for $y$. The point is $(0, y)$.</li>
+    <li><b>x-intercept(s):</b> set $y = 0$ and solve for $x$. The points are $(x, 0)$. This is usually a Topic 5 equation.</li>
+  </ul>
+
+  <div class="pex">
+    <p class="pex-title"><b>Example 2</b> Find the intercepts of each equation.</p>
+    <ol class="pex-list"><li>$y = x^2 + x - 6$</li><li>$y = (x + 1)^2$</li></ol>
+    <details class="sol"><summary><span class="pl">a</span> $y = x^2 + x - 6$ <span class="tog"></span></summary><div class="sol-body">
+      <p>y-intercept: $y = 0^2 + 0 - 6 = -6$, so $(0, -6)$.</p>
+      <p>x-intercepts: set $y = 0$ and factor.</p>
+      $$0 &= x^2 + x - 6 \\ 0 &= (x + 3)(x - 2) \quad\Rightarrow\quad x = -3, \ x = 2$$
+      <p class="final-ans">y-intercept $(0, -6)$; x-intercepts $(-3, 0)$ and $(2, 0)$</p>
+    </div></details>
+    <details class="sol"><summary><span class="pl">b</span> $y = (x + 1)^2$ <span class="tog"></span></summary><div class="sol-body">
+      <p>y-intercept: $y = (0 + 1)^2 = 1$, so $(0, 1)$.</p>
+      <p>x-intercept: $0 = (x + 1)^2$ gives $x + 1 = 0$, so $x = -1$. Only one, because it's a double root.</p>
+      <p class="final-ans">y-intercept $(0, 1)$; x-intercept $(-1, 0)$</p>
+    </div></details>
+  </div>
+
+  <!-- ============ Lines ============ -->
+  <h3 class="mh" id="m-lines">Lines <span class="slide-ref">Part 1</span></h3>
+  <p class="prose">The standard form of a line is $Ax + By = C$. The <b>slope</b> of the line through $(x_1, y_1)$ and $(x_2, y_2)$ is</p>
+  <p class="prose">$$m = \frac{y_2 - y_1}{x_2 - x_1} = \frac{\text{rise}}{\text{run}}$$</p>
+  <p class="prose">The <b>point-slope form</b> is $y = y_1 + m(x - x_1)$, and the <b>slope-intercept form</b> is $y = mx + b$ (slope $m$, y-intercept $(0, b)$).</p>
+  <p class="prose"><b>To graph a line</b> the slides: (1) solve for $y$, (2) plot the y-intercept, (3) write the slope as rise over run and use it to get a second point, (4) draw the line through the two points.</p>
+  <p class="prose"><b>Parallel</b> lines have the same slope, $m_1 = m_2$. <b>Perpendicular</b> lines have $m_1 m_2 = -1$, so $m_2 = -\frac{1}{m_1}$ (flip the fraction and change the sign).</p>
+
+  <div class="pex">
+    <p class="pex-title"><b>Example 3</b> Graph each line.</p>
+    <ol class="pex-list"><li>$2y - 6x = -2$</li><li>$3y + 4x = 6$</li></ol>
+    <details class="sol"><summary><span class="pl">a</span> $2y - 6x = -2$ <span class="tog"></span></summary><div class="sol-body">
+      <p>Solve for $y$.</p>
+      $$2y &= 6x - 2 \\ y &= 3x - 1$$
+      <p>The y-intercept is $(0, -1)$. The slope is $m = 3 = \frac{3}{1}$: rise 3, run 1. From $(0, -1)$ go up 3 and right 1 to get $(1, 2)$. Draw the line through $(0, -1)$ and $(1, 2)$.</p>
+      <p class="final-ans">$y = 3x - 1$, through $(0, -1)$ and $(1, 2)$</p>
+    </div></details>
+    <details class="sol"><summary><span class="pl">b</span> $3y + 4x = 6$ <span class="tog"></span></summary><div class="sol-body">
+      $$3y &= -4x + 6 \\ y &= -\frac{4}{3}x + 2$$
+      <p>The y-intercept is $(0, 2)$. The slope $-\frac{4}{3}$ means rise $-4$ (down 4), run 3 (right 3). From $(0, 2)$ that gives $(3, -2)$.</p>
+      <p class="final-ans">$y = -\frac{4}{3}x + 2$, through $(0, 2)$ and $(3, -2)$</p>
+    </div></details>
+  </div>
+
+  <div class="pex">
+    <p class="pex-title"><b>Example 4</b> Find the equation of the line through $(8, 2)$ that is</p>
     <ol class="pex-list"><li>parallel to $10y + 3x = -2$</li><li>perpendicular to $10y + 3x = -2$</li></ol>
-    <details class="sol"><summary><span class="pl">a</span> parallel to $10y + 3x = -2$ <span class="tog"></span></summary><div class="sol-body">
-      <p>First we need the slope of the given line  so solve it for $y$.</p>
+    <details class="sol"><summary><span class="pl">a</span> parallel <span class="tog"></span></summary><div class="sol-body">
+      <p>First we need the slope of the given line, so solve it for $y$.</p>
       $$10y &= -3x - 2 \\ y &= -\frac{3}{10}x - \frac{1}{5}$$
-      <p>So the slope is $-\frac{3}{10}$. A parallel line has the same slope. Now use the point $(8  2)$.</p>
+      <p>Its slope is $-\frac{3}{10}$. A parallel line has the same slope. Use the point-slope form with $(8, 2)$.</p>
       $$y &= 2 - \frac{3}{10}(x - 8) \\ &= 2 - \frac{3}{10}x + \frac{24}{10} \\ &= -\frac{3}{10}x + \frac{22}{5}$$
       <p class="final-ans">$y = -\frac{3}{10}x + \frac{22}{5}$</p>
     </div></details>
-    <details class="sol"><summary><span class="pl">b</span> perpendicular to $10y + 3x = -2$ <span class="tog"></span></summary><div class="sol-body">
-      <p>From part (a)  the given line has slope $-\frac{3}{10}$. For a perpendicular line  flip the fraction and change the sign.</p>
-      $$m = \frac{10}{3}$$
-      <p>Now use the point $(8  2)$ again and simplify.</p>
+    <details class="sol"><summary><span class="pl">b</span> perpendicular <span class="tog"></span></summary><div class="sol-body">
+      <p>The perpendicular slope is $m_2 = -\frac{1}{-3/10} = \frac{10}{3}$.</p>
       $$y &= 2 + \frac{10}{3}(x - 8) \\ &= 2 + \frac{10}{3}x - \frac{80}{3} \\ &= \frac{10}{3}x - \frac{74}{3}$$
       <p class="final-ans">$y = \frac{10}{3}x - \frac{74}{3}$</p>
     </div></details>
   </div>
 
   <!-- ============ Circles ============ -->
-  <h3 class="mh" id="m-circles">Circles</h3>
-  <p class="prose">The <b>standard form</b> of a circle with center $(h  k)$ and radius $r$ is</p>
+  <h3 class="mh" id="m-circles">Circles <span class="slide-ref">Part 1</span></h3>
+  <p class="prose">The slides get the circle from the <b>distance formula</b>, $d = \sqrt{(x_2 - x_1)^2 + (y_2 - y_1)^2}$. Every point $(x, y)$ on a circle is the same distance $r$ from the center $(h, k)$. Squaring both sides gives the <b>standard form</b>:</p>
   <p class="prose">$$(x - h)^2 + (y - k)^2 = r^2$$</p>
-  <p class="prose">Notice the minus signs in the formula. That means the center's numbers have the <b>opposite</b> signs of what you see in the parentheses: $(x + 4)^2$ means $h = -4$. And the number on the right is $r^2$  so take its square root to get the radius.</p>
-  <p class="prose">If the equation isn't in standard form  we put it there by <b>completing the square</b> on the $x$ terms and on the $y$ terms  just like in Topic 5.</p>
+  <p class="prose">The center's numbers have the <b>opposite</b> signs of what's in the parentheses: $(x + 4)^2$ means $h = -4$. The right side is $r^2$, so take its square root to get the radius.</p>
+  <p class="prose">If the equation isn't in standard form, the slides use three steps: <b>(1)</b> group the $x$ terms and the $y$ terms and move the constant to the other side; <b>(2)</b> complete the square on $x$ and on $y$, adding the same numbers to both sides; <b>(3)</b> read off the center and radius.</p>
 
   <div class="pex">
-    <p class="pex-title"><b>Example 2</b> Find the center and radius of each circle.</p>
-    <ol class="pex-list"><li>$x^2 + y^2 = 1$</li><li>$(x - 1)^2 + (y + 4)^2 = 16$</li><li>$x^2 + y^2 + 8x + 7 = 0$</li></ol>
-    <details class="sol"><summary><span class="pl">a</span> $x^2 + y^2 = 1$ <span class="tog"></span></summary><div class="sol-body">
-      <p>Here $x$ and $y$ are squared by themselves  with nothing subtracted. The only way that fits the formula is $h = 0$ and $k = 0$.</p>
-      $$\text{center} = (0  0)  \qquad \text{radius} = \sqrt{1} = 1$$
-      <p>A circle centered at the origin with radius 1 is called the <b>unit circle</b>.</p>
-      <p class="final-ans">center $(0  0)$  radius $1$</p>
+    <p class="pex-title"><b>Example 5</b> Circles.</p>
+    <ol class="pex-list"><li>Write the equation of the circle with radius 8 and center $(-4, 7)$.</li><li>Find the center and radius of $x^2 + y^2 = 1$.</li><li>Find the center and radius of $x^2 + (y - 3)^2 = 4$.</li><li>Find the center and radius of $(x - 1)^2 + (y + 4)^2 = 16$.</li><li>Find the center and radius of $x^2 + y^2 + 8x + 7 = 0$.</li><li>Find the center and radius of $x^2 + y^2 - 3x + 10y - 1 = 0$.</li></ol>
+    <details class="sol"><summary><span class="pl">a</span> radius 8, center $(-4, 7)$ <span class="tog"></span></summary><div class="sol-body">
+      <p>Plug $h = -4$, $k = 7$, $r = 8$ into the standard form.</p>
+      $$(x - (-4))^2 + (y - 7)^2 &= 8^2 \\ (x + 4)^2 + (y - 7)^2 &= 64$$
+      <p class="final-ans">$(x + 4)^2 + (y - 7)^2 = 64$</p>
     </div></details>
-    <details class="sol"><summary><span class="pl">b</span> $(x - 1)^2 + (y + 4)^2 = 16$ <span class="tog"></span></summary><div class="sol-body">
-      <p>This one is already in standard form. $(x - 1)$ gives $h = 1$. For the $y$ part  write $y + 4$ as $y - (-4)$  so $k = -4$.</p>
-      $$\text{center} = (1  -4)  \qquad \text{radius} = \sqrt{16} = 4$$
-      <p class="final-ans">center $(1  -4)$  radius $4$</p>
+    <details class="sol"><summary><span class="pl">b</span> $x^2 + y^2 = 1$ <span class="tog"></span></summary><div class="sol-body">
+      <p>Nothing is subtracted from $x$ or $y$, so $h = 0$ and $k = 0$. The radius is $\sqrt{1} = 1$. This is the <b>unit circle</b>.</p>
+      <p class="final-ans">center $(0, 0)$, radius $1$</p>
     </div></details>
-    <details class="sol"><summary><span class="pl">c</span> $x^2 + y^2 + 8x + 7 = 0$ <span class="tog"></span></summary><div class="sol-body">
-      <p><b>Step 1:</b> Group the $x$ terms together and the $y$ terms together  and move the constant to the other side by itself.</p>
+    <details class="sol"><summary><span class="pl">c</span> $x^2 + (y - 3)^2 = 4$ <span class="tog"></span></summary><div class="sol-body">
+      <p>$h = 0$, $k = 3$, $r = \sqrt{4} = 2$.</p>
+      <p class="final-ans">center $(0, 3)$, radius $2$</p>
+    </div></details>
+    <details class="sol"><summary><span class="pl">d</span> $(x - 1)^2 + (y + 4)^2 = 16$ <span class="tog"></span></summary><div class="sol-body">
+      <p>$(x - 1)$ gives $h = 1$. Write $y + 4$ as $y - (-4)$, so $k = -4$. The radius is $\sqrt{16} = 4$.</p>
+      <p class="final-ans">center $(1, -4)$, radius $4$</p>
+    </div></details>
+    <details class="sol"><summary><span class="pl">e</span> $x^2 + y^2 + 8x + 7 = 0$ <span class="tog"></span></summary><div class="sol-body">
+      <p><b>Step 1:</b> Group the $x$ terms, then the $y$ terms, and move the constant over.</p>
       $$x^2 + 8x + y^2 = -7$$
-      <p><b>Step 2:</b> Complete the square on every variable that has two terms. Only $x$ does here. Half of 8 is 4  and $4^2 = 16$. Add 16 to <b>both</b> sides.</p>
+      <p><b>Step 2:</b> Complete the square. Only $x$ has two terms: $\left(\frac{8}{2}\right)^2 = 16$. Add 16 to both sides.</p>
       $$x^2 + 8x + 16 + y^2 &= -7 + 16 \\ (x + 4)^2 + y^2 &= 9$$
-      <p><b>Step 3:</b> Now it's in standard form  so read off the center and radius.</p>
-      $$\text{center} = (-4  0)  \qquad \text{radius} = \sqrt{9} = 3$$
-      <p class="final-ans">center $(-4  0)$  radius $3$</p>
+      <p><b>Step 3:</b> Read off the center and radius.</p>
+      <p class="final-ans">center $(-4, 0)$, radius $3$</p>
+    </div></details>
+    <details class="sol"><summary><span class="pl">f</span> $x^2 + y^2 - 3x + 10y - 1 = 0$ <span class="tog"></span></summary><div class="sol-body">
+      <p><b>Step 1:</b> Group and move the constant.</p>
+      $$x^2 - 3x + y^2 + 10y = 1$$
+      <p><b>Step 2:</b> Both variables need completing the square. For $x$: $\left(\frac{-3}{2}\right)^2 = \frac{9}{4}$. For $y$: $\left(\frac{10}{2}\right)^2 = 25$. Add both numbers to both sides.</p>
+      $$x^2 - 3x + \frac{9}{4} + y^2 + 10y + 25 &= 1 + \frac{9}{4} + 25 \\ \left(x - \frac{3}{2}\right)^2 + (y + 5)^2 &= \frac{113}{4}$$
+      <p><b>Step 3:</b> The radius is $\sqrt{\frac{113}{4}} = \frac{\sqrt{113}}{2}$.</p>
+      <p class="final-ans">center $\left(\frac{3}{2}, -5\right)$, radius $\frac{\sqrt{113}}{2}$</p>
     </div></details>
   </div>
 
   <!-- ============ Function? ============ -->
-  <h3 class="mh" id="m-func">Is It a Function?</h3>
-  <p class="prose">A <b>relation</b> is just a set of ordered pairs. A <b>function</b> is a relation where each first component ($x$) goes with <b>exactly one</b> second component ($y$). For an equation  the working definition is: a function is an equation where any $x$ we plug in gives back exactly one $y$.</p>
-  <p class="prose">So to decide  look for one $x$ that gives two different $y$'s. If you find one  it's not a function.</p>
-  <p class="caution">Repeated $y$'s are perfectly fine. Only a repeated $x$ with different $y$'s breaks a function.</p>
+  <h3 class="mh" id="m-func">Relations and Functions <span class="slide-ref">Part 2</span></h3>
+  <p class="prose">A <b>relation</b> is a set of ordered pairs; the $x$'s are the <b>first components</b> and the $y$'s are the <b>second components</b>. A <b>function</b> is a relation where each first component goes with <b>exactly one</b> second component.</p>
+  <p class="prose">For equations the slides use a <b>working definition</b>: a function is an equation where, for any $x$ we plug in, we get exactly one $y$ out. So the test is to plug in $x$ values and see if any gives two $y$'s.</p>
+  <p class="caution">Repeated $y$'s are fine. Only one $x$ with two different $y$'s breaks a function.</p>
 
   <div class="pex">
-    <p class="pex-title"><b>Example 3</b> Determine whether each of the following is a function.</p>
-    <ol class="pex-list"><li>$\{(6  10)  (-7  3)  (0  4)  (6  -4)\}$</li><li>$y = x^2 + 1$</li><li>$y^2 = x + 1$</li></ol>
-    <details class="sol"><summary><span class="pl">a</span> $\{(6  10)  (-7  3)  (0  4)  (6  -4)\}$ <span class="tog"></span></summary><div class="sol-body">
-      <p>Look at the first components: 6  −7  0  6. The 6 shows up twice  so let's see what it goes with.</p>
-      $$6 \to 10 \qquad\text{and}\qquad 6 \to -4$$
-      <p>One $x$ value is paired with two different $y$ values.</p>
-      <p class="final-ans">Not a function</p>
-    </div></details>
-    <details class="sol"><summary><span class="pl">b</span> $y = x^2 + 1$ <span class="tog"></span></summary><div class="sol-body">
-      <p>Pick any $x$. We square it (one answer) and add 1 (still one answer). There's no way to get two $y$'s out of one $x$.</p>
-      <p>Note that different $x$'s can give the same $y$  for instance $x = 2$ and $x = -2$ both give $y = 5$. That's allowed.</p>
+    <p class="pex-title"><b>Example 6</b> Determine whether each is a function.</p>
+    <ol class="pex-list"><li>$\{(-1, 0), (0, -3), (2, -3), (3, 0), (4, 5)\}$</li><li>$\{(6, 10), (-7, 3), (0, 4), (6, -4)\}$</li><li>$y = 5x + 1$</li><li>$y = x^2 + 1$</li><li>$y^2 = x + 1$</li><li>$x^2 + y^2 = 4$</li></ol>
+    <details class="sol"><summary><span class="pl">a</span> $\{(-1, 0), (0, -3), (2, -3), (3, 0), (4, 5)\}$ <span class="tog"></span></summary><div class="sol-body">
+      <p>The first components $-1, 0, 2, 3, 4$ are all different, so each $x$ has exactly one $y$. ($-3$ and $0$ repeat as second components, which is allowed.)</p>
       <p class="final-ans">Function</p>
     </div></details>
-    <details class="sol"><summary><span class="pl">c</span> $y^2 = x + 1$ <span class="tog"></span></summary><div class="sol-body">
-      <p>Solve for $y$. Since $y$ is squared  we need the square root property  which brings in a $\pm$.</p>
-      $$y = \pm\sqrt{x + 1}$$
-      <p>For example  $x = 3$ gives $y = \pm\sqrt{4}$  so $y = 2$ AND $y = -2$. One $x$  two $y$'s.</p>
+    <details class="sol"><summary><span class="pl">b</span> $\{(6, 10), (-7, 3), (0, 4), (6, -4)\}$ <span class="tog"></span></summary><div class="sol-body">
+      <p>The first component 6 appears twice, paired with 10 and with $-4$. One $x$, two $y$'s.</p>
+      <p class="final-ans">Not a function</p>
+    </div></details>
+    <details class="sol"><summary><span class="pl">c</span> $y = 5x + 1$ <span class="tog"></span></summary><div class="sol-body">
+      <p>Plug in some $x$ values, as the slide does.</p>
+      $$x = -4: \ y = 5(-4) + 1 = -19 \qquad x = 0: \ y = 1 \qquad x = 10: \ y = 51$$
+      <p>Each $x$ gives one $y$; multiplying by 5 and adding 1 can only ever give one answer.</p>
+      <p class="final-ans">Function</p>
+    </div></details>
+    <details class="sol"><summary><span class="pl">d</span> $y = x^2 + 1$ <span class="tog"></span></summary><div class="sol-body">
+      <p>Squaring a number and adding 1 gives one answer. Different $x$'s can give the same $y$ ($x = 2$ and $x = -2$ both give 5), which is fine.</p>
+      <p class="final-ans">Function</p>
+    </div></details>
+    <details class="sol"><summary><span class="pl">e</span> $y^2 = x + 1$ <span class="tog"></span></summary><div class="sol-body">
+      <p>Plug in $x = 3$: $y^2 = 4$, so $y = 2$ AND $y = -2$. One $x$ gave two $y$'s.</p>
+      <p class="final-ans">Not a function</p>
+    </div></details>
+    <details class="sol"><summary><span class="pl">f</span> $x^2 + y^2 = 4$ <span class="tog"></span></summary><div class="sol-body">
+      <p>This is a circle (center $(0, 0)$, radius 2). Plug in $x = 0$: $y^2 = 4$, so $y = \pm 2$. Two $y$'s.</p>
       <p class="final-ans">Not a function</p>
     </div></details>
   </div>
 
-  <!-- ============ Evaluate / piecewise ============ -->
-  <h3 class="mh" id="m-eval">Evaluating Functions and Piecewise Functions</h3>
-  <p class="prose">$f(x)$ is read "f of x". To evaluate $f$ at a number  replace <b>every</b> $x$ with that number  and put it in parentheses. The parentheses matter most with negative numbers.</p>
-  <p class="prose">A <b>piecewise function</b> is a function broken into pieces  and which piece you use depends on the value you plug in. So the first job is always to check the conditions and pick the right piece. Only then do you plug in.</p>
-  <p class="caution">Watch the endpoints. "$\le$" includes the number  "$\lt$" does not.</p>
+  <!-- ============ Function notation / piecewise ============ -->
+  <h3 class="mh" id="m-eval">Function Notation and Piecewise Functions <span class="slide-ref">Part 2</span></h3>
+  <p class="prose">$f(x)$ is read "f of x". To evaluate, replace <b>every</b> $x$ with what's inside the parentheses, and put it in parentheses. You can plug in numbers, letters, or whole expressions.</p>
+  <p class="prose">A <b>piecewise function</b> is broken into pieces, and which piece you use depends on the value of $x$. The slides start with the absolute value: $|x| = x$ if $x \ge 0$, and $|x| = -x$ if $x \lt 0$. Always <b>pick the piece first</b>, then plug in.</p>
+  <p class="caution">$f(t + 1)$ is NOT $f(t) + 1$. Replace every $x$ with the whole $(t + 1)$.</p>
 
   <div class="pex">
-    <p class="pex-title"><b>Example 4</b> Given $g(t) = \cases{3t^2 + 4 \if t \le -4; 10 \if -4 \lt t \le 15; 1 - 6t \if t \gt 15}$  evaluate each of the following.</p>
-    <ol class="pex-list"><li>$g(-4)$</li><li>$g(0)$</li><li>$g(21)$</li></ol>
-    <details class="sol"><summary><span class="pl">a</span> $g(-4)$ <span class="tog"></span></summary><div class="sol-body">
-      <p>Which piece? $-4$ is right on the boundary. The first piece says $t \le -4$  and "$\le$" includes $-4$. The second piece says $-4 \lt t$  which does not. So we use the first piece.</p>
-      $$g(-4) = 3(-4)^2 + 4 = 3(16) + 4 = 52$$
-      <p class="final-ans">$g(-4) = 52$</p>
+    <p class="pex-title"><b>Example 7</b> Given $f(x) = x^2 - 2x + 8$ and $g(x) = \sqrt{x + 6}$, evaluate each of the following.</p>
+    <ol class="pex-list"><li>$f(3)$ and $g(3)$</li><li>$f(-10)$ and $g(-10)$</li><li>$f(0)$</li><li>$f(t)$</li><li>$f(t + 1)$ and $f(x + 1)$</li><li>$f(x^3)$</li><li>$g(x^2 - 5)$</li></ol>
+    <details class="sol"><summary><span class="pl">a</span> $f(3)$, $g(3)$ <span class="tog"></span></summary><div class="sol-body">
+      $$f(3) = (3)^2 - 2(3) + 8 = 11 \qquad g(3) = \sqrt{3 + 6} = \sqrt{9} = 3$$
+      <p class="final-ans">$f(3) = 11$, $g(3) = 3$</p>
     </div></details>
-    <details class="sol"><summary><span class="pl">b</span> $g(0)$ <span class="tog"></span></summary><div class="sol-body">
-      <p>$0$ is between $-4$ and $15$  so it's the middle piece. That piece is just the number 10. There's no $t$ to replace  so the answer is 10 no matter what.</p>
-      <p class="final-ans">$g(0) = 10$</p>
+    <details class="sol"><summary><span class="pl">b</span> $f(-10)$, $g(-10)$ <span class="tog"></span></summary><div class="sol-body">
+      $$f(-10) = (-10)^2 - 2(-10) + 8 = 100 + 20 + 8 = 128 \qquad g(-10) = \sqrt{-10 + 6} = \sqrt{-4}$$
+      <p>$\sqrt{-4}$ is not a real number, so $g(-10)$ doesn't exist as a real number. That's why we'll need the <b>domain</b> below.</p>
+      <p class="final-ans">$f(-10) = 128$, $g(-10) = \sqrt{-4}$ (not real)</p>
     </div></details>
-    <details class="sol"><summary><span class="pl">c</span> $g(21)$ <span class="tog"></span></summary><div class="sol-body">
-      <p>$21 \gt 15$  so use the last piece.</p>
+    <details class="sol"><summary><span class="pl">c</span> $f(0)$ <span class="tog"></span></summary><div class="sol-body">
+      $$f(0) = (0)^2 - 2(0) + 8 = 8$$
+      <p class="final-ans">$8$</p>
+    </div></details>
+    <details class="sol"><summary><span class="pl">d</span> $f(t)$ <span class="tog"></span></summary><div class="sol-body">
+      <p>Just replace $x$ with $t$.</p>
+      <p class="final-ans">$f(t) = t^2 - 2t + 8$</p>
+    </div></details>
+    <details class="sol"><summary><span class="pl">e</span> $f(t + 1)$, $f(x + 1)$ <span class="tog"></span></summary><div class="sol-body">
+      $$f(t + 1) &= (t + 1)^2 - 2(t + 1) + 8 \\ &= t^2 + 2t + 1 - 2t - 2 + 8 \\ &= t^2 + 7$$
+      <p>Same steps with $x$ instead of $t$: $f(x + 1) = x^2 + 7$.</p>
+      <p class="final-ans">$f(t + 1) = t^2 + 7$, $f(x + 1) = x^2 + 7$</p>
+    </div></details>
+    <details class="sol"><summary><span class="pl">f</span> $f(x^3)$ <span class="tog"></span></summary><div class="sol-body">
+      $$f(x^3) = (x^3)^2 - 2(x^3) + 8 = x^6 - 2x^3 + 8$$
+      <p class="final-ans">$x^6 - 2x^3 + 8$</p>
+    </div></details>
+    <details class="sol"><summary><span class="pl">g</span> $g(x^2 - 5)$ <span class="tog"></span></summary><div class="sol-body">
+      $$g(x^2 - 5) = \sqrt{x^2 - 5 + 6} = \sqrt{x^2 + 1}$$
+      <p class="final-ans">$\sqrt{x^2 + 1}$</p>
+    </div></details>
+  </div>
+
+  <div class="pex">
+    <p class="pex-title"><b>Example 8</b> Given $g(t) = \cases{3t^2 + 4 \if t \le -4; 10 \if -4 \lt t \le 15; 1 - 6t \if t \gt 15}$, evaluate each of the following.</p>
+    <ol class="pex-list"><li>$g(-6)$</li><li>$g(-4)$</li><li>$g(1)$</li><li>$g(15)$</li><li>$g(21)$</li></ol>
+    <details class="sol"><summary><span class="pl">a</span> $g(-6)$ <span class="tog"></span></summary><div class="sol-body">
+      <p>$-6 \le -4$, so use the first piece.</p>
+      $$g(-6) = 3(-6)^2 + 4 = 3(36) + 4 = 112$$
+      <p class="final-ans">$112$</p>
+    </div></details>
+    <details class="sol"><summary><span class="pl">b</span> $g(-4)$ <span class="tog"></span></summary><div class="sol-body">
+      <p>$-4$ is on the boundary. The first piece says $t \le -4$, which includes $-4$; the second says $-4 \lt t$, which doesn't. Use the first piece.</p>
+      $$g(-4) = 3(-4)^2 + 4 = 52$$
+      <p class="final-ans">$52$</p>
+    </div></details>
+    <details class="sol"><summary><span class="pl">c</span> $g(1)$ <span class="tog"></span></summary><div class="sol-body">
+      <p>$-4 \lt 1 \le 15$, so it's the middle piece, which is just the number 10.</p>
+      <p class="final-ans">$10$</p>
+    </div></details>
+    <details class="sol"><summary><span class="pl">d</span> $g(15)$ <span class="tog"></span></summary><div class="sol-body">
+      <p>The middle piece says $t \le 15$, which includes 15. So $g(15) = 10$.</p>
+      <p class="final-ans">$10$</p>
+    </div></details>
+    <details class="sol"><summary><span class="pl">e</span> $g(21)$ <span class="tog"></span></summary><div class="sol-body">
+      <p>$21 \gt 15$, so use the last piece.</p>
       $$g(21) = 1 - 6(21) = 1 - 126 = -125$$
-      <p class="final-ans">$g(21) = -125$</p>
+      <p class="final-ans">$-125$</p>
     </div></details>
   </div>
 
   <!-- ============ Domain ============ -->
-  <h3 class="mh" id="m-domain">Domain</h3>
-  <p class="prose">The <b>domain</b> is the set of all $x$'s we can plug in and get back a real number. In the slides there are only two things that can go wrong:</p>
-  <ul class="clues">
-    <li><b>Division by zero.</b> Set the denominator equal to zero and solve. Those $x$'s are left out.</li>
+  <h3 class="mh" id="m-domain">Domain <span class="slide-ref">Part 2</span></h3>
+  <p class="prose">The <b>domain</b> is the set of all $x$'s we can plug in and get back a real number. In the slides, only two things can go wrong:</p>
+  <ul class="notes-list">
+    <li><b>Division by zero.</b> Set the denominator equal to zero and solve. Those $x$'s are excluded.</li>
     <li><b>Square roots of negative numbers.</b> The inside of the root must be $\ge 0$. Solve that inequality.</li>
   </ul>
-  <p class="caution">When you divide both sides of an inequality by a negative number  the inequality sign FLIPS.</p>
+  <p class="caution">If you divide both sides of an inequality by a negative number, the inequality sign FLIPS.</p>
 
   <div class="pex">
-    <p class="pex-title"><b>Example 5</b> Find the domain of each of the following.</p>
+    <p class="pex-title"><b>Example 9</b> Find the domain of each function.</p>
     <ol class="pex-list"><li>$g(x) = \frac{x + 3}{x^2 + 3x - 10}$</li><li>$f(x) = \sqrt{5 - 3x}$</li><li>$h(x) = \frac{\sqrt{7x + 8}}{x^2 + 4}$</li><li>$R(x) = \frac{\sqrt{10x - 5}}{x^2 - 16}$</li></ol>
     <details class="sol"><summary><span class="pl">a</span> $g(x) = \frac{x + 3}{x^2 + 3x - 10}$ <span class="tog"></span></summary><div class="sol-body">
-      <p>There's no square root  so the only worry is the denominator. Set it equal to zero and solve by factoring.</p>
-      $$x^2 + 3x - 10 &= 0 \\ (x + 5)(x - 2) &= 0 \\ x = -5 \quad &\text{OR} \quad x = 2$$
-      <p>Those two values make the bottom zero  so they're left out. Everything else is fine.</p>
+      <p>No square root, so only the denominator matters. Set it equal to zero and factor.</p>
+      $$x^2 + 3x - 10 &= 0 \\ (x + 5)(x - 2) &= 0 \quad\Rightarrow\quad x = -5, \ x = 2$$
       <p class="final-ans">All real numbers except $x = -5$ and $x = 2$</p>
     </div></details>
     <details class="sol"><summary><span class="pl">b</span> $f(x) = \sqrt{5 - 3x}$ <span class="tog"></span></summary><div class="sol-body">
-      <p>The inside of the root can't be negative.</p>
       $$5 - 3x &\ge 0 \\ 5 &\ge 3x \\ \frac{5}{3} &\ge x$$
-      <p>We moved the $3x$ to the right side so we never had to divide by a negative. If you divide by $-3$ instead  remember to flip the sign. You'll get the same answer.</p>
+      <p>(Moving $3x$ to the right avoids dividing by a negative. If you divide by $-3$ instead, flip the sign and you'll get the same answer.)</p>
       <p class="final-ans">$x \le \frac{5}{3}$</p>
     </div></details>
     <details class="sol"><summary><span class="pl">c</span> $h(x) = \frac{\sqrt{7x + 8}}{x^2 + 4}$ <span class="tog"></span></summary><div class="sol-body">
-      <p>We have both a root and a fraction  so check both. First the root:</p>
-      $$7x + 8 &\ge 0 \\ 7x &\ge -8 \\ x &\ge -\frac{8}{7}$$
-      <p>Now the denominator. $x^2$ is never negative  so $x^2 + 4$ is always at least 4. It can never be zero  so the denominator doesn't remove anything.</p>
+      <p>Check both. The root: $7x + 8 \ge 0$, so $x \ge -\frac{8}{7}$. The denominator: $x^2 + 4$ is always at least 4, so it's never zero.</p>
       <p class="final-ans">$x \ge -\frac{8}{7}$</p>
     </div></details>
     <details class="sol"><summary><span class="pl">d</span> $R(x) = \frac{\sqrt{10x - 5}}{x^2 - 16}$ <span class="tog"></span></summary><div class="sol-body">
-      <p>Again  check both. The root first:</p>
-      $$10x - 5 &\ge 0 \\ 10x &\ge 5 \\ x &\ge \frac{1}{2}$$
-      <p>Then the denominator:</p>
-      $$x^2 - 16 = (x - 4)(x + 4) = 0 \quad\Rightarrow\quad x = -4 \ x = 4$$
-      <p>Now combine them. $x = -4$ is already excluded by $x \ge \frac{1}{2}$  so we only need to remove $x = 4$.</p>
-      <p class="final-ans">$x \ge \frac{1}{2}$  except $x = 4$</p>
+      <p>The root: $10x - 5 \ge 0$, so $x \ge \frac{1}{2}$. The denominator: $x^2 - 16 = (x - 4)(x + 4) = 0$ at $x = \pm 4$. $x = -4$ is already excluded by $x \ge \frac{1}{2}$, so only $x = 4$ must be removed.</p>
+      <p class="final-ans">$x \ge \frac{1}{2}$, except $x = 4$</p>
+    </div></details>
+  </div>
+
+  <!-- ============ Graphing functions ============ -->
+  <h3 class="mh" id="m-gfunc">Graphing Functions <span class="slide-ref">Part 3</span></h3>
+  <p class="prose">Graphing a function is the same as graphing an equation: $y = f(x)$, so make a table of $x$ and $f(x)$ values and plot them. For a <b>piecewise</b> function, make a separate table for each piece, using only the $x$ values in that piece's range. At a boundary, use a <b>closed dot</b> ($\le$ or $\ge$, the point is included) or an <b>open dot</b> ($\lt$ or $\gt$, not included).</p>
+
+  <div class="pex">
+    <p class="pex-title"><b>Example 10</b> Graph each function.</p>
+    <ol class="pex-list"><li>$f(x) = (x - 1)^3 + 1$</li><li>$g(x) = \cases{-x^2 + 4 \if x \lt 1; 2x - 1 \if x \ge 1}$</li><li>$h(x) = \cases{x + 3 \if x \lt -2; x^2 \if -2 \le x \lt 1; -x + 2 \if x \ge 1}$</li></ol>
+    <details class="sol"><summary><span class="pl">a</span> $f(x) = (x - 1)^3 + 1$ <span class="tog"></span></summary><div class="sol-body">
+      <p>For example, $f(-1) = (-2)^3 + 1 = -7$ and $f(3) = (2)^3 + 1 = 9$.</p>
+      <table class="vt"><tr><th>x</th><td>−1</td><td>0</td><td>1</td><td>2</td><td>3</td></tr><tr><th>f(x)</th><td>−7</td><td>0</td><td>1</td><td>2</td><td>9</td></tr></table>
+      <p>Plot and connect: an S-shaped cubic curve that flattens out around $(1, 1)$.</p>
+      <p class="final-ans">Points $(-1, -7)$, $(0, 0)$, $(1, 1)$, $(2, 2)$, $(3, 9)$</p>
+    </div></details>
+    <details class="sol"><summary><span class="pl">b</span> two pieces <span class="tog"></span></summary><div class="sol-body">
+      <p>One table for each piece. The boundary $x = 1$ goes in both, with an open dot on the $\lt$ side and a closed dot on the $\ge$ side.</p>
+      <div class="vt-wrap">
+      <table class="vt"><tr><th>x</th><th>$-x^2 + 4$</th></tr><tr><td>−2</td><td>0</td></tr><tr><td>−1</td><td>3</td></tr><tr><td>0</td><td>4</td></tr><tr><td>1</td><td>3 (open)</td></tr></table>
+      <table class="vt"><tr><th>x</th><th>$2x - 1$</th></tr><tr><td>1</td><td>1 (closed)</td></tr><tr><td>2</td><td>3</td></tr><tr><td>3</td><td>5</td></tr></table>
+      </div>
+      <p>Left of 1 it's an upside-down parabola ending at an open dot $(1, 3)$; from 1 on it's a straight line starting at a closed dot $(1, 1)$.</p>
+      <p class="final-ans">Parabola piece to $(1, 3)$ open; line from $(1, 1)$ closed</p>
+    </div></details>
+    <details class="sol"><summary><span class="pl">c</span> three pieces <span class="tog"></span></summary><div class="sol-body">
+      <div class="vt-wrap">
+      <table class="vt"><tr><th>x</th><th>$x + 3$</th></tr><tr><td>−4</td><td>−1</td></tr><tr><td>−3</td><td>0</td></tr><tr><td>−2</td><td>1 (open)</td></tr></table>
+      <table class="vt"><tr><th>x</th><th>$x^2$</th></tr><tr><td>−2</td><td>4 (closed)</td></tr><tr><td>−1</td><td>1</td></tr><tr><td>0</td><td>0</td></tr><tr><td>1</td><td>1 (open)</td></tr></table>
+      <table class="vt"><tr><th>x</th><th>$-x + 2$</th></tr><tr><td>1</td><td>1 (closed)</td></tr><tr><td>2</td><td>0</td></tr><tr><td>3</td><td>−1</td></tr></table>
+      </div>
+      <p>At $x = -2$ the graph jumps from an open dot at $(-2, 1)$ to a closed dot at $(-2, 4)$. At $x = 1$ the open dot $(1, 1)$ and the closed dot $(1, 1)$ are the same point, so the graph connects there.</p>
+      <p class="final-ans">Line, then parabola piece, then line (jump at $x = -2$)</p>
     </div></details>
   </div>
 
   <!-- ============ Combining ============ -->
-  <h3 class="mh" id="m-comb">Combining Functions</h3>
-  <p class="prose">We can add  subtract  multiply and divide functions just like numbers:</p>
-  <p class="prose">$$(f + g)(x) = f(x) + g(x)  \qquad (fg)(x) = f(x)\ g(x)  \qquad \left(\frac{f}{g}\right)(x) = \frac{f(x)}{g(x)}$$</p>
-  <p class="prose">The new one is <b>composition</b>: $(f \circ g)(x) = f\big[g(x)\big]$. We plug the whole function $g(x)$ into $f$ wherever $f$ has an $x$. Work from the inside out.</p>
-  <p class="caution">When you subtract a function  put it in parentheses first. The minus sign hits EVERY term. And $(f \circ g)$ is usually NOT the same as $(g \circ f)$.</p>
+  <h3 class="mh" id="m-comb">Combining Functions <span class="slide-ref">Part 3</span></h3>
+  <p class="prose">$$(f \pm g)(x) = f(x) \pm g(x), \qquad (fg)(x) = f(x)\ g(x), \qquad \left(\frac{f}{g}\right)(x) = \frac{f(x)}{g(x)}$$</p>
+  <p class="prose"><b>Composition</b>: $(f \circ g)(x) = f[g(x)]$ and $(g \circ f)(x) = g[f(x)]$. Plug the whole inside function into the outside one wherever it has an $x$.</p>
+  <p class="caution">When subtracting, put the function in parentheses so the minus hits EVERY term. And $(f \circ g)$ is usually NOT $(g \circ f)$.</p>
 
   <div class="pex">
-    <p class="pex-title"><b>Example 6</b> Given $f(x) = 2 + 3x - x^2$ and $g(x) = 2x - 1$  evaluate each of the following.</p>
-    <ol class="pex-list"><li>$(f + g)(4)$</li><li>$g - f$</li><li>$\left(\frac{f}{g}\right)(0)$</li><li>$(fg)(x)$</li><li>$(f \circ g)(x)$</li><li>$(g \circ f)(x)$</li></ol>
+    <p class="pex-title"><b>Example 11</b> Given $f(x) = 2 + 3x - x^2$ and $g(x) = 2x - 1$, evaluate each of the following.</p>
+    <ol class="pex-list"><li>$(f + g)(4)$</li><li>$g - f$</li><li>$(fg)(x)$</li><li>$\left(\frac{f}{g}\right)(0)$</li><li>$(f \circ g)(x)$</li><li>$(g \circ f)(x)$</li></ol>
     <details class="sol"><summary><span class="pl">a</span> $(f + g)(4)$ <span class="tog"></span></summary><div class="sol-body">
-      <p>Evaluate each function at 4  then add.</p>
-      $$(f + g)(4) &= f(4) + g(4) \\ &= \big(2 + 3(4) - 4^2\big) + \big(2(4) - 1\big) \\ &= -2 + 7 = 5$$
+      $$(f + g)(4) &= f(4) + g(4) \\ &= (2 + 3(4) - 4^2) + (2(4) - 1) \\ &= -2 + 7 = 5$$
       <p class="final-ans">$5$</p>
     </div></details>
     <details class="sol"><summary><span class="pl">b</span> $g - f$ <span class="tog"></span></summary><div class="sol-body">
-      <p>Put $f(x)$ in parentheses  then distribute the minus sign to every term.</p>
       $$g - f &= 2x - 1 - (2 + 3x - x^2) \\ &= 2x - 1 - 2 - 3x + x^2 \\ &= x^2 - x - 3$$
       <p class="final-ans">$x^2 - x - 3$</p>
     </div></details>
-    <details class="sol"><summary><span class="pl">c</span> $\left(\frac{f}{g}\right)(0)$ <span class="tog"></span></summary><div class="sol-body">
-      $$\left(\frac{f}{g}\right)(0) = \frac{f(0)}{g(0)} = \frac{2 + 3(0) - (0)^2}{2(0) - 1} = \frac{2}{-1} = -2$$
-      <p class="final-ans">$-2$</p>
-    </div></details>
-    <details class="sol"><summary><span class="pl">d</span> $(fg)(x)$ <span class="tog"></span></summary><div class="sol-body">
-      <p>Multiply the two functions. Every term of the first multiplies every term of the second.</p>
+    <details class="sol"><summary><span class="pl">c</span> $(fg)(x)$ <span class="tog"></span></summary><div class="sol-body">
       $$(fg)(x) &= (2 + 3x - x^2)(2x - 1) \\ &= 4x - 2 + 6x^2 - 3x - 2x^3 + x^2 \\ &= -2x^3 + 7x^2 + x - 2$$
       <p class="final-ans">$-2x^3 + 7x^2 + x - 2$</p>
     </div></details>
+    <details class="sol"><summary><span class="pl">d</span> $\left(\frac{f}{g}\right)(0)$ <span class="tog"></span></summary><div class="sol-body">
+      $$\left(\frac{f}{g}\right)(0) = \frac{f(0)}{g(0)} = \frac{2}{-1} = -2$$
+      <p class="final-ans">$-2$</p>
+    </div></details>
     <details class="sol"><summary><span class="pl">e</span> $(f \circ g)(x)$ <span class="tog"></span></summary><div class="sol-body">
-      <p>This means $f\big[g(x)\big]$. Every $x$ in $f$ gets replaced by the whole $(2x - 1)$.</p>
+      <p>$f[g(x)]$: every $x$ in $f$ becomes $(2x - 1)$.</p>
       $$f(2x - 1) &= 2 + 3(2x - 1) - (2x - 1)^2 \\ &= 2 + 6x - 3 - (4x^2 - 4x + 1) \\ &= -4x^2 + 10x - 2$$
       <p class="final-ans">$-4x^2 + 10x - 2$</p>
     </div></details>
     <details class="sol"><summary><span class="pl">f</span> $(g \circ f)(x)$ <span class="tog"></span></summary><div class="sol-body">
-      <p>Now it's the other way around: $g\big[f(x)\big]$. Every $x$ in $g$ gets replaced by $f(x)$.</p>
-      $$g(2 + 3x - x^2) &= 2(2 + 3x - x^2) - 1 \\ &= 4 + 6x - 2x^2 - 1 \\ &= -2x^2 + 6x + 3$$
-      <p>Compare with part (e). They're different  which is why the order matters.</p>
+      <p>$g[f(x)]$: every $x$ in $g$ becomes $f(x)$.</p>
+      $$g(2 + 3x - x^2) &= 2(2 + 3x - x^2) - 1 \\ &= -2x^2 + 6x + 3$$
+      <p>Different from part (e), so order matters.</p>
       <p class="final-ans">$-2x^2 + 6x + 3$</p>
     </div></details>
   </div>
 
   <div class="pex">
-    <p class="pex-title"><b>Example 7</b> Given $h(x) = \sqrt{x + 1}$  evaluate $(h \circ h)(8)$.</p>
-    <details class="sol"><summary><span class="pl">a</span> $(h \circ h)(8)$ <span class="tog"></span></summary><div class="sol-body">
-      <p>Work from the inside out. First find $h(8)$  then plug that answer into $h$ again.</p>
-      $$(h \circ h)(8) &= h\big[h(8)\big] \\ &= h\big[\sqrt{8 + 1}\big] = h\big[\sqrt{9}\big] = h[3] \\ &= \sqrt{3 + 1} = 2$$
+    <p class="pex-title"><b>Example 12</b> Given $f(x) = x^2 - 3$ and $h(x) = \sqrt{x + 1}$, evaluate each of the following.</p>
+    <ol class="pex-list"><li>$(f \circ f)(x)$</li><li>$(h \circ h)(8)$</li></ol>
+    <details class="sol"><summary><span class="pl">a</span> $(f \circ f)(x)$ <span class="tog"></span></summary><div class="sol-body">
+      <p>Plug $f$ into itself: every $x$ in $f$ becomes $(x^2 - 3)$.</p>
+      $$f(x^2 - 3) &= (x^2 - 3)^2 - 3 \\ &= x^4 - 6x^2 + 9 - 3 \\ &= x^4 - 6x^2 + 6$$
+      <p class="final-ans">$x^4 - 6x^2 + 6$</p>
+    </div></details>
+    <details class="sol"><summary><span class="pl">b</span> $(h \circ h)(8)$ <span class="tog"></span></summary><div class="sol-body">
+      <p>Work from the inside out: find $h(8)$ first, then plug that answer into $h$.</p>
+      $$(h \circ h)(8) = h[h(8)] = h[\sqrt{9}] = h[3] = \sqrt{3 + 1} = 2$$
       <p class="final-ans">$2$</p>
     </div></details>
   </div>
 
   <!-- ============ Inverse ============ -->
-  <h3 class="mh" id="m-inv">Inverse Functions</h3>
-  <p class="prose">Two functions are <b>inverses</b> of each other if $(f \circ g)(x) = x$ AND $(g \circ f)(x) = x$. In words  one function undoes the other. The inverse of $f$ is written $f^{-1}(x)$. To find it:</p>
+  <h3 class="mh" id="m-inv">Inverse Functions <span class="slide-ref">Part 3</span></h3>
+  <p class="prose">Two functions $f$ and $g$ are <b>inverses</b> if $(f \circ g)(x) = x$ AND $(g \circ f)(x) = x$: one undoes the other. The slides show this with $f(x) = 3x - 2$ and $g(x) = \frac{x}{3} + \frac{2}{3}$. The inverse of $f$ is written $f^{-1}(x)$. The slides' five steps:</p>
   <ol class="pex-list" style="list-style:decimal">
     <li>Replace $f(x)$ with $y$.</li>
     <li>Replace every $x$ with a $y$ and every $y$ with an $x$.</li>
-    <li>Solve the equation for $y$. This is where most mistakes happen  so be careful.</li>
+    <li>Solve the equation for $y$.</li>
     <li>Replace $y$ with $f^{-1}(x)$.</li>
-    <li>Check: verify that $(f \circ f^{-1})(x) = x$.</li>
+    <li>Verify: $(f \circ f^{-1})(x) = x$ and $(f^{-1} \circ f)(x) = x$.</li>
   </ol>
-  <p class="caution">The $-1$ in $f^{-1}$ is NOT an exponent. $f^{-1}(x)$ is not the same as $\frac{1}{f(x)}$.</p>
+  <p class="caution">The $-1$ is NOT an exponent: $f^{-1}(x) \ne \frac{1}{f(x)}$.</p>
 
   <div class="pex">
-    <p class="pex-title"><b>Example 8</b> Given $f(x) = 3x - 2$  find $f^{-1}(x)$.</p>
+    <p class="pex-title"><b>Example 13</b> Given $f(x) = 3x - 2$, find $f^{-1}(x)$.</p>
     <details class="sol"><summary><span class="pl">a</span> $f(x) = 3x - 2$ <span class="tog"></span></summary><div class="sol-body">
-      <p>Steps 1 and 2: write $y$ for $f(x)$  then swap $x$ and $y$.</p>
+      <p>Steps 1 and 2:</p>
       $$y = 3x - 2 \quad\Rightarrow\quad x = 3y - 2$$
-      <p>Step 3: solve the new equation for $y$.</p>
-      $$x + 2 &= 3y \\ \frac{1}{3}(x + 2) &= y \\ \frac{x}{3} + \frac{2}{3} &= y$$
-      <p>Step 4: so the inverse is $f^{-1}(x) = \frac{x}{3} + \frac{2}{3}$.</p>
-      <p>Step 5: let's check it. Plug the inverse into $f$.</p>
-      $$(f \circ f^{-1})(x) &= f\left[\frac{x}{3} + \frac{2}{3}\right] \\ &= 3\left(\frac{x}{3} + \frac{2}{3}\right) - 2 \\ &= x + 2 - 2 = x$$
-      <p>We got $x$ back  so the inverse is correct.</p>
+      <p>Step 3: solve for $y$.</p>
+      $$x + 2 &= 3y \\ \frac{x}{3} + \frac{2}{3} &= y$$
+      <p>Step 4: $f^{-1}(x) = \frac{x}{3} + \frac{2}{3}$.</p>
+      <p>Step 5: verify.</p>
+      $$(f \circ f^{-1})(x) &= 3\left(\frac{x}{3} + \frac{2}{3}\right) - 2 = x + 2 - 2 = x \\ (f^{-1} \circ f)(x) &= \frac{3x - 2}{3} + \frac{2}{3} = x - \frac{2}{3} + \frac{2}{3} = x$$
       <p class="final-ans">$f^{-1}(x) = \frac{x}{3} + \frac{2}{3}$</p>
     </div></details>
   </div>

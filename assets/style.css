@@ -468,3 +468,20 @@ details.sol[open] > summary .tog::before { content: "Hide Solution ▴"; }
   body.print-paper #paper .wk { break-inside: avoid; border: 1px solid #999; }
   body.print-paper #paper .wk-space { display: block; height: 5.5cm; border-top: 1px dashed #bbb; }
 }
+
+/* ===================== Follows-the-slides markers ===================== */
+.slide-ref { display: inline-block; font-family: system-ui, sans-serif; font-size: 12px; font-weight: 700; letter-spacing: .02em; color: var(--muted); background: var(--card); border: 1px solid var(--line); border-radius: 999px; padding: 2px 9px; margin-left: 8px; vertical-align: middle; white-space: nowrap; }
+h3.mh .slide-ref { font-size: 12.5px; }
+.sol summary .slide-ref { margin-left: 4px; }
+.focus { background: var(--accent-bg); border-left: 5px solid var(--accent); border-radius: 0 12px 12px 0; padding: 12px 18px; margin: 6px 0 14px; font-size: 16.5px; line-height: 1.65; }
+.focus > b:first-child { display: block; font-size: 12.5px; letter-spacing: .12em; text-transform: uppercase; color: var(--accent); margin-bottom: 2px; }
+.focus ol, .focus ul { margin: 4px 0 0; padding-left: 1.3em; }
+.flow { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; font-size: 14px; margin: 6px 0 12px; }
+.flow span { background: var(--card); border: 1px solid var(--line); border-radius: 8px; padding: 4px 10px; font-weight: 600; }
+.flow i { color: var(--muted); font-style: normal; }
+.vt { border-collapse: collapse; margin: 8px 0 12px; font-family: var(--math); font-size: 16px; background: var(--card); }
+.vt th, .vt td { border: 1px solid var(--line-2); padding: 4px 12px; text-align: center; }
+.vt th { background: #f1ede3; font-style: italic; font-weight: 600; }
+.vt-wrap { display: flex; flex-wrap: wrap; gap: 18px; overflow-x: auto; }
+.notes-list { margin: 6px 0 14px; padding-left: 1.3em; font-size: 16.5px; line-height: 1.7; }
+.notes-list li { margin: 4px 0; }

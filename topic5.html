@@ -67,230 +67,280 @@
 <!-- 3 -->
 <section class="sec" id="solve">
   <h2><span class="no">3</span>How to solve it</h2>
-  <p class="prose">In this section we'll work through every method in the Topic 5 slides. We start with linear equations and equations that have the variable in a denominator, because the habits we build there (clearing fractions, watching for values we can't use) come up again in everything else. Then we look at the four ways the slides solve a quadratic equation: factoring, the square root property, completing the square and the quadratic formula. The first two are quick but don't always work. The last two <b>always</b> work.</p>
-  <p class="prose">Every example below is from the slides. Try each part yourself first, then click <b>Show Solution</b> to see it worked out step by step.</p>
-  <div class="method-index"><a href="#m-linear">Linear equations</a><a href="#m-denom">Variable in the denominator</a><a href="#m-factor">Factoring</a><a href="#m-sqrt">Square root property</a><a href="#m-cts">Completing the square</a><a href="#m-qf">Quadratic formula</a></div>
+  <div class="focus"><b>Main focus of the slides</b>Solve linear equations first, then quadratic equations by four methods, in this order: <b>factoring → square root property → completing the square → quadratic formula</b>. In every problem the slides do the same three things: get the equation into the right form, solve it step by step, and <b>check</b> the answer in the original equation ("≟ … OK"). When the variable is in a denominator, they first find the LCD and the values to <b>avoid</b>.</div>
+  <p class="prose">This section follows the Topic 5 slides in order. Each heading shows which slides it covers, and every example from the slides is worked here the same way the slides do it. Try each part first, then click <b>Show Solution</b>.</p>
+  <div class="flow"><span>Linear equations</span><i>→</i><span>Factoring</span><i>→</i><span>Square root property</span><i>→</i><span>Completing the square</span><i>→</i><span>Quadratic formula</span></div>
+  <div class="method-index"><a href="#m-linear">Linear equations</a><a href="#m-factor">Factoring</a><a href="#m-sqrt">Square root property</a><a href="#m-cts">Completing the square</a><a href="#m-qf">Quadratic formula</a></div>
   <div class="notes-bar"><button type="button">Show All Solutions</button><button type="button">Hide All Solutions</button></div>
 
   <!-- ============ Linear ============ -->
-  <h3 class="mh" id="m-linear">Linear Equations</h3>
+  <h3 class="mh" id="m-linear">Linear Equations <span class="slide-ref">Slides 2–14</span></h3>
   <p class="prose">A <b>linear equation</b> is any equation that can be written in the form</p>
   <p class="prose">$$ax + b = 0$$</p>
-  <p class="prose">where $a$ and $b$ are real numbers. Most linear equations don't start out looking like this. We get there by simplifying. The process is the same every time: clear out any fractions, multiply out any parentheses, get all the terms with the variable on one side and all the numbers on the other side, and then divide. Also, the variable doesn't have to be $x$. The slides use $m$, $y$, $z$, $w$ and $t$ as well.</p>
-  <p class="caution">Whatever you do to one side of the equation you MUST also do to the other side. That's the only rule that keeps the equation true.</p>
+  <p class="prose">where $a$ and $b$ are real numbers and $x$ is a variable. This is called the standard form, but most linear equations won't start out looking like this. Also, the variable may or may not be an $x$, so don't get locked into always seeing an $x$ there.</p>
+  <p class="prose">The slides solve every linear equation with the same steps:</p>
+  <ol class="pex-list" style="list-style:decimal">
+    <li>If there are fractions, find the <b>LCD</b> and multiply every term by it. If the variable is in a denominator, write down the values to <b>avoid</b> (they would make a denominator zero).</li>
+    <li>Multiply out the parentheses.</li>
+    <li>Get the variable terms on one side and the numbers on the other, then divide.</li>
+    <li><b>Check</b>: plug the answer into the original equation ("≟"). If both sides match, write "OK". If the answer is a value to avoid, throw it out.</li>
+  </ol>
+  <p class="caution">If the answer you get is one of the values you had to avoid, it is NOT a solution. If nothing is left, the equation has <b>no solution</b> (slides 12 and 14).</p>
 
   <div class="pex">
     <p class="pex-title"><b>Example 1</b> Solve each of the following equations.</p>
-    <ol class="pex-list"><li>$3(x + 5) = 2(-6 - x) - 2x$</li><li>$\frac{m - 2}{3} + 1 = \frac{2m}{7}$</li></ol>
-    <details class="sol"><summary><span class="pl">a</span> $3(x + 5) = 2(-6 - x) - 2x$ <span class="tog"></span></summary><div class="sol-body">
-      <p>There aren't any fractions here, so the first thing to do is multiply out the parentheses on both sides.</p>
+    <ol class="pex-list"><li>$3(x + 5) = 2(-6 - x) - 2x$</li><li>$\frac{m - 2}{3} + 1 = \frac{2m}{7}$</li><li>$\frac{5}{2y - 6} = \frac{10 - y}{y^2 - 6y + 9}$</li><li>$\frac{2z}{z + 3} = \frac{3}{z - 10} + 2$</li><li>$\frac{2}{x + 2} = \frac{-x}{x^2 + 5x + 6}$</li><li>$\frac{2}{x + 1} = 4 - \frac{2x}{x + 1}$</li></ol>
+    <details class="sol"><summary><span class="pl">a</span> $3(x + 5) = 2(-6 - x) - 2x$ <span class="slide-ref">Slides 3–4</span><span class="tog"></span></summary><div class="sol-body">
+      <p>There are no fractions, so start by multiplying out the parentheses.</p>
       $$3x + 15 &= -12 - 2x - 2x \\ 3x + 15 &= -12 - 4x$$
-      <p>Now we want all the $x$ terms on the left side and all the numbers on the right side. So we'll add $4x$ to both sides and subtract 15 from both sides.</p>
-      $$3x + 4x &= -12 - 15 \\ 7x &= -27$$
-      <p>Finally, divide both sides by 7.</p>
-      $$x = -\frac{27}{7}$$
-      <p>It's always a good idea to check. Plugging $x = -\frac{27}{7}$ into each side of the <b>original</b> equation gives,</p>
-      $$3\left(-\frac{27}{7} + 5\right) &= 3\left(\frac{8}{7}\right) = \frac{24}{7} \\ 2\left(-6 + \frac{27}{7}\right) + \frac{54}{7} &= -\frac{30}{7} + \frac{54}{7} = \frac{24}{7}$$
-      <p>Both sides are the same, so we did it right.</p>
+      <p>Now subtract 15 and add $4x$ to both sides, so the $x$'s are on the left and the numbers on the right.</p>
+      $$3x + 15 - 15 + 4x &= -12 - 4x + 4x - 15 \\ 7x &= -27$$
+      <p>Divide both sides by 7.</p>
+      $$\frac{7x}{7} = \frac{-27}{7} \quad\Rightarrow\quad x = -\frac{27}{7}$$
+      <p><b>Check</b> in the original equation:</p>
+      $$3\left(-\frac{27}{7} + 5\right) &≟ 2\left(-6 - \left(-\frac{27}{7}\right)\right) - 2\left(-\frac{27}{7}\right) \\ 3\left(\frac{8}{7}\right) &≟ 2\left(-\frac{15}{7}\right) + \frac{54}{7} \\ \frac{24}{7} &= \frac{24}{7} \quad \text{OK}$$
       <p class="final-ans">$x = -\frac{27}{7}$</p>
     </div></details>
-    <details class="sol"><summary><span class="pl">b</span> $\frac{m - 2}{3} + 1 = \frac{2m}{7}$ <span class="tog"></span></summary><div class="sol-body">
-      <p>This time we've got fractions, so let's get rid of them first. The denominators are 3 and 7, so the LCD is 21. We multiply <b>every</b> term on both sides by 21. Don't forget the 1: it gets multiplied too.</p>
-      $$21\left(\frac{m - 2}{3}\right) + 21(1) &= 21\left(\frac{2m}{7}\right) \\ 7(m - 2) + 21 &= 3(2m)$$
-      <p>The fractions are gone, and from here this works just like part (a).</p>
+    <details class="sol"><summary><span class="pl">b</span> $\frac{m - 2}{3} + 1 = \frac{2m}{7}$ <span class="slide-ref">Slides 5–6</span><span class="tog"></span></summary><div class="sol-body">
+      <p>Let's first multiply both sides by the LCD. The denominators are 3 and 7, so the LCD is 21. Multiply <b>every</b> term, including the 1.</p>
+      $$21\left(\frac{m - 2}{3} + 1\right) &= \left(\frac{2m}{7}\right)21 \\ 21\left(\frac{m - 2}{3}\right) + 21(1) &= \left(\frac{2m}{7}\right)21 \\ 7(m - 2) + 21 &= (2m)(3)$$
+      <p>The fractions are gone. Now solve like part (a).</p>
       $$7m - 14 + 21 &= 6m \\ 7m + 7 &= 6m \\ m &= -7$$
-      <p>Check: the left side is $\frac{-7 - 2}{3} + 1 = -3 + 1 = -2$ and the right side is $\frac{2(-7)}{7} = -2$. They match.</p>
+      <p><b>Check:</b></p>
+      $$\frac{-7 - 2}{3} + 1 &≟ \frac{2(-7)}{7} \\ \frac{-9}{3} + 1 &≟ \frac{-14}{7} \\ -3 + 1 &≟ -2 \\ -2 &= -2 \quad \text{OK}$$
       <p class="final-ans">$m = -7$</p>
     </div></details>
-  </div>
-
-  <!-- ============ Denominator ============ -->
-  <h3 class="mh" id="m-denom">Equations with the Variable in the Denominator</h3>
-  <p class="prose">When the variable shows up in a denominator, we still clear the fractions by multiplying by the LCD. However, there's one new thing to worry about. We can't divide by zero, so any value of the variable that makes a denominator zero is <b>not allowed</b>. We find these values <b>before</b> we start solving. If one of them shows up as an answer, we throw it out.</p>
-  <p class="prose">It's possible to throw out every answer we get. When that happens, the equation has <b>no solution</b>.</p>
-
-  <div class="pex">
-    <p class="pex-title"><b>Example 2</b> Solve each of the following equations.</p>
-    <ol class="pex-list"><li>$\frac{5}{2y - 6} = \frac{10 - y}{y^2 - 6y + 9}$</li><li>$\frac{2}{x + 2} = \frac{-x}{x^2 + 5x + 6}$</li><li>$x + 3 + \frac{3}{x - 1} = \frac{4 - x}{x - 1}$</li></ol>
-    <details class="sol"><summary><span class="pl">a</span> $\frac{5}{2y - 6} = \frac{10 - y}{y^2 - 6y + 9}$ <span class="tog"></span></summary><div class="sol-body">
-      <p>First, factor the denominators so we can see the LCD.</p>
+    <details class="sol"><summary><span class="pl">c</span> $\frac{5}{2y - 6} = \frac{10 - y}{y^2 - 6y + 9}$ <span class="slide-ref">Slides 7–8</span><span class="tog"></span></summary><div class="sol-body">
+      <p>First factor the denominators so we can see the LCD.</p>
       $$\frac{5}{2(y - 3)} = \frac{10 - y}{(y - 3)^2}$$
-      <p>The LCD is $2(y - 3)^2$. Both denominators are zero when $y = 3$, so that's the value we need to avoid.</p>
-      <p>Now multiply both sides by the LCD. On the left one $(y - 3)$ and the 2 cancel; on the right the whole $(y - 3)^2$ cancels.</p>
-      $$5(y - 3) &= 2(10 - y) \\ 5y - 15 &= 20 - 2y \\ 7y &= 35 \\ y &= 5$$
-      <p>Since $y = 5$ isn't the value we had to avoid, it's a real solution.</p>
+      <p>The LCD is $2(y - 3)^2$, and we need to avoid $y = 3$. Multiply both sides by the LCD and cancel.</p>
+      $$(2)(y - 3)^2\left(\frac{5}{2(y - 3)}\right) &= \left(\frac{10 - y}{(y - 3)^2}\right)(2)(y - 3)^2 \\ 5(y - 3) &= 2(10 - y) \\ 5y - 15 &= 20 - 2y \\ 7y &= 35 \\ y &= 5$$
+      <p>$y = 5$ is not the value we had to avoid. <b>Check:</b></p>
+      $$\frac{5}{2(5) - 6} &≟ \frac{10 - 5}{5^2 - 6(5) + 9} \\ \frac{5}{4} &= \frac{5}{4} \quad \text{OK}$$
       <p class="final-ans">$y = 5$</p>
     </div></details>
-    <details class="sol"><summary><span class="pl">b</span> $\frac{2}{x + 2} = \frac{-x}{x^2 + 5x + 6}$ <span class="tog"></span></summary><div class="sol-body">
-      <p>Factor the second denominator: $x^2 + 5x + 6 = (x + 2)(x + 3)$.</p>
-      $$\frac{2}{x + 2} = \frac{-x}{(x + 2)(x + 3)}$$
-      <p>The LCD is $(x + 2)(x + 3)$, so we must avoid $x = -2$ and $x = -3$. Multiplying both sides by the LCD gives,</p>
-      $$2(x + 3) &= -x \\ 2x + 6 &= -x \\ 3x &= -6 \\ x &= -2$$
-      <p>Now look back at the values we had to avoid. $x = -2$ is one of them! Plugging it into the original equation would give $\frac{2}{0}$, which we can't do. So we throw it out, and there's nothing left.</p>
-      <p class="final-ans">No solution</p>
+    <details class="sol"><summary><span class="pl">d</span> $\frac{2z}{z + 3} = \frac{3}{z - 10} + 2$ <span class="slide-ref">Slides 9–10</span><span class="tog"></span></summary><div class="sol-body">
+      <p>The LCD is $(z + 3)(z - 10)$, and we will need to avoid $z = -3$ and $z = 10$ to make sure we don't divide by zero. Multiply both sides by the LCD.</p>
+      $$(z + 3)(z - 10)\left(\frac{2z}{z + 3}\right) &= \left(\frac{3}{z - 10} + 2\right)(z + 3)(z - 10) \\ 2z(z - 10) &= 3(z + 3) + 2(z + 3)(z - 10) \\ 2z^2 - 20z &= 3z + 9 + 2(z^2 - 7z - 30)$$
+      <p>Multiply out the right side. The $2z^2$ appears on both sides, so it cancels.</p>
+      $$2z^2 - 20z &= 3z + 9 + 2z^2 - 14z - 60 \\ -20z &= -11z - 51 \\ 51 &= 9z \\ z &= \frac{51}{9} = \frac{17}{3}$$
+      <p>$\frac{17}{3}$ is not $-3$ or $10$. <b>Check:</b></p>
+      $$\frac{2\left(\frac{17}{3}\right)}{\frac{17}{3} + 3} &≟ \frac{3}{\frac{17}{3} - 10} + 2 \\ \frac{\frac{34}{3}}{\frac{26}{3}} &≟ \frac{3}{-\frac{13}{3}} + 2 \\ \frac{17}{13} &= \frac{17}{13} \quad \text{OK}$$
+      <p class="final-ans">$z = \frac{17}{3}$</p>
     </div></details>
-    <details class="sol"><summary><span class="pl">c</span> $x + 3 + \frac{3}{x - 1} = \frac{4 - x}{x - 1}$ <span class="tog"></span></summary><div class="sol-body">
-      <p>The LCD is just $x - 1$, so we need to avoid $x = 1$. Multiply every term by $x - 1$.</p>
-      $$(x - 1)(x + 3) + 3 &= 4 - x \\ x^2 + 2x - 3 + 3 &= 4 - x \\ x^2 + 3x - 4 &= 0$$
-      <p>This time we end up with a quadratic. We'll see how to solve these properly in the next section, but this one factors:</p>
-      $$(x - 1)(x + 4) = 0 \quad\Rightarrow\quad x = 1 \quad\text{OR}\quad x = -4$$
-      <p>We had to avoid $x = 1$, so that one gets thrown out. The other one is fine.</p>
-      <p class="final-ans">$x = -4$</p>
+    <details class="sol"><summary><span class="pl">e</span> $\frac{2}{x + 2} = \frac{-x}{x^2 + 5x + 6}$ <span class="slide-ref">Slides 11–12</span><span class="tog"></span></summary><div class="sol-body">
+      <p>Factor the second denominator.</p>
+      $$\frac{2}{x + 2} = \frac{-x}{(x + 2)(x + 3)}$$
+      <p>So, the LCD is $(x + 2)(x + 3)$, and we will need to avoid $x = -2$ and $x = -3$ so we don't get division by zero. Multiply both sides by the LCD.</p>
+      $$(x + 2)(x + 3)\left(\frac{2}{x + 2}\right) &= \left(\frac{-x}{(x + 2)(x + 3)}\right)(x + 2)(x + 3) \\ 2(x + 3) &= -x \\ 2x + 6 &= -x \\ 3x &= -6 \\ x &= -2$$
+      <p>But $x = -2$ is one of the values we had to avoid, so it can't be a solution. Nothing else is left.</p>
+      <p class="final-ans">The equation has no solution</p>
+    </div></details>
+    <details class="sol"><summary><span class="pl">f</span> $\frac{2}{x + 1} = 4 - \frac{2x}{x + 1}$ <span class="slide-ref">Slides 13–14</span><span class="tog"></span></summary><div class="sol-body">
+      <p>The LCD for this equation is $x + 1$, and we will need to avoid $x = -1$ so we don't get division by zero.</p>
+      $$\left(\frac{2}{x + 1}\right)(x + 1) &= \left(4 - \frac{2x}{x + 1}\right)(x + 1) \\ 2 &= 4(x + 1) - 2x \\ 2 &= 4x + 4 - 2x \\ 2 &= 2x + 4 \\ -2 &= 2x \\ -1 &= x$$
+      <p>Once again we arrive at the single value of $x$ that we needed to avoid, so we didn't really get an answer.</p>
+      <p class="final-ans">The equation has no solution</p>
     </div></details>
   </div>
 
   <!-- ============ Factoring ============ -->
-  <h3 class="mh" id="m-factor">Solving Quadratic Equations by Factoring</h3>
-  <p class="prose">A <b>quadratic equation</b> is any equation that can be written in the standard form</p>
-  <p class="prose">$$ax^2 + bx + c = 0, \quad a \ne 0$$</p>
-  <p class="prose">The only requirement is that there's an $x^2$ term. It's perfectly fine if $b$ and/or $c$ are zero.</p>
-  <p class="prose">Factoring works because of one simple fact: if two numbers multiply to give zero, then at least one of them has to be zero. So once one side of the equation is zero and the other side is factored, we can set each factor equal to zero and solve each of those (much easier) equations.</p>
-  <p class="caution">This ONLY works when one side is zero. Knowing $(x - 4)(x + 3) = 12$ tells us nothing about $x - 4$ or $x + 3$ on their own. Always get everything on one side first.</p>
+  <h3 class="mh" id="m-factor">Quadratic Equations: Solving by Factoring <span class="slide-ref">Slides 15–32</span></h3>
+  <p class="prose">The <b>standard form</b> of a quadratic equation is</p>
+  <p class="prose">$$ax^2 + bx + c = 0, \qquad a \ne 0$$</p>
+  <p class="prose">The only requirement is that there is an $x^2$ in the equation; that's why $a \ne 0$. It is okay if $b$ and/or $c$ are zero. The steps the slides follow for factoring:</p>
+  <ol class="pex-list" style="list-style:decimal">
+    <li>Get the equation in standard form: <b>zero on one side</b>.</li>
+    <li>Factor the other side.</li>
+    <li>Set each factor equal to zero ("… = 0 OR … = 0") and solve each one.</li>
+    <li>Check (the slides check one answer by plugging it in).</li>
+  </ol>
+  <p class="caution">Factoring only works when one side is ZERO. And never divide both sides by $x$: in $5x^2 = 2x$ that would lose the answer $x = 0$ (slide 26).</p>
 
   <div class="pex">
-    <p class="pex-title"><b>Example 3</b> Solve each of the following equations by factoring.</p>
-    <ol class="pex-list"><li>$x^2 - x = 12$</li><li>$x^2 + 40 = -14x$</li><li>$y^2 + 12y + 36 = 0$</li><li>$5x^2 = 2x$</li><li>$5x^3 - 5x^2 - 10x = 0$</li></ol>
-    <details class="sol"><summary><span class="pl">a</span> $x^2 - x = 12$ <span class="tog"></span></summary><div class="sol-body">
-      <p>First, get zero on one side by subtracting 12 from both sides. Then factor.</p>
+    <p class="pex-title"><b>Example 2</b> Solve the equations by factoring.</p>
+    <ol class="pex-list"><li>$x^2 - x = 12$</li><li>$x^2 + 40 = -14x$</li><li>$y^2 + 12y + 36 = 0$</li><li>$4m^2 - 1 = 0$</li><li>$10z^2 + 19z + 6 = 0$</li><li>$5x^2 = 2x$</li><li>$\frac{1}{x + 1} = 1 - \frac{5}{2x - 4}$</li><li>$x + 3 + \frac{3}{x - 1} = \frac{4 - x}{x - 1}$</li><li>$5x^3 - 5x^2 - 10x = 0$</li></ol>
+    <details class="sol"><summary><span class="pl">a</span> $x^2 - x = 12$ <span class="slide-ref">Slide 16</span><span class="tog"></span></summary><div class="sol-body">
+      <p>First get zero on one side (subtract 12), then factor.</p>
       $$x^2 - x - 12 &= 0 \\ (x - 4)(x + 3) &= 0$$
-      <p>Now one side is zero and the other is factored, so set each factor equal to zero.</p>
+      <p>Set each factor equal to zero.</p>
       $$x - 4 = 0 \quad &\text{OR} \quad x + 3 = 0 \\ x = 4 \quad &\text{OR} \quad x = -3$$
-      <p>Let's check $x = 4$: $4^2 - 4 = 16 - 4 = 12$. That works. Checking $x = -3$ is left to you.</p>
+      <p><b>Check</b> $x = -3$:</p>
+      $$(-3)^2 - (-3) &≟ 12 \\ 9 + 3 &≟ 12 \\ 12 &= 12 \quad \text{OK}$$
       <p class="final-ans">$x = 4$ AND $x = -3$</p>
     </div></details>
-    <details class="sol"><summary><span class="pl">b</span> $x^2 + 40 = -14x$ <span class="tog"></span></summary><div class="sol-body">
-      <p>Add $14x$ to both sides to get zero on the right side. We need two numbers that multiply to 40 and add to 14, which are 4 and 10.</p>
-      $$x^2 + 14x + 40 &= 0 \\ (x + 4)(x + 10) &= 0$$
-      $$x + 4 = 0 \quad &\text{OR} \quad x + 10 = 0$$
+    <details class="sol"><summary><span class="pl">b</span> $x^2 + 40 = -14x$ <span class="slide-ref">Slides 17–18</span><span class="tog"></span></summary><div class="sol-body">
+      <p>Add $14x$ to both sides to get zero on the right, then factor (4 and 10 multiply to 40 and add to 14).</p>
+      $$x^2 + 40 + 14x &= 0 \\ (x + 4)(x + 10) &= 0$$
+      <p>The solutions to this equation are,</p>
       <p class="final-ans">$x = -4$ AND $x = -10$</p>
     </div></details>
-    <details class="sol"><summary><span class="pl">c</span> $y^2 + 12y + 36 = 0$ <span class="tog"></span></summary><div class="sol-body">
-      <p>This one is already in standard form, so we can factor right away.</p>
-      $$(y + 6)(y + 6) = 0$$
-      <p>Both factors are the same, so both give $y + 6 = 0$. That means we only get one solution this time.</p>
+    <details class="sol"><summary><span class="pl">c</span> $y^2 + 12y + 36 = 0$ <span class="slide-ref">Slides 19–20</span><span class="tog"></span></summary><div class="sol-body">
+      <p>It's already in standard form. This one is a perfect square.</p>
+      $$y^2 + 12y + 36 &= 0 \\ (y + 6)^2 &= 0 \\ (y + 6)(y + 6) &= 0$$
+      <p>Both factors give the same thing, $y + 6 = 0$, so there is only one solution in this case (a <b>double root</b>).</p>
       <p class="final-ans">$y = -6$</p>
     </div></details>
-    <details class="sol"><summary><span class="pl">d</span> $5x^2 = 2x$ <span class="tog"></span></summary><div class="sol-body">
-      <p>This one causes a lot of trouble, even though it isn't hard. The temptation is to divide both sides by $x$. DO NOT DO THAT! If we divide by $x$ we lose a solution.</p>
-      <p>Instead, move everything to one side and factor out the $x$.</p>
-      $$5x^2 - 2x &= 0 \\ x(5x - 2) &= 0$$
-      $$x = 0 \quad &\text{OR} \quad 5x - 2 = 0$$
-      <p>The second one gives $x = \frac{2}{5}$. Notice that $x = 0$ really is a solution: $5(0)^2 = 0$ and $2(0) = 0$. That's exactly the one we would have lost by dividing.</p>
+    <details class="sol"><summary><span class="pl">d</span> $4m^2 - 1 = 0$ <span class="slide-ref">Slides 21–22</span><span class="tog"></span></summary><div class="sol-body">
+      <p>This is a difference of squares: $4m^2 = (2m)^2$ and $1 = 1^2$.</p>
+      $$4m^2 - 1 &= 0 \\ (2m - 1)(2m + 1) &= 0$$
+      $$2m - 1 = 0 \quad &\text{OR} \quad 2m + 1 = 0 \\ 2m = 1 \quad &\text{OR} \quad 2m = -1 \\ m = \frac{1}{2} \quad &\text{OR} \quad m = -\frac{1}{2}$$
+      <p class="final-ans">$m = \frac{1}{2}$ AND $m = -\frac{1}{2}$</p>
+    </div></details>
+    <details class="sol"><summary><span class="pl">e</span> $10z^2 + 19z + 6 = 0$ <span class="slide-ref">Slides 23–24</span><span class="tog"></span></summary><div class="sol-body">
+      <p>The coefficient of $z^2$ isn't 1, so the factors look like $(5z + \ )(2z + \ )$. Trying the factors of 6 gives</p>
+      $$(5z + 2)(2z + 3) = 0$$
+      <p>(Multiply back to check: $10z^2 + 15z + 4z + 6 = 10z^2 + 19z + 6$.)</p>
+      $$5z + 2 = 0 \ \Rightarrow\ z = -\frac{2}{5} \qquad\text{and}\qquad 2z + 3 = 0 \ \Rightarrow\ z = -\frac{3}{2}$$
+      <p class="final-ans">$z = -\frac{2}{5}$ and $z = -\frac{3}{2}$</p>
+    </div></details>
+    <details class="sol"><summary><span class="pl">f</span> $5x^2 = 2x$ <span class="slide-ref">Slides 25–26</span><span class="tog"></span></summary><div class="sol-body">
+      <p>Don't divide by $x$! Move everything to one side and factor out the $x$.</p>
+      $$5x^2 &= 2x \\ 5x^2 - 2x &= 0 \\ x(5x - 2) &= 0$$
+      $$x = 0 \qquad\text{or}\qquad 5x - 2 = 0 \ \Rightarrow\ x = \frac{2}{5}$$
       <p class="final-ans">$x = 0$ AND $x = \frac{2}{5}$</p>
     </div></details>
-    <details class="sol"><summary><span class="pl">e</span> $5x^3 - 5x^2 - 10x = 0$ <span class="tog"></span></summary><div class="sol-body">
-      <p>This isn't a quadratic (there's an $x^3$), but factoring still works. Every term has a $5x$ in it, so factor that out first, then factor what's left.</p>
+    <details class="sol"><summary><span class="pl">g</span> $\frac{1}{x + 1} = 1 - \frac{5}{2x - 4}$ <span class="slide-ref">Slides 27–28</span><span class="tog"></span></summary><div class="sol-body">
+      <p>The LCD for this problem is $(x + 1)(2x - 4)$, and we will need to avoid $x = -1$ and $x = 2$. Multiply both sides by the LCD.</p>
+      $$(x + 1)(2x - 4)\left(\frac{1}{x + 1}\right) &= (x + 1)(2x - 4)\left(1 - \frac{5}{2x - 4}\right) \\ 2x - 4 &= (x + 1)(2x - 4) - 5(x + 1) \\ 2x - 4 &= 2x^2 - 2x - 4 - 5x - 5$$
+      <p>This time we get a quadratic. Get zero on one side and factor.</p>
+      $$0 &= 2x^2 - 9x - 5 \\ 0 &= (2x + 1)(x - 5)$$
+      <p>Neither answer is $-1$ or $2$, so both are solutions.</p>
+      <p class="final-ans">$x = -\frac{1}{2}$ and $x = 5$</p>
+    </div></details>
+    <details class="sol"><summary><span class="pl">h</span> $x + 3 + \frac{3}{x - 1} = \frac{4 - x}{x - 1}$ <span class="slide-ref">Slides 29–30</span><span class="tog"></span></summary><div class="sol-body">
+      <p>In this case the LCD is $x - 1$, and we will need to avoid $x = 1$.</p>
+      $$(x - 1)\left(x + 3 + \frac{3}{x - 1}\right) &= \left(\frac{4 - x}{x - 1}\right)(x - 1) \\ (x - 1)(x + 3) + 3 &= 4 - x \\ x^2 + 2x - 3 + 3 &= 4 - x \\ x^2 + 3x - 4 &= 0 \\ (x - 1)(x + 4) &= 0$$
+      <p>So, the quadratic that we factored has two solutions, $x = 1$ and $x = -4$. However, when we found the LCD we saw that we needed to avoid $x = 1$. Therefore, this equation has a single solution.</p>
+      <p class="final-ans">$x = -4$</p>
+    </div></details>
+    <details class="sol"><summary><span class="pl">i</span> $5x^3 - 5x^2 - 10x = 0$ <span class="slide-ref">Slides 31–32</span><span class="tog"></span></summary><div class="sol-body">
+      <p>This one has an $x^3$, but factoring still works. Factor out the $5x$ that every term has, then factor what's left.</p>
       $$5x(x^2 - x - 2) &= 0 \\ 5x(x - 2)(x + 1) &= 0$$
-      <p>Now we have three factors, so we get three equations: $5x = 0$, $x - 2 = 0$ and $x + 1 = 0$.</p>
-      <p class="final-ans">$x = 0$, $x = 2$ AND $x = -1$</p>
+      <p>Three factors, so three equations.</p>
+      $$5x = 0 \ &\Rightarrow\ x = 0 \\ x - 2 = 0 \ &\Rightarrow\ x = 2 \\ x + 1 = 0 \ &\Rightarrow\ x = -1$$
+      <p class="final-ans">$x = 0$, $x = 2$ and $x = -1$</p>
     </div></details>
   </div>
 
   <!-- ============ Square root property ============ -->
-  <h3 class="mh" id="m-sqrt">Square Root Property</h3>
-  <p class="prose">The square root property says that</p>
+  <h3 class="mh" id="m-sqrt">Square Root Property <span class="slide-ref">Slides 33–35</span></h3>
+  <p class="prose">The second method of solving quadratics uses the <b>square root property</b>,</p>
   <p class="prose">$$\text{If } p^2 = d \text{ then } p = \pm\sqrt{d}$$</p>
-  <p class="prose">The $\pm$ matters. There are two numbers that square to $d$, a positive one and a negative one, and both are solutions. We use this property when the equation is just "something squared equals a number", with no separate $x$ term. Before taking the square root, make sure the squared part is all by itself on one side.</p>
+  <p class="prose">Steps: get the squared part by itself on one side, take the square root of both sides, and don't forget the $\pm$. That gives <b>two</b> solutions.</p>
 
   <div class="pex">
-    <p class="pex-title"><b>Example 4</b> Use the square root property to solve each of the following.</p>
+    <p class="pex-title"><b>Example 3</b> Use the square root property to solve each equation.</p>
     <ol class="pex-list"><li>$x^2 - 100 = 0$</li><li>$25y^2 - 3 = 0$</li><li>$(2t - 9)^2 = 5$</li></ol>
-    <details class="sol"><summary><span class="pl">a</span> $x^2 - 100 = 0$ <span class="tog"></span></summary><div class="sol-body">
-      <p>Get the $x^2$ by itself, then take the square root of both sides. Remember the $\pm$!</p>
-      $$x^2 &= 100 \\ x &= \pm\sqrt{100} = \pm 10$$
-      <p class="final-ans">$x = 10$ AND $x = -10$</p>
+    <details class="sol"><summary><span class="pl">a</span> $x^2 - 100 = 0$ <span class="slide-ref">Slide 33</span><span class="tog"></span></summary><div class="sol-body">
+      $$x^2 = 100 \qquad x = \pm\sqrt{100} = \pm 10$$
+      <p>There are two solutions here.</p>
+      <p class="final-ans">$x = -10$ and $x = 10$</p>
     </div></details>
-    <details class="sol"><summary><span class="pl">b</span> $25y^2 - 3 = 0$ <span class="tog"></span></summary><div class="sol-body">
-      <p>The only difference from part (a) is the 25 in front of $y^2$. The property needs the $y^2$ completely by itself, so move the 3 over and then divide by 25.</p>
-      $$25y^2 &= 3 \\ y^2 &= \frac{3}{25} \\ y &= \pm\sqrt{\frac{3}{25}} = \pm\frac{\sqrt{3}}{5}$$
-      <p>We split the square root over the top and bottom because $\sqrt{25} = 5$ is a nice number. The answer isn't pretty, but that's fine. Answers like this are common.</p>
-      <p class="final-ans">$y = \frac{\sqrt{3}}{5}$ AND $y = -\frac{\sqrt{3}}{5}$</p>
+    <details class="sol"><summary><span class="pl">b</span> $25y^2 - 3 = 0$ <span class="slide-ref">Slide 34</span><span class="tog"></span></summary><div class="sol-body">
+      <p>Move the 3 over, then divide by 25 so $y^2$ is by itself. Then take the square root.</p>
+      $$25y^2 &= 3 \\ y^2 &= \frac{3}{25} \quad\Rightarrow\quad y = \pm\sqrt{\frac{3}{25}} = \pm\frac{\sqrt{3}}{5}$$
+      <p class="final-ans">$y = \pm\frac{\sqrt{3}}{5}$</p>
     </div></details>
-    <details class="sol"><summary><span class="pl">c</span> $(2t - 9)^2 = 5$ <span class="tog"></span></summary><div class="sol-body">
-      <p>Here the "something squared" is the whole $2t - 9$, and it's already by itself. So apply the property to the whole parenthesis.</p>
-      $$2t - 9 &= \pm\sqrt{5} \\ 2t &= 9 \pm \sqrt{5} \\ t &= \frac{9}{2} \pm \frac{\sqrt{5}}{2}$$
-      <p>If you need decimals: $t \approx 5.61803$ and $t \approx 3.38197$. Unless you're asked for decimals, leave the answer in the exact form.</p>
-      <p class="final-ans">$t = \frac{9}{2} + \frac{\sqrt{5}}{2}$ AND $t = \frac{9}{2} - \frac{\sqrt{5}}{2}$</p>
+    <details class="sol"><summary><span class="pl">c</span> $(2t - 9)^2 = 5$ <span class="slide-ref">Slide 35</span><span class="tog"></span></summary><div class="sol-body">
+      <p>The whole $(2t - 9)$ is the squared part, and it's already by itself.</p>
+      $$2t - 9 &= \pm\sqrt{5} \\ 2t &= 9 \pm \sqrt{5} \\ t &= \frac{1}{2}(9 \pm \sqrt{5}) = \frac{9}{2} \pm \frac{\sqrt{5}}{2}$$
+      $$t = \frac{9}{2} + \frac{\sqrt{5}}{2} = 5.61803 \qquad\text{and}\qquad t = \frac{9}{2} - \frac{\sqrt{5}}{2} = 3.38197$$
+      <p class="final-ans">$t = \frac{9}{2} \pm \frac{\sqrt{5}}{2}$</p>
     </div></details>
   </div>
 
   <!-- ============ Completing the square ============ -->
-  <h3 class="mh" id="m-cts">Completing the Square</h3>
-  <p class="prose">Start with $x^2 + bx$. If we add $\left(\frac{b}{2}\right)^2$ to it, the result always factors as a perfect square:</p>
+  <h3 class="mh" id="m-cts">Completing the Square <span class="slide-ref">Slides 36–43</span></h3>
+  <p class="prose">Let's start with $x^2 + bx$, and notice that the $x^2$ has a coefficient of one. That is required in order to do this. Now add $\left(\frac{b}{2}\right)^2$. Doing this gives the following factorable quadratic:</p>
   <p class="prose">$$x^2 + bx + \left(\frac{b}{2}\right)^2 = \left(x + \frac{b}{2}\right)^2$$</p>
-  <p class="prose">Notice that the number inside the parentheses is $\frac{b}{2}$, sign included. We'll first practice this on expressions (no equals sign), and then use it to solve equations. Once we have a perfect square, the square root property finishes the job.</p>
-  <p class="caution">The number in front of $x^2$ MUST be 1 before you complete the square. If it isn't, divide every term by it first.</p>
+  <p class="prose">The slides first practice this on expressions (Example 4), then use it to solve equations (Example 5). The steps for an equation:</p>
+  <ol class="pex-list" style="list-style:decimal">
+    <li>If the coefficient of $x^2$ isn't 1, divide every term by it.</li>
+    <li>Move the constant to the other side.</li>
+    <li>Compute $\left(\frac{b}{2}\right)^2$ and add it to <b>both</b> sides.</li>
+    <li>Factor the left side as $\left(x + \frac{b}{2}\right)^2$.</li>
+    <li>Finish with the square root property.</li>
+  </ol>
 
   <div class="pex">
-    <p class="pex-title"><b>Example 5</b> Complete the square on each of the following.</p>
+    <p class="pex-title"><b>Example 4</b> Complete the square on each expression.</p>
     <ol class="pex-list"><li>$x^2 - 16x$</li><li>$y^2 + 7y$</li></ol>
-    <details class="sol"><summary><span class="pl">a</span> $x^2 - 16x$ <span class="tog"></span></summary><div class="sol-body">
-      <p>Here $b = -16$. Half of it is $-8$, and $(-8)^2 = 64$. Add 64 and factor.</p>
+    <details class="sol"><summary><span class="pl">a</span> $x^2 - 16x$ <span class="slide-ref">Slide 37</span><span class="tog"></span></summary><div class="sol-body">
+      <p>Here $b = -16$.</p>
+      $$\left(\frac{-16}{2}\right)^2 = (-8)^2 = 64$$
       $$x^2 - 16x + 64 = (x - 8)^2$$
-      <p>This is an <b>expression</b>, not an equation (there's no equals sign), so there's nothing to solve. Some of the slides write "$x = 8$" next to this. That isn't a solution. The 8 is just $\frac{b}{2}$ without its sign.</p>
+      <p>The number inside the parentheses is $\frac{b}{2} = -8$. (The slide writes "$x = 8$" beside this. That's just the 8 in $(x - 8)$; there's no equation here, so nothing is being solved.)</p>
       <p class="final-ans">$x^2 - 16x + 64 = (x - 8)^2$</p>
     </div></details>
-    <details class="sol"><summary><span class="pl">b</span> $y^2 + 7y$ <span class="tog"></span></summary><div class="sol-body">
-      <p>$b = 7$, so half of it is $\frac{7}{2}$, and $\left(\frac{7}{2}\right)^2 = \frac{49}{4}$. Fractions are fine here.</p>
+    <details class="sol"><summary><span class="pl">b</span> $y^2 + 7y$ <span class="slide-ref">Slides 38–39</span><span class="tog"></span></summary><div class="sol-body">
+      <p>Here $b = 7$. Fractions are fine.</p>
+      $$\left(\frac{7}{2}\right)^2 = \frac{49}{4}$$
       $$y^2 + 7y + \frac{49}{4} = \left(y + \frac{7}{2}\right)^2$$
       <p class="final-ans">$y^2 + 7y + \frac{49}{4} = \left(y + \frac{7}{2}\right)^2$</p>
     </div></details>
   </div>
 
   <div class="pex">
-    <p class="pex-title"><b>Example 6</b> Solve each of the following by completing the square.</p>
+    <p class="pex-title"><b>Example 5</b> Solve each equation by completing the square.</p>
     <ol class="pex-list"><li>$x^2 - 6x + 1 = 0$</li><li>$3x^2 - 2x - 1 = 0$</li></ol>
-    <details class="sol"><summary><span class="pl">a</span> $x^2 - 6x + 1 = 0$ <span class="tog"></span></summary><div class="sol-body">
-      <p>The coefficient of $x^2$ is already 1, so start by moving the constant to the other side.</p>
+    <details class="sol"><summary><span class="pl">a</span> $x^2 - 6x + 1 = 0$ <span class="slide-ref">Slides 40–41</span><span class="tog"></span></summary><div class="sol-body">
+      <p>The coefficient of $x^2$ is already 1. Move the constant to the right side.</p>
       $$x^2 - 6x = -1$$
-      <p>Now, half of $-6$ is $-3$, and $(-3)^2 = 9$. We add 9 to <b>both</b> sides. If we only added it to the left side, the equation would no longer be true.</p>
+      <p>Compute the number to add:</p>
+      $$\left(\frac{-6}{2}\right)^2 = (-3)^2 = 9$$
+      <p>Add 9 to both sides and factor.</p>
       $$x^2 - 6x + 9 &= -1 + 9 \\ (x - 3)^2 &= 8$$
-      <p>The left side is a perfect square, so the square root property finishes it off.</p>
-      $$x - 3 &= \pm\sqrt{8} \\ x &= 3 \pm \sqrt{8}$$
-      <p class="final-ans">$x = 3 + \sqrt{8}$ AND $x = 3 - \sqrt{8}$</p>
+      <p>Now use the square root property.</p>
+      $$x - 3 = \pm\sqrt{8} \quad\Rightarrow\quad x = 3 \pm \sqrt{8}$$
+      <p class="final-ans">$x = 3 \pm \sqrt{8}$</p>
     </div></details>
-    <details class="sol"><summary><span class="pl">b</span> $3x^2 - 2x - 1 = 0$ <span class="tog"></span></summary><div class="sol-body">
-      <p>This time the coefficient of $x^2$ is 3, not 1. So the very first thing to do is divide <b>every</b> term by 3, then move the constant over.</p>
+    <details class="sol"><summary><span class="pl">b</span> $3x^2 - 2x - 1 = 0$ <span class="slide-ref">Slides 42–43</span><span class="tog"></span></summary><div class="sol-body">
+      <p>The coefficient of $x^2$ is 3, so first divide every term by 3. Then move the constant over.</p>
       $$x^2 - \frac{2}{3}x - \frac{1}{3} &= 0 \\ x^2 - \frac{2}{3}x &= \frac{1}{3}$$
-      <p>Half of $-\frac{2}{3}$ is $-\frac{1}{3}$, and $\left(-\frac{1}{3}\right)^2 = \frac{1}{9}$. Add that to both sides and factor.</p>
+      <p>Compute the number to add. Here $b = -\frac{2}{3}$.</p>
+      $$\left(\frac{-\frac{2}{3}}{2}\right)^2 = \left(-\frac{2}{3} \cdot \frac{1}{2}\right)^2 = \left(-\frac{1}{3}\right)^2 = \frac{1}{9}$$
+      <p>Add it to both sides and factor.</p>
       $$x^2 - \frac{2}{3}x + \frac{1}{9} &= \frac{1}{3} + \frac{1}{9} \\ \left(x - \frac{1}{3}\right)^2 &= \frac{4}{9}$$
-      <p>Now use the square root property. Since $\sqrt{\frac{4}{9}} = \frac{2}{3}$, this one comes out nicely.</p>
-      $$x - \frac{1}{3} &= \pm\frac{2}{3} \\ x &= \frac{1}{3} \pm \frac{2}{3}$$
+      <p>Square root property:</p>
+      $$x - \frac{1}{3} = \pm\sqrt{\frac{4}{9}} \quad\Rightarrow\quad x = \frac{1}{3} \pm \frac{2}{3}$$
+      <p>So $x = \frac{1}{3} + \frac{2}{3} = 1$ and $x = \frac{1}{3} - \frac{2}{3} = -\frac{1}{3}$.</p>
       <p class="final-ans">$x = 1$ AND $x = -\frac{1}{3}$</p>
     </div></details>
   </div>
 
   <!-- ============ Quadratic formula ============ -->
-  <h3 class="mh" id="m-qf">Quadratic Formula</h3>
-  <p class="prose">The quadratic formula solves <b>any</b> quadratic equation, as long as it's in standard form $ax^2 + bx + c = 0$ first:</p>
+  <h3 class="mh" id="m-qf">Quadratic Formula <span class="slide-ref">Slides 44–47</span></h3>
+  <p class="prose">For any quadratic equation in standard form $ax^2 + bx + c = 0$,</p>
   <p class="prose">$$x = \frac{-b \pm \sqrt{b^2 - 4ac}}{2a}$$</p>
-  <p class="caution">Get the equation into standard form BEFORE you read off $a$, $b$ and $c$, and keep their signs. Put parentheses around every number you substitute, especially negative ones. Most mistakes with the formula are sign mistakes.</p>
+  <p class="prose">The slides always do it in this order: (1) put the equation in standard form, (2) write down $a$, $b$ and $c$, (3) plug them into the formula in parentheses, (4) simplify the square root, and (5) split the $\pm$ if the root comes out to a whole number.</p>
+  <p class="caution">Read $a$, $b$ and $c$ only AFTER the equation is in standard form, and keep their signs.</p>
 
   <div class="pex">
-    <p class="pex-title"><b>Example 7</b> Use the quadratic formula to solve each of the following.</p>
+    <p class="pex-title"><b>Example 6</b> Use the quadratic formula to solve each equation.</p>
     <ol class="pex-list"><li>$x^2 + 2x = 7$</li><li>$7t^2 = 6 - 19t$</li><li>$\frac{3}{y - 2} = \frac{1}{y} + 1$</li></ol>
-    <details class="sol"><summary><span class="pl">a</span> $x^2 + 2x = 7$ <span class="tog"></span></summary><div class="sol-body">
-      <p>First, standard form: subtract 7 from both sides to get $x^2 + 2x - 7 = 0$. So $a = 1$, $b = 2$ and $c = -7$. Plug these into the formula.</p>
-      $$x &= \frac{-2 \pm \sqrt{(2)^2 - 4(1)(-7)}}{2(1)} \\ &= \frac{-2 \pm \sqrt{4 + 28}}{2} \\ &= \frac{-2 \pm \sqrt{32}}{2}$$
-      <p>We can simplify the root: $\sqrt{32} = \sqrt{16 \cdot 2} = 4\sqrt{2}$. Then divide both terms on top by 2.</p>
-      $$x = \frac{-2 \pm 4\sqrt{2}}{2} = -1 \pm 2\sqrt{2}$$
-      <p class="final-ans">$x = -1 + 2\sqrt{2}$ AND $x = -1 - 2\sqrt{2}$</p>
+    <details class="sol"><summary><span class="pl">a</span> $x^2 + 2x = 7$ <span class="slide-ref">Slide 45</span><span class="tog"></span></summary><div class="sol-body">
+      <p>Standard form, then $a$, $b$, $c$.</p>
+      $$x^2 + 2x - 7 = 0 \qquad a = 1 \quad b = 2 \quad c = -7$$
+      $$x &= \frac{-2 \pm \sqrt{(2)^2 - 4(1)(-7)}}{2(1)} \\ &= \frac{-2 \pm \sqrt{32}}{2} = \frac{-2 \pm \sqrt{(16)2}}{2} = \frac{-2 \pm 4\sqrt{2}}{2}$$
+      <p>Factor a 2 out of the top and cancel it.</p>
+      $$= \frac{2(-1 \pm 2\sqrt{2})}{2} = -1 \pm 2\sqrt{2}$$
+      <p class="final-ans">$x = -1 \pm 2\sqrt{2}$</p>
     </div></details>
-    <details class="sol"><summary><span class="pl">b</span> $7t^2 = 6 - 19t$ <span class="tog"></span></summary><div class="sol-body">
-      <p>Don't read $a$, $b$ and $c$ off the equation as it's written! First move everything to the left side.</p>
-      $$7t^2 + 19t - 6 = 0 \qquad a = 7,\ b = 19,\ c = -6$$
-      $$t &= \frac{-19 \pm \sqrt{(19)^2 - 4(7)(-6)}}{2(7)} \\ &= \frac{-19 \pm \sqrt{361 + 168}}{14} \\ &= \frac{-19 \pm \sqrt{529}}{14} = \frac{-19 \pm 23}{14}$$
-      <p>Now split the $\pm$ into its two cases: $\frac{-19 + 23}{14} = \frac{4}{14} = \frac{2}{7}$ and $\frac{-19 - 23}{14} = \frac{-42}{14} = -3$.</p>
-      <p>Notice that we got rational numbers. That tells us this equation could also have been factored: $(7t - 2)(t + 3) = 0$.</p>
-      <p class="final-ans">$t = \frac{2}{7}$ AND $t = -3$</p>
+    <details class="sol"><summary><span class="pl">b</span> $7t^2 = 6 - 19t$ <span class="slide-ref">Slide 46</span><span class="tog"></span></summary><div class="sol-body">
+      $$7t^2 + 19t - 6 = 0 \qquad a = 7 \quad b = 19 \quad c = -6$$
+      $$t &= \frac{-19 \pm \sqrt{(19)^2 - 4(7)(-6)}}{2(7)} \\ &= \frac{-19 \pm \sqrt{361 + 168}}{14} \\ &= \frac{-19 \pm \sqrt{529}}{14} \\ &= \frac{-19 \pm 23}{14}$$
+      <p>The root is a whole number, so split the $\pm$.</p>
+      $$t = \frac{-19 + 23}{14} = \frac{2}{7} \qquad t = \frac{-19 - 23}{14} = -3$$
+      <p class="final-ans">$t = \frac{2}{7}$ and $t = -3$</p>
     </div></details>
-    <details class="sol"><summary><span class="pl">c</span> $\frac{3}{y - 2} = \frac{1}{y} + 1$ <span class="tog"></span></summary><div class="sol-body">
-      <p>The variable is in a denominator again, so first note the values to avoid: $y = 2$ and $y = 0$. The LCD is $y(y - 2)$. Multiply every term by it.</p>
-      $$3y &= (y - 2) + y(y - 2) \\ 3y &= y - 2 + y^2 - 2y \\ 0 &= y^2 - 4y - 2$$
-      <p>That's a quadratic in standard form with $a = 1$, $b = -4$, $c = -2$.</p>
+    <details class="sol"><summary><span class="pl">c</span> $\frac{3}{y - 2} = \frac{1}{y} + 1$ <span class="slide-ref">Slide 47</span><span class="tog"></span></summary><div class="sol-body">
+      <p>LCD: $y(y - 2)$ (avoid $y = 0$ and $y = 2$). Multiply both sides by it.</p>
+      $$(y)(y - 2)\left(\frac{3}{y - 2}\right) &= \left(\frac{1}{y} + 1\right)(y)(y - 2) \\ 3y &= y - 2 + y(y - 2) \\ 3y &= y - 2 + y^2 - 2y \\ 0 &= y^2 - 4y - 2$$
+      $$a = 1 \quad b = -4 \quad c = -2$$
       $$y &= \frac{-(-4) \pm \sqrt{(-4)^2 - 4(1)(-2)}}{2(1)} \\ &= \frac{4 \pm \sqrt{24}}{2} = \frac{4 \pm 2\sqrt{6}}{2} = 2 \pm \sqrt{6}$$
-      <p>Neither of these is 0 or 2, so both are solutions.</p>
-      <p class="final-ans">$y = 2 + \sqrt{6}$ AND $y = 2 - \sqrt{6}$</p>
+      <p>Neither answer is 0 or 2, so both are solutions.</p>
+      <p class="final-ans">$y = 2 \pm \sqrt{6}$</p>
     </div></details>
   </div>
 </section>

@@ -65,245 +65,395 @@
 <!-- 3 -->
 <section class="sec" id="solve">
   <h2><span class="no">3</span>How to solve it</h2>
-  <p class="prose">A <b>solution</b> to a system of equations is a set of values, one per variable, that makes <b>every</b> equation true at the same time. With two variables, it's the point where the two lines cross. In this section we'll go through every method in the Topic 6 slides: substitution and elimination first, then the matrix methods (augmented matrices, determinants and Cramer's Rule), and finally the matrix operations from Part 4.</p>
-  <p class="prose">The slides stop at three equations with three variables. However, the matrix methods work exactly the same way for bigger systems, so at the end of the augmented matrix and determinant parts there's a <b>4×4 example</b> to show that.</p>
-  <div class="method-index"><a href="#m-sub">Substitution</a><a href="#m-elim">Elimination</a><a href="#m-three">Three variables</a><a href="#m-aug">Augmented matrices</a><a href="#m-det">Determinants</a><a href="#m-cramer">Cramer's Rule</a><a href="#m-ops">Matrix operations</a></div>
+  <div class="focus"><b>Main focus of the slides</b>The slides "focus exclusively on systems of two equations with two unknowns and three equations with three unknowns", solved by four methods in this order: <b>substitution → elimination → augmented matrices (Gauss-Jordan) → Cramer's Rule</b>. A key idea runs through all of them: a system has either <b>exactly one solution</b>, <b>no solution</b> (inconsistent), or <b>infinitely many solutions</b> (dependent). Part 4 then covers the basic matrix operations.</div>
+  <p class="prose">This section follows the four Topic 6 slide decks in order. Every example from the slides is worked here with the same steps the slides use. The two <span class="extra-tag" style="margin:0">4×4</span> examples are extras that show the same methods on a bigger system.</p>
+  <div class="flow"><span>Part 1: Substitution &amp; Elimination</span><i>→</i><span>Part 2: Augmented matrices</span><i>→</i><span>Part 3: Determinants &amp; Cramer</span><i>→</i><span>Part 4: Matrix operations</span></div>
+  <div class="method-index"><a href="#m-sol">What a solution is</a><a href="#m-sub">Substitution</a><a href="#m-elim">Elimination</a><a href="#m-three">Three variables</a><a href="#m-aug">Augmented matrices</a><a href="#m-det">Determinants</a><a href="#m-cramer">Cramer's Rule</a><a href="#m-ops">Matrix operations</a></div>
   <div class="notes-bar"><button type="button">Show All Solutions</button><button type="button">Hide All Solutions</button></div>
 
+  <!-- ============ What is a solution ============ -->
+  <h3 class="mh" id="m-sol">Linear Systems with Two Variables <span class="slide-ref">Part 1 · Slides 2–5</span></h3>
+  <p class="prose">A linear system of two equations with two variables is any system that can be written as $ax + by = p$, $cx + dy = q$. It's called <b>linear</b> because the variables are only to the first power, only in the numerator, and never multiplied together.</p>
+  <p class="prose">A <b>solution</b> is a value of $x$ and a value of $y$ that, when substituted into the equations, satisfies <b>both</b> equations at the same time. On a graph, it's the point where the two lines intersect.</p>
+  <div class="pex">
+    <p class="pex-title"><b>Example 1</b> Show that $x = 2$, $y = -1$ is a solution of $3x - y = 7$ and $2x + 3y = 1$.</p>
+    <details class="sol"><summary><span class="pl">a</span> check $(2, -1)$ <span class="slide-ref">Slides 4–5</span><span class="tog"></span></summary><div class="sol-body">
+      <p>Plug $x = 2$ and $y = -1$ into both equations.</p>
+      $$3(2) - (-1) &= 7 \\ 2(2) + 3(-1) &= 1$$
+      <p>Both equations are true, so $(2, -1)$ is a solution. It's the point where the lines $3x - y = 7$ and $2x + 3y = 1$ cross.</p>
+      <p class="final-ans">Yes, $(2, -1)$ is a solution</p>
+    </div></details>
+  </div>
+
   <!-- ============ Substitution ============ -->
-  <h3 class="mh" id="m-sub">Method of Substitution</h3>
-  <p class="prose">The idea is simple: solve one of the equations for one of the variables, and then substitute that into the <b>other</b> equation. That leaves one equation with one variable, which we already know how to solve. Once we have that value, we plug it back in to get the other variable.</p>
-  <p class="prose">It doesn't matter which equation or variable you pick, but you can make life easier by picking a variable that has no number in front of it. That way you won't get fractions.</p>
+  <h3 class="mh" id="m-sub">Method of Substitution <span class="slide-ref">Part 1 · Slides 6–8</span></h3>
+  <p class="prose">Steps from the slides:</p>
+  <ol class="pex-list" style="list-style:decimal">
+    <li>Solve one of the equations for one of the variables.</li>
+    <li>Substitute it into the <b>other</b> equation and solve.</li>
+    <li>Substitute that answer back into the equation from step 1 to get the other variable.</li>
+  </ol>
+  <p class="caution">If the variables cancel and you get something false like $-12 = 1$, the system has <b>no solution</b>: the lines are parallel (slide 8). This is called <b>inconsistent</b>.</p>
 
   <div class="pex">
-    <p class="pex-title"><b>Example 1</b> Solve each of the following systems by substitution.</p>
-    <ol class="pex-list"><li>$3x - y = 7$ and $2x + 3y = 1$</li><li>$5x + 4y = 1$ and $3x - 6y = 2$</li></ol>
-    <details class="sol"><summary><span class="pl">a</span> $3x - y = 7$, $\ 2x + 3y = 1$ <span class="tog"></span></summary><div class="sol-body">
-      <p>The $y$ in the first equation has no number in front of it (well, a $-1$), so let's solve that one for $y$.</p>
-      $$-y &= 7 - 3x \\ y &= 3x - 7$$
-      <p>Now substitute this into the <b>second</b> equation. Be careful to put it in parentheses, because the 3 has to multiply the whole thing.</p>
+    <p class="pex-title"><b>Example 2</b> Solve each system by substitution.</p>
+    <ol class="pex-list"><li>$3x - y = 7$, $\ 2x + 3y = 1$</li><li>$5x + 4y = 1$, $\ 3x - 6y = 2$</li><li>$x - y = 6$, $\ -2x + 2y = 1$</li></ol>
+    <details class="sol"><summary><span class="pl">a</span> $3x - y = 7$, $\ 2x + 3y = 1$ <span class="slide-ref">Slide 6</span><span class="tog"></span></summary><div class="sol-body">
+      <p>Solve the first equation for $y$ (it has no number in front of it).</p>
+      $$3x - 7 = y \quad\Rightarrow\quad y = 3x - 7$$
+      <p>Substitute into the second equation.</p>
       $$2x + 3(3x - 7) &= 1 \\ 2x + 9x - 21 &= 1 \\ 11x &= 22 \\ x &= 2$$
-      <p>Finally, plug $x = 2$ back into the equation we got in the first step.</p>
-      $$y = 3(2) - 7 = -1$$
-      <p>Let's check it in both original equations: $3(2) - (-1) = 7$ and $2(2) + 3(-1) = 1$. Both work.</p>
-      <p class="final-ans">$x = 2$ AND $y = -1$, or the point $(2, -1)$</p>
+      <p>Substitute back: $y = 3(2) - 7 = -1$.</p>
+      <p class="final-ans">$x = 2$ and $y = -1$, as we noted above</p>
     </div></details>
-    <details class="sol"><summary><span class="pl">b</span> $5x + 4y = 1$, $\ 3x - 6y = 2$ <span class="tog"></span></summary><div class="sol-body">
-      <p>This time every variable has a number in front of it, so we're going to get fractions no matter what. That's okay. Let's solve the second equation for $x$.</p>
-      $$3x &= 6y + 2 \\ x &= 2y + \frac{2}{3}$$
-      <p>Substitute this into the first equation and solve for $y$.</p>
-      $$5\left(2y + \frac{2}{3}\right) + 4y &= 1 \\ 10y + \frac{10}{3} + 4y &= 1 \\ 14y &= 1 - \frac{10}{3} = -\frac{7}{3} \\ y &= -\frac{7}{3} \cdot \frac{1}{14} = -\frac{1}{6}$$
-      <p>Now plug this back into the substitution.</p>
+    <details class="sol"><summary><span class="pl">b</span> $5x + 4y = 1$, $\ 3x - 6y = 2$ <span class="slide-ref">Slide 7</span><span class="tog"></span></summary><div class="sol-body">
+      <p>Solve the second equation for $x$.</p>
+      $$3x = 6y + 2 \quad\Rightarrow\quad x = 2y + \frac{2}{3}$$
+      <p>Substitute into the first equation.</p>
+      $$5\left(2y + \frac{2}{3}\right) + 4y &= 1 \\ 10y + \frac{10}{3} + 4y &= 1 \\ 14y &= 1 - \frac{10}{3} = -\frac{7}{3} \\ y &= -\left(\frac{7}{3}\right)\left(\frac{1}{14}\right) = -\frac{1}{6}$$
+      <p>Finally, substitute this into the original substitution to find $x$.</p>
       $$x = 2\left(-\frac{1}{6}\right) + \frac{2}{3} = -\frac{1}{3} + \frac{2}{3} = \frac{1}{3}$$
-      <p class="final-ans">$x = \frac{1}{3}$ AND $y = -\frac{1}{6}$</p>
+      <p class="final-ans">$x = \frac{1}{3}$ and $y = -\frac{1}{6}$</p>
+    </div></details>
+    <details class="sol"><summary><span class="pl">c</span> $x - y = 6$, $\ -2x + 2y = 1$ <span class="slide-ref">Slide 8</span><span class="tog"></span></summary><div class="sol-body">
+      <p>Solve the first equation for $x$ and substitute.</p>
+      $$x &= 6 + y \\ -2(6 + y) + 2y &= 1 \\ -12 - 2y + 2y &= 1 \\ -12 &= 1 \ ??$$
+      <p>The $y$'s cancelled and we got something that is never true. On the graph these are two <b>parallel lines</b>, so they never meet.</p>
+      <p class="final-ans">No solution: the system is inconsistent</p>
     </div></details>
   </div>
 
   <!-- ============ Elimination ============ -->
-  <h3 class="mh" id="m-elim">Method of Elimination</h3>
-  <p class="prose">In this method we multiply one or both equations by numbers so that the coefficients of one variable are the same number with opposite signs. When we then add the two equations together, that variable is <b>eliminated</b>, and we can solve for the one that's left.</p>
-  <p class="caution">When you multiply an equation by a number, multiply EVERY term, including the number on the right side. Forgetting the right side is the most common mistake here.</p>
+  <h3 class="mh" id="m-elim">Method of Elimination <span class="slide-ref">Part 1 · Slides 9–16</span></h3>
+  <p class="prose">Steps from the slides:</p>
+  <ol class="pex-list" style="list-style:decimal">
+    <li>Multiply one or both equations (every term!) so that one variable has coefficients that are the same number with opposite signs. The slides write this as "× 3", "× 2", "same".</li>
+    <li>Add the equations. That variable is eliminated; solve for the other one.</li>
+    <li>Plug that value into one of the original equations to get the other variable.</li>
+  </ol>
+  <p class="caution">If EVERYTHING cancels and you get $0 = 0$, there are <b>infinitely many solutions</b> (slides 11–13). This is called <b>dependent</b>. A system will have exactly one solution, no solution, or infinitely many solutions.</p>
 
   <div class="pex">
-    <p class="pex-title"><b>Example 2</b> Solve the following system by elimination.</p>
-    <ol class="pex-list"><li>$2x + 4y = -10$ and $6x + 3y = 6$</li></ol>
-    <details class="sol"><summary><span class="pl">a</span> $2x + 4y = -10$, $\ 6x + 3y = 6$ <span class="tog"></span></summary><div class="sol-body">
-      <p>Look at the $x$'s: we have $2x$ and $6x$. If we multiply the first equation by $-3$, we'll get $-6x$, which will cancel the $6x$ in the second equation.</p>
-      $$-3(2x + 4y) &= -3(-10) \\ -6x - 12y &= 30$$
-      <p>Now add this to the second equation, term by term. The $x$'s are gone.</p>
-      $$-6x - 12y + 6x + 3y &= 30 + 6 \\ -9y &= 36 \\ y &= -4$$
-      <p>To get $x$, plug $y = -4$ into either original equation. We'll use the first one.</p>
+    <p class="pex-title"><b>Example 3</b> Solve each system by elimination.</p>
+    <ol class="pex-list"><li>$5x + 4y = 1$, $\ 3x - 6y = 2$</li><li>$2x + 4y = -10$, $\ 6x + 3y = 6$</li><li>$2x + 5y = -1$, $\ -10x - 25y = 5$</li></ol>
+    <details class="sol"><summary><span class="pl">a</span> $5x + 4y = 1$, $\ 3x - 6y = 2$ <span class="slide-ref">Slide 9</span><span class="tog"></span></summary><div class="sol-body">
+      <p>This is the same system as Example 2(b). To eliminate $y$, multiply the first equation by 3 and the second by 2, so we get $12y$ and $-12y$.</p>
+      $$15x + 12y &= 3 \\ 6x - 12y &= 4$$
+      <p>Add them.</p>
+      $$21x = 7 \quad\Rightarrow\quad x = \frac{1}{3}$$
+      <p>Plug into the second equation.</p>
+      $$3\left(\frac{1}{3}\right) - 6y &= 2 \\ 1 - 6y &= 2 \\ -6y &= 1 \\ y &= -\frac{1}{6}$$
+      <p>Same answer as with substitution, as it should be.</p>
+      <p class="final-ans">$x = \frac{1}{3}$ and $y = -\frac{1}{6}$</p>
+    </div></details>
+    <details class="sol"><summary><span class="pl">b</span> $2x + 4y = -10$, $\ 6x + 3y = 6$ <span class="slide-ref">Slide 10</span><span class="tog"></span></summary><div class="sol-body">
+      <p>Multiply the first equation by $-3$ and keep the second the same. Then the $x$'s are $-6x$ and $6x$.</p>
+      $$-6x - 12y &= 30 \\ 6x + 3y &= 6$$
+      <p>Add them.</p>
+      $$-9y = 36 \quad\Rightarrow\quad y = -4$$
+      <p>Plug into the first equation.</p>
       $$2x + 4(-4) &= -10 \\ 2x - 16 &= -10 \\ 2x &= 6 \\ x &= 3$$
-      <p class="final-ans">$x = 3$ AND $y = -4$</p>
+      <p class="final-ans">$x = 3$ and $y = -4$</p>
+    </div></details>
+    <details class="sol"><summary><span class="pl">c</span> $2x + 5y = -1$, $\ -10x - 25y = 5$ <span class="slide-ref">Slides 11–13</span><span class="tog"></span></summary><div class="sol-body">
+      <p>Multiply the first equation by 5 and keep the second the same.</p>
+      $$10x + 25y &= -5 \\ -10x - 25y &= 5$$
+      <p>Add them, and everything cancels:</p>
+      $$0 = 0$$
+      <p>That's always true, so any $x$ works as long as $y$ goes with it. Solve the first equation for $y$:</p>
+      $$5y = -2x - 1 \quad\Rightarrow\quad y = -\frac{2}{5}x - \frac{1}{5}$$
+      <p>We usually write the solution by letting $x = t$, where $t$ is any real number.</p>
+      $$x = t, \qquad y = -\frac{2}{5}t - \frac{1}{5}$$
+      <p>To show these really are solutions, try a couple of values of $t$. For $t = 0$: $x = 0$, $y = -\frac{1}{5}$. Plug into both equations: $2(0) + 5\left(-\frac{1}{5}\right) = -1$ and $-10(0) - 25\left(-\frac{1}{5}\right) = 5$. For $t = -3$: $x = -3$, $y = \frac{6}{5} - \frac{1}{5} = 1$, and again both equations work.</p>
+      <p class="final-ans">Infinitely many solutions (dependent): $x = t$, $y = -\frac{2}{5}t - \frac{1}{5}$</p>
+    </div></details>
+  </div>
+
+  <div class="pex">
+    <p class="pex-title"><b>Example 4</b> Solve each system. <span class="slide-ref">Slides 14–16</span></p>
+    <ol class="pex-list"><li>$x - 7y = -11$, $\ 5x + 2y = -18$</li><li>$7x - 8y = -12$, $\ -4x + 2y = 3$</li><li>$6x - 5y = 8$, $\ -12x + 2y = 0$</li></ol>
+    <details class="sol"><summary><span class="pl">a</span> $x - 7y = -11$, $\ 5x + 2y = -18$ <span class="slide-ref">Slide 14</span><span class="tog"></span></summary><div class="sol-body">
+      <p>The $x$ in the first equation has no number in front, so use substitution.</p>
+      $$x - 7y = -11 \quad\Rightarrow\quad x = 7y - 11$$
+      $$5(7y - 11) + 2y &= -18 \\ 35y - 55 + 2y &= -18 \\ 37y &= 37 \\ y &= 1$$
+      $$x = 7(1) - 11 = -4$$
+      <p class="final-ans">$x = -4$, $y = 1$</p>
+    </div></details>
+    <details class="sol"><summary><span class="pl">b</span> $7x - 8y = -12$, $\ -4x + 2y = 3$ <span class="slide-ref">Slide 15</span><span class="tog"></span></summary><div class="sol-body">
+      <p>Solve the second equation for $y$.</p>
+      $$2y = 4x + 3 \quad\Rightarrow\quad y = 2x + \frac{3}{2}$$
+      <p>Substitute into the first.</p>
+      $$7x - 8\left(2x + \frac{3}{2}\right) &= -12 \\ 7x - 16x - 12 &= -12 \\ -9x &= 0 \quad\Rightarrow\quad x = 0$$
+      $$y = 2(0) + \frac{3}{2} = \frac{3}{2}$$
+      <p class="final-ans">$x = 0$, $y = \frac{3}{2}$</p>
+    </div></details>
+    <details class="sol"><summary><span class="pl">c</span> $6x - 5y = 8$, $\ -12x + 2y = 0$ <span class="slide-ref">Slide 16</span><span class="tog"></span></summary><div class="sol-body">
+      <p>Multiply the first equation by 2 so the $x$'s are $12x$ and $-12x$, then add.</p>
+      $$12x - 10y &= 16 \\ -12x + 2y &= 0 \\ -8y &= 16 \quad\Rightarrow\quad y = -2$$
+      $$6x - 5(-2) &= 8 \\ 6x + 10 &= 8 \\ 6x &= -2 \quad\Rightarrow\quad x = -\frac{1}{3}$$
+      <p class="final-ans">$x = -\frac{1}{3}$, $y = -2$</p>
     </div></details>
   </div>
 
   <!-- ============ Three variables ============ -->
-  <h3 class="mh" id="m-three">Linear Systems with Three Variables</h3>
-  <p class="prose">Nothing new happens with three variables. We use exactly the same two methods, just more times. The plan is always the same:</p>
-  <p class="prose">Use the equations in pairs to eliminate the <b>same</b> variable twice. That leaves two equations with two variables, which we solve like before. Then plug back in to get the third variable.</p>
+  <h3 class="mh" id="m-three">Linear Systems with Three Variables <span class="slide-ref">Part 1 · Slides 17–22</span></h3>
+  <p class="prose">The slides take the methods from two variables and use them on three equations and three variables. The plan: use elimination to remove the <b>same</b> variable from two of the equations, then remove a second variable, solve for the one left, and substitute back. The slides label each move like "$R_1 + R_2 = R_2$" (replace equation 2 with equation 1 plus equation 2).</p>
 
   <div class="pex">
-    <p class="pex-title"><b>Example 3</b> Solve each of the following systems.</p>
+    <p class="pex-title"><b>Example 5</b> Solve each system.</p>
     <ol class="pex-list"><li>$x - 2y + 3z = 7$, $\ 2x + y + z = 4$, $\ -3x + 2y - 2z = -10$</li><li>$2x - 4y + 5z = -33$, $\ 4x - y = -5$, $\ -2x + 2y - 3z = 19$</li></ol>
-    <details class="sol"><summary><span class="pl">a</span> $x - 2y + 3z = 7$, $\ 2x + y + z = 4$, $\ -3x + 2y - 2z = -10$ <span class="tog"></span></summary><div class="sol-body">
-      <p>If we multiply the second equation by 2, its $y$ term becomes $+2y$. Then adding the first equation ($-2y$) to it will eliminate $y$. So, first multiply the second equation by 2.</p>
+    <details class="sol"><summary><span class="pl">a</span> $x - 2y + 3z = 7$, $\ 2x + y + z = 4$, $\ -3x + 2y - 2z = -10$ <span class="slide-ref">Slides 18–21</span><span class="tog"></span></summary><div class="sol-body">
+      <p>In this case, if we multiply the second equation by 2 it will be fairly simple to eliminate the $y$ term from the second and third equations by adding the first equation to both of them. So first: first equation same, second × 2, third same.</p>
       $$x - 2y + 3z &= 7 \\ 4x + 2y + 2z &= 8 \\ -3x + 2y - 2z &= -10$$
-      <p>Now add the first equation to the second, and the first equation to the third. In both cases the $y$'s cancel.</p>
+      <p>Now replace the second equation with the sum of the first and second, and the third with the sum of the first and third ($R_1 = R_1$, $R_1 + R_2 = R_2$, $R_1 + R_3 = R_3$).</p>
       $$x - 2y + 3z &= 7 \\ 5x + 5z &= 15 \\ -2x + z &= -3$$
-      <p>The last two equations only have $x$ and $z$. To eliminate $z$, multiply the third one by $-5$ and add it to the second.</p>
-      $$5x + 5z &= 15 \\ 10x - 5z &= 15 \\ 15x &= 30$$
-      <p>So $x = 2$. Plug that into $5x + 5z = 15$ to get $z$.</p>
-      $$5(2) + 5z &= 15 \\ 5z &= 5 \\ z &= 1$$
-      <p>Finally, plug both $x$ and $z$ into the first equation to get $y$.</p>
-      $$2 - 2y + 3(1) &= 7 \\ -2y + 5 &= 7 \\ y &= -1$$
-      <p class="final-ans">$x = 2$, $y = -1$ AND $z = 1$</p>
+      <p>We've eliminated $y$ from two equations. Now eliminate $z$: multiply the third equation by $-5$ (the others stay the same).</p>
+      $$x - 2y + 3z &= 7 \\ 5x + 5z &= 15 \\ 10x - 5z &= 15$$
+      <p>Replace the third equation with the sum of the second and third ($R_2 + R_3 = R_3$).</p>
+      $$x - 2y + 3z &= 7 \\ 5x + 5z &= 15 \\ 15x &= 30$$
+      <p>The third equation quickly gives $x = 2$. Plug this into the second equation to get $z$.</p>
+      $$5(2) + 5z &= 15 \\ 10 + 5z &= 15 \\ 5z &= 5 \\ z &= 1$$
+      <p>Finally, substitute both $x$ and $z$ into the first equation to get $y$.</p>
+      $$2 - 2y + 3(1) &= 7 \\ -2y + 5 &= 7 \\ -2y &= 2 \\ y &= -1$$
+      <p class="final-ans">$x = 2$, $y = -1$ and $z = 1$</p>
     </div></details>
-    <details class="sol"><summary><span class="pl">b</span> $2x - 4y + 5z = -33$, $\ 4x - y = -5$, $\ -2x + 2y - 3z = 19$ <span class="tog"></span></summary><div class="sol-body">
-      <p>The second equation has no $z$ and a lonely $y$, so substitution is quicker here. Solve it for $y$.</p>
+    <details class="sol"><summary><span class="pl">b</span> $2x - 4y + 5z = -33$, $\ 4x - y = -5$, $\ -2x + 2y - 3z = 19$ <span class="slide-ref">Slide 22</span><span class="tog"></span></summary><div class="sol-body">
+      <p>The second equation has no $z$, so solve it for $y$ and substitute into the other two.</p>
       $$y = 4x + 5$$
-      <p>Substitute that into the other two equations and simplify.</p>
-      $$2x - 4(4x + 5) + 5z &= -33 \quad\Rightarrow\quad -14x + 5z = -13 \\ -2x + 2(4x + 5) - 3z &= 19 \quad\Rightarrow\quad 6x - 3z = 9$$
-      <p>Now we have two equations in $x$ and $z$. Multiply the first by 3 and the second by 5, so the $z$'s become $15z$ and $-15z$, and add.</p>
+      $$2x - 4(4x + 5) + 5z &= -33 \\ -2x + 2(4x + 5) - 3z &= 19$$
+      $$2x - 16x - 20 + 5z &= -33 \quad\to\quad -14x + 5z = -13 \\ -2x + 8x + 10 - 3z &= 19 \quad\to\quad 6x - 3z = 9$$
+      <p>Now eliminate $z$: multiply by 3 and by 5, then add.</p>
       $$-42x + 15z &= -39 \\ 30x - 15z &= 45 \\ -12x &= 6$$
-      <p>So $x = -\frac{1}{2}$. Now back-substitute, one variable at a time.</p>
-      $$6\left(-\frac{1}{2}\right) - 3z &= 9 \quad\Rightarrow\quad -3 - 3z = 9 \quad\Rightarrow\quad z = -4 \\ y &= 4\left(-\frac{1}{2}\right) + 5 = 3$$
-      <p class="final-ans">$x = -\frac{1}{2}$, $y = 3$ AND $z = -4$</p>
+      <p>We can now easily solve for $x$ to get $x = -\frac{1}{2}$. Then</p>
+      $$6\left(-\frac{1}{2}\right) - 3z &= 9 \\ -3 - 3z &= 9 \\ -3z &= 12 \\ z &= -4$$
+      $$y = 4x + 5 = 4\left(-\frac{1}{2}\right) + 5 = 3$$
+      <p class="final-ans">$x = -\frac{1}{2}$, $y = 3$ and $z = -4$</p>
     </div></details>
   </div>
 
   <!-- ============ Augmented matrices ============ -->
-  <h3 class="mh" id="m-aug">Augmented Matrices (Gauss-Jordan Elimination)</h3>
-  <p class="prose">An <b>augmented matrix</b> is the system written with only its numbers. Each row is one equation, each column is one variable, and the last column (after the bar) holds the numbers on the right side of the equals sign. For example,</p>
-  <p class="prose">$$3x - 2y = 14,\ \ x + 3y = 1 \quad\Rightarrow\quad \aug{3,-2,14;1,3,1}$$</p>
-  <p class="prose">We're allowed three <b>row operations</b>, because each one does the same thing to the equations that we already do in elimination:</p>
+  <h3 class="mh" id="m-aug">Augmented Matrices: Gauss-Jordan Elimination <span class="slide-ref">Part 2 · Slides 2–16</span></h3>
+  <p class="prose">An <b>augmented matrix</b> for a system of equations is a matrix of numbers in which each row represents the constants from one equation (the coefficients and the constant on the other side of the equal sign), and each column represents all the coefficients for a single variable.</p>
+  <p class="prose">The goal of Gauss-Jordan elimination is to turn the matrix into this form, and then read off the solution:</p>
+  <p class="prose">$$\aug{a,b,p;c,d,q} \ \to\ \aug{1,0,h;0,1,k} \quad\Rightarrow\quad x = h,\ y = k$$</p>
+  <p class="prose">$$\aug{1,0,0,p;0,1,0,q;0,0,1,r} \quad\Rightarrow\quad x = p,\ y = q,\ z = r$$</p>
+  <p class="prose">There are three <b>row operations</b>:</p>
   <ol class="pex-list" style="list-style:decimal">
-    <li><b>Swap two rows:</b> $R_i \leftrightarrow R_j$</li>
-    <li><b>Multiply a row by a (non-zero) number:</b> $cR_i$. Dividing is multiplying by $\frac{1}{c}$.</li>
-    <li><b>Add a multiple of one row to another:</b> $R_i + cR_j \to R_i$</li>
+    <li><b>Interchange two rows:</b> $R_i \leftrightarrow R_j$</li>
+    <li><b>Multiply a row by a constant:</b> $cR_i$ (dividing a row by $c$ is written $\frac{1}{c}R_i$)</li>
+    <li><b>Add a multiple of a row to another row:</b> $R_i + cR_j \to R_i$</li>
   </ol>
-  <p class="prose">The goal is to turn the left part into 1's down the diagonal and 0's everywhere else. Then the answers are sitting in the last column. Work <b>one column at a time</b>, left to right: first get a 1 in the diagonal spot, then use that 1 to make every other number in the column a 0.</p>
-  <p class="caution">When you do $R_2 - 3R_1 \to R_2$, Row 1 does NOT change. Only the row named on the right of the arrow gets replaced. And do the operation on every number in the row, including the one after the bar.</p>
+  <p class="prose"><b>The order the slides always follow:</b></p>
+  <ol class="pex-list" style="list-style:decimal">
+    <li>Get a 1 in the upper left-hand corner (usually by swapping rows or dividing).</li>
+    <li>Get zeros <b>below</b> that 1 (third row operation).</li>
+    <li>Move to the next diagonal spot: get a 1 there (usually by dividing), then zeros below it. Repeat down the diagonal.</li>
+    <li>Once the diagonal is all 1's with zeros below, work back <b>up</b>, turning the numbers above each 1 into zeros.</li>
+  </ol>
+  <p class="caution">In $R_2 - 3R_1 \to R_2$ only Row 2 changes. Row 1 stays the same. Do the operation on every number in the row, including the one after the bar.</p>
 
   <div class="pex">
-    <p class="pex-title"><b>Example 4</b> Solve each system using an augmented matrix.</p>
-    <ol class="pex-list"><li>$-2x + y = -3$ and $x - 4y = -2$</li><li>$3x + y - 2z = 2$, $\ x - 2y + z = 3$, $\ 2x - y - 3z = 3$</li><li>$x + y + z + w = 5$, $\ x + 2y - z + w = 9$, $\ 2x + y + z - w = 0$, $\ x - y + 2z + 2w = 3$ <span class="extra-tag">4×4 · extra</span></li></ol>
-    <details class="sol"><summary><span class="pl">a</span> $-2x + y = -3$, $\ x - 4y = -2$ <span class="tog"></span></summary><div class="sol-body">
-      <p>First, write the augmented matrix. We want a 1 in the top-left corner, and Row 2 already starts with 1, so just swap the rows.</p>
+    <p class="pex-title"><b>Example 6</b> Solve each system using augmented matrices.</p>
+    <ol class="pex-list"><li>$3x - 2y = 14$, $\ x + 3y = 1$</li><li>$-2x + y = -3$, $\ x - 4y = -2$</li><li>$3x - 6y = -9$, $\ -2x - 2y = 12$</li><li>$3x + y - 2z = 2$, $\ x - 2y + z = 3$, $\ 2x - y - 3z = 3$</li><li>$3x + y - 2z = -7$, $\ 2x + 2y + z = 9$, $\ -x - y + 3z = 6$</li><li>$x + y + z + w = 5$, $\ x + 2y - z + w = 9$, $\ 2x + y + z - w = 0$, $\ x - y + 2z + 2w = 3$ <span class="extra-tag">4×4 · extra</span></li></ol>
+    <details class="sol"><summary><span class="pl">a</span> $3x - 2y = 14$, $\ x + 3y = 1$ <span class="slide-ref">Slides 5–8</span><span class="tog"></span></summary><div class="sol-body">
+      <p>Write the augmented matrix. The first step is to get a 1 in the upper left corner. Row 2 already starts with a 1, so interchange the rows.</p>
+      $$\aug{3,-2,14;1,3,1} \quad R_1 \leftrightarrow R_2 \quad \aug{1,3,1;3,-2,14}$$
+      <p>The next step is to get a zero below the 1 we just got. This means changing the 3 into a 0. If we add $-3$ times Row 1 onto Row 2, we can convert that 3 into a 0.</p>
+      $$\aug{1,3,1;3,-2,14} \quad R_2 - 3R_1 \to R_2 \quad \aug{1,3,1;0,-11,11}$$
+      <p>Next, we need a 1 in the lower right corner of the first two columns. This means changing the $-11$ into a 1. If we divide the second row by $-11$, we get the 1 we need in that spot.</p>
+      $$\aug{1,3,1;0,-11,11} \quad -\frac{1}{11}R_2 \quad \aug{1,3,1;0,1,-1}$$
+      <p>We're almost done. The final step is to turn the 3 into a zero, again with the third row operation.</p>
+      $$\aug{1,3,1;0,1,-1} \quad R_1 - 3R_2 \to R_1 \quad \aug{1,0,4;0,1,-1}$$
+      <p class="final-ans">$x = 4$ and $y = -1$</p>
+    </div></details>
+    <details class="sol"><summary><span class="pl">b</span> $-2x + y = -3$, $\ x - 4y = -2$ <span class="slide-ref">Slide 9</span><span class="tog"></span></summary><div class="sol-body">
       $$\aug{-2,1,-3;1,-4,-2} \quad R_1 \leftrightarrow R_2 \quad \aug{1,-4,-2;-2,1,-3}$$
-      <p>Next we need a 0 below that 1. The number there is $-2$, so add 2 times Row 1 to Row 2.</p>
       $$\aug{1,-4,-2;-2,1,-3} \quad R_2 + 2R_1 \to R_2 \quad \aug{1,-4,-2;0,-7,-7}$$
-      <p>Now we need a 1 in the second diagonal spot, where there's a $-7$. Divide Row 2 by $-7$.</p>
       $$\aug{1,-4,-2;0,-7,-7} \quad -\frac{1}{7}R_2 \quad \aug{1,-4,-2;0,1,1}$$
-      <p>Last, use that new 1 to turn the $-4$ above it into a 0.</p>
       $$\aug{1,-4,-2;0,1,1} \quad R_1 + 4R_2 \to R_1 \quad \aug{1,0,2;0,1,1}$$
-      <p>Reading the rows back as equations: Row 1 says $x = 2$ and Row 2 says $y = 1$.</p>
-      <p class="final-ans">$x = 2$ AND $y = 1$</p>
+      <p class="final-ans">$x = 2$ and $y = 1$</p>
     </div></details>
-    <details class="sol"><summary><span class="pl">b</span> $3x + y - 2z = 2$, $\ x - 2y + z = 3$, $\ 2x - y - 3z = 3$ <span class="tog"></span></summary><div class="sol-body">
-      <p>Same process, just one more column. Swap Rows 1 and 2 to get a 1 in the top-left.</p>
+    <details class="sol"><summary><span class="pl">c</span> $3x - 6y = -9$, $\ -2x - 2y = 12$ <span class="slide-ref">Slide 10</span><span class="tog"></span></summary><div class="sol-body">
+      <p>Neither row starts with a 1, but every number in Row 1 divides by 3. So get the 1 by dividing Row 1 by 3.</p>
+      $$\aug{3,-6,-9;-2,-2,12} \quad \frac{1}{3}R_1 \quad \aug{1,-2,-3;-2,-2,12}$$
+      $$\aug{1,-2,-3;-2,-2,12} \quad R_2 + 2R_1 \to R_2 \quad \aug{1,-2,-3;0,-6,6}$$
+      $$\aug{1,-2,-3;0,-6,6} \quad -\frac{1}{6}R_2 \quad \aug{1,-2,-3;0,1,-1}$$
+      $$\aug{1,-2,-3;0,1,-1} \quad R_1 + 2R_2 \to R_1 \quad \aug{1,0,-5;0,1,-1}$$
+      <p class="final-ans">$x = -5$ and $y = -1$</p>
+    </div></details>
+    <details class="sol"><summary><span class="pl">d</span> $3x + y - 2z = 2$, $\ x - 2y + z = 3$, $\ 2x - y - 3z = 3$ <span class="slide-ref">Slides 12–14</span><span class="tog"></span></summary><div class="sol-body">
+      <p>The goal now is the 3×3 form with $p$, $q$, $r$ in the last column. Same order: 1 in the corner, zeros below, then down the diagonal.</p>
       $$\aug{3,1,-2,2;1,-2,1,3;2,-1,-3,3} \quad R_1 \leftrightarrow R_2 \quad \aug{1,-2,1,3;3,1,-2,2;2,-1,-3,3}$$
-      <p>Now clear the 3 and the 2 below that 1. We can do both operations in one step since they both use Row 1.</p>
-      $$R_2 - 3R_1 \to R_2, \quad R_3 - 2R_1 \to R_3 \qquad \aug{1,-2,1,3;0,7,-5,-7;0,3,-5,-3}$$
-      <p>We need a 1 where the 7 is. Dividing by 7 would give fractions. Here's a trick that avoids them: $7 - 2(3) = 1$, so subtract 2 times Row 3 from Row 2.</p>
-      $$R_2 - 2R_3 \to R_2 \qquad \aug{1,-2,1,3;0,1,5,-1;0,3,-5,-3}$$
-      <p>Use that 1 to clear the 3 below it, then get a 1 in the last diagonal spot.</p>
-      $$R_3 - 3R_2 \to R_3 \quad \aug{1,-2,1,3;0,1,5,-1;0,0,-20,0} \quad -\frac{1}{20}R_3 \quad \aug{1,-2,1,3;0,1,5,-1;0,0,1,0}$$
-      <p>The bottom row already says $z = 0$. Now work back up: clear the column above each 1.</p>
-      $$R_2 - 5R_3 \to R_2, \quad R_1 - R_3 \to R_1 \quad \aug{1,-2,0,3;0,1,0,-1;0,0,1,0} \quad R_1 + 2R_2 \to R_1 \quad \aug{1,0,0,1;0,1,0,-1;0,0,1,0}$$
-      <p>Check in the first original equation: $3(1) + (-1) - 2(0) = 2$. That works.</p>
-      <p class="final-ans">$x = 1$, $y = -1$ AND $z = 0$</p>
+      <p>Zeros below the first 1 (both use Row 1):</p>
+      $$R_2 - 3R_1 \to R_2,\ \ R_3 - 2R_1 \to R_3 \qquad \aug{1,-2,1,3;0,7,-5,-7;0,3,-5,-3}$$
+      <p>Get a 1 in the middle of the diagonal by dividing Row 2 by 7.</p>
+      $$\frac{1}{7}R_2 \qquad \aug{1,-2,1,3;0,1,-\frac{5}{7},-1;0,3,-5,-3}$$
+      <p>Zero below it:</p>
+      $$R_3 - 3R_2 \to R_3 \qquad \aug{1,-2,1,3;0,1,-\frac{5}{7},-1;0,0,-\frac{20}{7},0}$$
+      <p>Get the last 1 on the diagonal:</p>
+      $$-\frac{7}{20}R_3 \qquad \aug{1,-2,1,3;0,1,-\frac{5}{7},-1;0,0,1,0}$$
+      <p>Now work back up. Clear the third column above the 1:</p>
+      $$R_2 + \frac{5}{7}R_3 \to R_2,\ \ R_1 - R_3 \to R_1 \qquad \aug{1,-2,0,3;0,1,0,-1;0,0,1,0}$$
+      <p>And clear the $-2$ in the second column:</p>
+      $$R_1 + 2R_2 \to R_1 \qquad \aug{1,0,0,1;0,1,0,-1;0,0,1,0}$$
+      <p class="final-ans">$x = 1$, $y = -1$, $z = 0$</p>
     </div></details>
-    <details class="sol"><summary><span class="pl">c</span> 4 equations, 4 variables ($x, y, z, w$) <span class="tog"></span></summary><div class="sol-body">
-      <p>This one isn't in the slides. It's here to show that a 4×4 system works <b>exactly</b> like part (b): the matrix just has one more row and one more column. The system is</p>
-      $$x + y + z + w &= 5 \\ x + 2y - z + w &= 9 \\ 2x + y + z - w &= 0 \\ x - y + 2z + 2w &= 3$$
-      <p><b>Step 1: write the augmented matrix.</b> Four variable columns, then the bar, then the right-hand sides.</p>
+    <details class="sol"><summary><span class="pl">e</span> $3x + y - 2z = -7$, $\ 2x + 2y + z = 9$, $\ -x - y + 3z = 6$ <span class="slide-ref">Slides 15–16</span><span class="tog"></span></summary><div class="sol-body">
+      <p>No row starts with a 1. A trick from the slides: $3 - 2 = 1$, so subtract Row 2 from Row 1.</p>
+      $$\aug{3,1,-2,-7;2,2,1,9;-1,-1,3,6} \quad R_1 - R_2 \to R_1 \quad \aug{1,-1,-3,-16;2,2,1,9;-1,-1,3,6}$$
+      $$R_2 - 2R_1 \to R_2,\ \ R_3 + R_1 \to R_3 \qquad \aug{1,-1,-3,-16;0,4,7,41;0,-2,0,-10}$$
+      <p>Row 3 is simpler, so swap it up and divide by $-2$.</p>
+      $$R_2 \leftrightarrow R_3 \quad \aug{1,-1,-3,-16;0,-2,0,-10;0,4,7,41} \quad -\frac{1}{2}R_2 \quad \aug{1,-1,-3,-16;0,1,0,5;0,4,7,41}$$
+      $$R_3 - 4R_2 \to R_3 \quad \aug{1,-1,-3,-16;0,1,0,5;0,0,7,21} \quad \frac{1}{7}R_3 \quad \aug{1,-1,-3,-16;0,1,0,5;0,0,1,3}$$
+      <p>Now work back up.</p>
+      $$R_1 + 3R_3 \to R_1 \quad \aug{1,-1,0,-7;0,1,0,5;0,0,1,3} \quad R_1 + R_2 \to R_1 \quad \aug{1,0,0,-2;0,1,0,5;0,0,1,3}$$
+      <p class="final-ans">$x = -2$, $y = 5$, $z = 3$</p>
+    </div></details>
+    <details class="sol"><summary><span class="pl">f</span> 4 equations, 4 variables <span class="extra-tag">4×4 · extra</span><span class="tog"></span></summary><div class="sol-body">
+      <p>This system isn't in the slides. It shows that a 4×4 is solved with <b>exactly</b> the same order as parts (d) and (e): 1's down the diagonal with zeros below, then back up. The goal is</p>
+      $$\aug{1,0,0,0,p;0,1,0,0,q;0,0,1,0,r;0,0,0,1,s} \quad\Rightarrow\quad x = p,\ y = q,\ z = r,\ w = s$$
+      <p><b>Write the augmented matrix.</b></p>
       $$\aug{1,1,1,1,5;1,2,-1,1,9;2,1,1,-1,0;1,-1,2,2,3}$$
-      <p><b>Step 2: column 1.</b> There's already a 1 in the top-left, so we just clear everything below it, using Row 1 each time.</p>
-      $$R_2 - R_1 \to R_2, \quad R_3 - 2R_1 \to R_3, \quad R_4 - R_1 \to R_4 \qquad \aug{1,1,1,1,5;0,1,-2,0,4;0,-1,-1,-3,-10;0,-2,1,1,-2}$$
-      <p><b>Step 3: column 2.</b> The diagonal spot already has a 1. Use Row 2 to clear the numbers above and below it.</p>
-      $$R_1 - R_2 \to R_1, \quad R_3 + R_2 \to R_3, \quad R_4 + 2R_2 \to R_4 \qquad \aug{1,0,3,1,1;0,1,-2,0,4;0,0,-3,-3,-6;0,0,-3,1,6}$$
-      <p><b>Step 4: column 3.</b> The diagonal spot has $-3$, so first divide Row 3 by $-3$ to get a 1.</p>
-      $$-\frac{1}{3}R_3 \qquad \aug{1,0,3,1,1;0,1,-2,0,4;0,0,1,1,2;0,0,-3,1,6}$$
-      <p>Then use that 1 to clear the rest of column 3.</p>
-      $$R_1 - 3R_3 \to R_1, \quad R_2 + 2R_3 \to R_2, \quad R_4 + 3R_3 \to R_4 \qquad \aug{1,0,0,-2,-5;0,1,0,2,8;0,0,1,1,2;0,0,0,4,12}$$
-      <p><b>Step 5: column 4.</b> Divide Row 4 by 4 to get the last 1.</p>
-      $$\frac{1}{4}R_4 \qquad \aug{1,0,0,-2,-5;0,1,0,2,8;0,0,1,1,2;0,0,0,1,3}$$
-      <p>And clear the column above it.</p>
-      $$R_1 + 2R_4 \to R_1, \quad R_2 - 2R_4 \to R_2, \quad R_3 - R_4 \to R_3 \qquad \aug{1,0,0,0,1;0,1,0,0,2;0,0,1,0,-1;0,0,0,1,3}$$
-      <p><b>Step 6: read the answers</b> from the last column. Let's check in the last original equation: $1 - 2 + 2(-1) + 2(3) = 1 - 2 - 2 + 6 = 3$. It works. (Checking the other three is left to you.)</p>
-      <p class="final-ans">$x = 1$, $y = 2$, $z = -1$ AND $w = 3$</p>
-      <p>Notice the pattern: each column took one "make a 1" step (sometimes free) and one "clear the column" step. A 4×4 just takes four rounds instead of three.</p>
+      <p><b>Column 1.</b> There's already a 1 in the upper left. Get zeros below it.</p>
+      $$R_2 - R_1 \to R_2,\ \ R_3 - 2R_1 \to R_3,\ \ R_4 - R_1 \to R_4 \qquad \aug{1,1,1,1,5;0,1,-2,0,4;0,-1,-1,-3,-10;0,-2,1,1,-2}$$
+      <p><b>Column 2.</b> The diagonal spot already has a 1. Get zeros below it.</p>
+      $$R_3 + R_2 \to R_3,\ \ R_4 + 2R_2 \to R_4 \qquad \aug{1,1,1,1,5;0,1,-2,0,4;0,0,-3,-3,-6;0,0,-3,1,6}$$
+      <p><b>Column 3.</b> Divide Row 3 by $-3$ to get a 1, then get a zero below it.</p>
+      $$-\frac{1}{3}R_3;\ \ R_4 + 3R_3 \to R_4 \qquad \aug{1,1,1,1,5;0,1,-2,0,4;0,0,1,1,2;0,0,0,4,12}$$
+      <p><b>Column 4.</b> Divide Row 4 by 4. Now the diagonal is all 1's with zeros below.</p>
+      $$\frac{1}{4}R_4 \qquad \aug{1,1,1,1,5;0,1,-2,0,4;0,0,1,1,2;0,0,0,1,3}$$
+      <p><b>Back up.</b> Clear column 4 above its 1 (Row 2 already has a 0 there).</p>
+      $$R_3 - R_4 \to R_3,\ \ R_1 - R_4 \to R_1 \qquad \aug{1,1,1,0,2;0,1,-2,0,4;0,0,1,0,-1;0,0,0,1,3}$$
+      <p>Clear column 3 above its 1.</p>
+      $$R_2 + 2R_3 \to R_2,\ \ R_1 - R_3 \to R_1 \qquad \aug{1,1,0,0,3;0,1,0,0,2;0,0,1,0,-1;0,0,0,1,3}$$
+      <p>Clear column 2 above its 1.</p>
+      $$R_1 - R_2 \to R_1 \qquad \aug{1,0,0,0,1;0,1,0,0,2;0,0,1,0,-1;0,0,0,1,3}$$
+      <p>Check in the last equation: $1 - 2 + 2(-1) + 2(3) = 3$.</p>
+      <p class="final-ans">$x = 1$, $y = 2$, $z = -1$, $w = 3$</p>
     </div></details>
   </div>
 
   <!-- ============ Determinants ============ -->
-  <h3 class="mh" id="m-det">Determinants</h3>
-  <p class="prose">The determinant is a single number we calculate from a <b>square</b> matrix. It's written $\det(A)$ or $|A|$. For a 2×2 matrix it's</p>
-  <p class="prose">$$\det{a,b;c,d} = ad - bc$$</p>
-  <p class="prose">For bigger matrices we <b>expand along a row</b>. Each number in the row gets multiplied by the smaller determinant that's left when you cover up its row and column. The signs alternate $+, -, +, -, \ldots$ starting with $+$ in the top-left corner. A 3×3 breaks into three 2×2's, and a 4×4 breaks into four 3×3's.</p>
-  <p class="caution">The alternating signs are on top of the numbers' own signs. If the number is $-1$ and its position sign is $-$, you get $-(-1) = +1$. Write both in, in parentheses.</p>
+  <h3 class="mh" id="m-det">Determinants <span class="slide-ref">Part 3 · Slides 2–6</span></h3>
+  <p class="prose">The <b>determinant</b> is a scalar value that is a function of the entries of a square matrix. It is written $\det(A)$, $\det A$, or $|A|$. The slides build it up by size:</p>
+  <ul class="notes-list">
+    <li><b>2×2:</b> $|A| = a_{1,1}a_{2,2} - a_{1,2}a_{2,1}$ (multiply down the diagonals and subtract)</li>
+    <li><b>3×3:</b> the slides expand along the <b>third column</b>: $|B| = b_{1,3}\det{b_{2,1},b_{2,2};b_{3,1},b_{3,2}} - b_{2,3}\det{b_{1,1},b_{1,2};b_{3,1},b_{3,2}} + b_{3,3}\det{b_{1,1},b_{1,2};b_{2,1},b_{2,2}}$. Each entry multiplies the 2×2 left after you cover its row and column, and the signs go $+, -, +$.</li>
+    <li><b>4×4:</b> expand along the first row, $m, n, o, p$, with signs $+, -, +, -$. Each entry multiplies a 3×3.</li>
+  </ul>
 
   <div class="pex">
-    <p class="pex-title"><b>Example 5</b> Compute each determinant.</p>
-    <ol class="pex-list"><li>$\det{4,0,-1;2,-2,3;7,5,0}$</li><li>$\det{1,1,1,-1;1,1,-1,1;1,-1,1,1;-1,1,1,1}$ <span class="extra-tag">4×4</span></li></ol>
-    <details class="sol"><summary><span class="pl">a</span> a 3×3 determinant <span class="tog"></span></summary><div class="sol-body">
-      <p>Expand along the top row. The signs are $+, -, +$.</p>
-      $$\det{4,0,-1;2,-2,3;7,5,0} &= 4\det{-2,3;5,0} - 0\det{2,3;7,0} + (-1)\det{2,-2;7,5}$$
-      <p>Now each 2×2 is just $ad - bc$.</p>
-      $$&= 4\big(0 - 15\big) - 0 + (-1)\big(10 - (-14)\big) \\ &= 4(-15) + (-1)(24) \\ &= -60 - 24 = -84$$
-      <p>Heads-up: one of the lecture slides gets $-24$ for this determinant. If you expand along any row or column, you get $-84$, so $-84$ is the right value.</p>
+    <p class="pex-title"><b>Example 7</b> Compute each determinant.</p>
+    <ol class="pex-list"><li>$\det{5,2;7,2}$</li><li>$\det{4,0,-1;2,-2,3;7,5,0}$</li><li>$\det{1,1,1,-1;1,1,-1,1;1,-1,1,1;-1,1,1,1}$ <span class="extra-tag">4×4</span></li></ol>
+    <details class="sol"><summary><span class="pl">a</span> $\det{5,2;7,2}$ <span class="slide-ref">Slide 3</span><span class="tog"></span></summary><div class="sol-body">
+      $$|A| = 5 \cdot 2 - 2 \cdot 7 = 10 - 14 = -4$$
+      <p class="final-ans">$-4$</p>
+    </div></details>
+    <details class="sol"><summary><span class="pl">b</span> $\det{4,0,-1;2,-2,3;7,5,0}$ <span class="slide-ref">Slide 4</span><span class="tog"></span></summary><div class="sol-body">
+      <p>Expand along the third column, $-1, 3, 0$, with signs $+, -, +$. Cover each entry's row and column to get its 2×2.</p>
+      $$|B| = -1\det{2,-2;7,5} - 3\det{4,0;7,5} + 0\det{4,0;2,-2}$$
+      <p>Work out each 2×2.</p>
+      $$&= -1(2 \cdot 5 - (-2) \cdot 7) - 3(4 \cdot 5 - 0 \cdot 7) + 0(4 \cdot (-2) - 0 \cdot 2) \\ &= -1(24) - 3(20) + 0(-8) \\ &= -24 - 60 + 0 = -84$$
+      <p><b>Heads-up:</b> the slide sets this up correctly but writes $-24$ as the final answer. Adding up its own last line, $-1 \cdot 24 - 3 \cdot 20 + 0 \cdot (-8)$, gives $-84$. Expanding along the first row also gives $4(-15) - 0 + (-1)(24) = -84$.</p>
       <p class="final-ans">$-84$</p>
     </div></details>
-    <details class="sol"><summary><span class="pl">b</span> the 4×4 determinant from the slides <span class="tog"></span></summary><div class="sol-body">
-      <p>Expand along the top row, $1, 1, 1, -1$, with signs $+, -, +, -$. For each number, cover its row and column, and what's left is a 3×3.</p>
+    <details class="sol"><summary><span class="pl">c</span> the 4×4 from the slides <span class="slide-ref">Slides 5–6</span><span class="tog"></span></summary><div class="sol-body">
+      <p>Expand along the first row, $1, 1, 1, -1$, with signs $+, -, +, -$. For each entry, cover its row and column.</p>
       $$|A| = 1\det{1,-1,1;-1,1,1;1,1,1} - 1\det{1,-1,1;1,1,1;-1,1,1} + 1\det{1,1,1;1,-1,1;-1,1,1} - (-1)\det{1,1,-1;1,-1,1;-1,1,1}$$
-      <p>Now we compute each 3×3 exactly like part (a). Here's the first one in full:</p>
-      $$\det{1,-1,1;-1,1,1;1,1,1} &= 1(1 - 1) - (-1)(-1 - 1) + 1(-1 - 1) \\ &= 0 - 2 - 2 = -4$$
-      <p>Doing the same for the other three gives $4$, $-4$ and $-4$. Now put them back in, signs and all.</p>
+      <p>Each 3×3 is worked out like part (b). For example, the first one (expanding along its top row):</p>
+      $$\det{1,-1,1;-1,1,1;1,1,1} = 1(1 - 1) - (-1)(-1 - 1) + 1(-1 - 1) = 0 - 2 - 2 = -4$$
+      <p>The four 3×3 determinants come out to $-4$, $4$, $-4$ and $-4$ (the values on the slide). Put them back in, signs and all.</p>
       $$|A| &= 1(-4) - 1(4) + 1(-4) - (-1)(-4) \\ &= -4 - 4 - 4 - 4 \\ &= -16$$
-      <p>Notice how much work that was: four 3×3 determinants, which is twelve 2×2's. That's why, for a 4×4 <b>system</b>, the augmented matrix method above is usually the better choice.</p>
       <p class="final-ans">$|A| = -16$</p>
     </div></details>
   </div>
 
   <!-- ============ Cramer ============ -->
-  <h3 class="mh" id="m-cramer">Cramer's Rule</h3>
-  <p class="prose">Cramer's Rule solves a system with determinants. It works when there are as many equations as variables. Let $D$ be the determinant of the coefficients. To get $D_x$, replace the $x$ column with the right-hand side numbers; $D_y$ and $D_z$ work the same way with their own columns. Then</p>
-  <p class="prose">$$x = \frac{D_x}{D}, \quad y = \frac{D_y}{D}, \quad z = \frac{D_z}{D}, \qquad D \ne 0$$</p>
-  <p class="caution">Always compute $D$ FIRST. If $D = 0$, Cramer's Rule can't give an answer (we'd be dividing by zero), so stop. In the slides, $D = 0$ means the system has no solution.</p>
+  <h3 class="mh" id="m-cramer">Cramer's Rule <span class="slide-ref">Part 3 · Slides 7–14</span></h3>
+  <p class="prose">Cramer's Rule uses determinants to solve systems that have the same number of equations as variables. $D$ is the determinant of the coefficients. For $D_x$, replace the $x$ column with the constants; $D_y$ and $D_z$ replace their own columns.</p>
+  <p class="prose">$$x = \frac{D_x}{D}, \qquad y = \frac{D_y}{D}, \qquad z = \frac{D_z}{D}, \qquad D \ne 0$$</p>
+  <p class="caution">If $D = 0$ the rule can't be used. In the slides' examples, $D = 0$ means <b>No Solution, Inconsistent</b> (slides 10 and 14).</p>
 
   <div class="pex">
-    <p class="pex-title"><b>Example 6</b> Use Cramer's Rule to solve each system.</p>
-    <ol class="pex-list"><li>$12x + 3y = 15$ and $2x - 3y = 13$</li><li>$x + y - z = 6$, $\ 3x - 2y + z = -5$, $\ x + 3y - 2z = 14$</li><li>$2x + 4y + 4z = 2$, $\ 3x + 7y + 7z = -5$, $\ x + 2y + 2z = 4$</li></ol>
-    <details class="sol"><summary><span class="pl">a</span> $12x + 3y = 15$, $\ 2x - 3y = 13$ <span class="tog"></span></summary><div class="sol-body">
-      <p>First, $D$, from the $x$ and $y$ coefficients.</p>
-      $$D = \det{12,3;2,-3} = (12)(-3) - (3)(2) = -42$$
-      <p>That isn't zero, so we can keep going. For $D_x$, replace the $x$ column with 15 and 13. For $D_y$, replace the $y$ column instead.</p>
-      $$D_x &= \det{15,3;13,-3} = -45 - 39 = -84 \\ D_y &= \det{12,15;2,13} = 156 - 30 = 126$$
-      $$x = \frac{-84}{-42} = 2, \qquad y = \frac{126}{-42} = -3$$
-      <p class="final-ans">$x = 2$ AND $y = -3$</p>
+    <p class="pex-title"><b>Example 8</b> Solve each system with Cramer's Rule.</p>
+    <ol class="pex-list"><li>$12x + 3y = 15$, $\ 2x - 3y = 13$</li><li>$3x + 4y = -14$, $\ -2x - 3y = 11$</li><li>$3x - 2y = 4$, $\ 6x - 4y = 0$</li><li>$x + y - z = 6$, $\ 3x - 2y + z = -5$, $\ x + 3y - 2z = 14$</li><li>$2x + 4y + 4z = 2$, $\ 3x + 7y + 7z = -5$, $\ x + 2y + 2z = 4$</li></ol>
+    <details class="sol"><summary><span class="pl">a</span> $12x + 3y = 15$, $\ 2x - 3y = 13$ <span class="slide-ref">Slide 8</span><span class="tog"></span></summary><div class="sol-body">
+      $$x = \frac{D_x}{D} = \frac{\det{15,3;13,-3}}{\det{12,3;2,-3}} = \frac{-45 - 39}{-36 - 6} = \frac{-84}{-42} = 2$$
+      $$y = \frac{D_y}{D} = \frac{\det{12,15;2,13}}{\det{12,3;2,-3}} = \frac{156 - 30}{-36 - 6} = \frac{126}{-42} = -3$$
+      <p class="final-ans">The solution is $(2, -3)$</p>
     </div></details>
-    <details class="sol"><summary><span class="pl">b</span> $x + y - z = 6$, $\ 3x - 2y + z = -5$, $\ x + 3y - 2z = 14$ <span class="tog"></span></summary><div class="sol-body">
-      <p>Now each determinant is a 3×3, computed by expanding along the top row.</p>
-      $$D = \det{1,1,-1;3,-2,1;1,3,-2} = 1(4 - 3) - 1(-6 - 1) + (-1)(9 + 2) = 1 + 7 - 11 = -3$$
-      <p>$D \ne 0$, good. Now swap in the column $6, -5, 14$ one column at a time.</p>
-      $$D_x &= \det{6,1,-1;-5,-2,1;14,3,-2} = -3 \\ D_y &= \det{1,6,-1;3,-5,1;1,14,-2} = -9 \\ D_z &= \det{1,1,6;3,-2,-5;1,3,14} = 6$$
+    <details class="sol"><summary><span class="pl">b</span> $3x + 4y = -14$, $\ -2x - 3y = 11$ <span class="slide-ref">Slide 9</span><span class="tog"></span></summary><div class="sol-body">
+      $$D = \det{3,4;-2,-3} = -9 - (-8) = -1$$
+      $$x = \frac{\det{-14,4;11,-3}}{-1} = \frac{42 - 44}{-1} = \frac{-2}{-1} = 2, \qquad y = \frac{\det{3,-14;-2,11}}{-1} = \frac{33 - 28}{-1} = \frac{5}{-1} = -5$$
+      <p class="final-ans">$x = 2$, $y = -5$</p>
+    </div></details>
+    <details class="sol"><summary><span class="pl">c</span> $3x - 2y = 4$, $\ 6x - 4y = 0$ <span class="slide-ref">Slide 10</span><span class="tog"></span></summary><div class="sol-body">
+      <p>Always compute $D$ first.</p>
+      $$D = \det{3,-2;6,-4} = 3(-4) - 6(-2) = -12 + 12 = 0$$
+      <p>$D = 0$, so we can't divide by it. (Doubling the first equation gives $6x - 4y = 8$, which contradicts $6x - 4y = 0$.)</p>
+      <p class="final-ans">No solution, inconsistent</p>
+    </div></details>
+    <details class="sol"><summary><span class="pl">d</span> $x + y - z = 6$, $\ 3x - 2y + z = -5$, $\ x + 3y - 2z = 14$ <span class="slide-ref">Slides 11–12</span><span class="tog"></span></summary><div class="sol-body">
+      <p>Set up the four determinants. The constants $6, -5, 14$ replace one column at a time.</p>
+      $$D = \det{1,1,-1;3,-2,1;1,3,-2},\ D_x = \det{6,1,-1;-5,-2,1;14,3,-2},\ D_y = \det{1,6,-1;3,-5,1;1,14,-2},\ D_z = \det{1,1,6;3,-2,-5;1,3,14}$$
+      <p>Working each one out (for example $D = 1(4 - 3) - 1(-6 - 1) + (-1)(9 + 2) = -3$) gives $D = -3$, $D_x = -3$, $D_y = -9$, $D_z = 6$.</p>
       $$x = \frac{-3}{-3} = 1, \qquad y = \frac{-9}{-3} = 3, \qquad z = \frac{6}{-3} = -2$$
-      <p class="final-ans">$(1, 3, -2)$</p>
+      <p class="final-ans">The solution is $(1, 3, -2)$</p>
     </div></details>
-    <details class="sol"><summary><span class="pl">c</span> $2x + 4y + 4z = 2$, $\ 3x + 7y + 7z = -5$, $\ x + 2y + 2z = 4$ <span class="tog"></span></summary><div class="sol-body">
-      <p>Always start with $D$.</p>
+    <details class="sol"><summary><span class="pl">e</span> $2x + 4y + 4z = 2$, $\ 3x + 7y + 7z = -5$, $\ x + 2y + 2z = 4$ <span class="slide-ref">Slide 14</span><span class="tog"></span></summary><div class="sol-body">
       $$D = \det{2,4,4;3,7,7;1,2,2} = 2(14 - 14) - 4(6 - 7) + 4(6 - 7) = 0 + 4 - 4 = 0$$
-      <p>$D = 0$, so we stop here. There's no need to compute $D_x$, $D_y$ or $D_z$. The slides call this system inconsistent.</p>
-      <p class="final-ans">No solution</p>
+      <p>$D = 0$, so stop here.</p>
+      <p class="final-ans">No solution, inconsistent</p>
     </div></details>
   </div>
 
   <!-- ============ Matrix operations ============ -->
-  <h3 class="mh" id="m-ops">Matrix Operations</h3>
-  <p class="prose">To <b>multiply</b> two matrices, the number of columns of the first must equal the number of rows of the second. The answer has the rows of the first and the columns of the second. Each entry is a row of the first matrix "dotted" with a column of the second: multiply matching entries and add.</p>
-  <p class="prose">For the <b>inverse</b> of a 2×2 matrix, swap the two diagonal numbers, change the signs of the other two, and divide by the determinant:</p>
-  <p class="prose">$$\mat{a,b;c,d}^{-1} = \frac{1}{ad - bc}\mat{d,-b;-c,a}$$</p>
-  <p class="caution">Order matters! $AB$ and $BA$ are usually different, and often only one of them even exists.</p>
+  <h3 class="mh" id="m-ops">Matrix Operations <span class="slide-ref">Part 4 · Slides 2–13</span></h3>
+  <p class="prose">A <b>matrix</b> is a rectangular collection of numbers. Its <b>dimension</b> is (number of rows) × (number of columns). Entries are named by subscripts, row first and column second. The slides then go through, in order: vectors and scalars, types of matrices, transpose, addition, scalar multiplication and the dot product, multiplication, the identity matrix, and the inverse.</p>
+  <ul class="notes-list">
+    <li><b>Transpose</b> $A^T$: switch the rows and columns. A matrix equal to its own transpose is <b>symmetric</b>.</li>
+    <li><b>Addition</b>: only for the same dimensions; add matching entries. Otherwise it's undefined.</li>
+    <li><b>Scalar multiplication</b>: multiply every entry by the number. <b>Dot product</b>: multiply matching entries of two vectors and add.</li>
+    <li><b>Multiplication</b> $AB$: columns of $A$ must equal rows of $B$; the result has the rows of $A$ and the columns of $B$. $AB$ is usually NOT $BA$.</li>
+    <li><b>Identity</b> $I$: 1's on the diagonal, 0's elsewhere; $AI = A$. <b>Inverse</b>: $AB = BA = I$, and for a 2×2, $A^{-1} = \frac{1}{\det(A)}\pmat{a_{2,2},-a_{1,2};-a_{2,1},a_{1,1}}$.</li>
+  </ul>
 
   <div class="pex">
-    <p class="pex-title"><b>Example 7</b> Perform the indicated operation.</p>
-    <ol class="pex-list"><li>$CD$ where $C = \pmat{3,-9,-8;2,4,3}$ and $D = \pmat{7,-3;-2,3;6,2}$</li><li>$A^{-1}$ where $A = \mat{4,5;-2,1}$</li></ol>
-    <details class="sol"><summary><span class="pl">a</span> $CD$ <span class="tog"></span></summary><div class="sol-body">
-      <p>First check the sizes. $C$ is 2×3 and $D$ is 3×2. The inside numbers match (3 and 3), so $CD$ exists, and the outside numbers say the answer is 2×2.</p>
-      <p>The top-left entry is Row 1 of $C$ dotted with Column 1 of $D$:</p>
-      $$3(7) + (-9)(-2) + (-8)(6) = 21 + 18 - 48 = -9$$
-      <p>The other three entries work the same way.</p>
-      $$\text{Row 1, Col 2:}\quad 3(-3) + (-9)(3) + (-8)(2) &= -9 - 27 - 16 = -52 \\ \text{Row 2, Col 1:}\quad 2(7) + 4(-2) + 3(6) &= 14 - 8 + 18 = 24 \\ \text{Row 2, Col 2:}\quad 2(-3) + 4(3) + 3(2) &= -6 + 12 + 6 = 12$$
+    <p class="pex-title"><b>Example 9</b> Use $A = \pmat{1,-5,4;2,5,3}$ and $B = \pmat{1,-5,4;5,3,-8;1,5,4;2,5,3}$ where needed.</p>
+    <ol class="pex-list"><li>Give the dimensions of $A$ and $B$, and the entries $b_{2,1}$ and $b_{1,3}$.</li><li>Find $A^T$.</li><li>Find $A + \pmat{8,-3,-4;4,-2,9}$.</li><li>Find $6A$, and the dot product $(1\ \ -5\ \ 4) \cdot (4\ \ -2\ \ 5)$.</li><li>Find $CD$ for $C = \pmat{3,-9,-8;2,4,3}$ and $D = \pmat{7,-3;-2,3;6,2}$.</li><li>Find the inverse of $\pmat{4,5;-2,1}$.</li></ol>
+    <details class="sol"><summary><span class="pl">a</span> dimensions and entries <span class="slide-ref">Slide 2</span><span class="tog"></span></summary><div class="sol-body">
+      <p>$A$ has two rows and three columns, so it's a <b>2 × 3</b> matrix. $B$ has four rows and three columns, so it's <b>4 × 3</b>.</p>
+      <p>Subscripts are row first, column second: $b_{2,1}$ is row 2, column 1, which is 5. $b_{1,3}$ is row 1, column 3, which is 4.</p>
+      <p class="final-ans">$A$: 2 × 3, $B$: 4 × 3, $b_{2,1} = 5$, $b_{1,3} = 4$</p>
+    </div></details>
+    <details class="sol"><summary><span class="pl">b</span> $A^T$ <span class="slide-ref">Slide 5</span><span class="tog"></span></summary><div class="sol-body">
+      <p>Row 1 of $A$ becomes column 1, and row 2 becomes column 2. A 2 × 3 becomes a 3 × 2.</p>
+      $$A^T = \pmat{1,2;-5,5;4,3}$$
+      <p class="final-ans">$A^T = \pmat{1,2;-5,5;4,3}$</p>
+    </div></details>
+    <details class="sol"><summary><span class="pl">c</span> addition <span class="slide-ref">Slides 6–7</span><span class="tog"></span></summary><div class="sol-body">
+      <p>Both are 2 × 3, so addition is defined. Add matching entries.</p>
+      $$\pmat{1,-5,4;2,5,3} + \pmat{8,-3,-4;4,-2,9} = \pmat{1 + 8,-5 - 3,4 - 4;2 + 4,5 - 2,3 + 9} = \pmat{9,-8,0;6,3,12}$$
+      <p>(If the dimensions were different, for example a 2 × 3 plus a 2 × 2, the sum would be <b>undefined</b>.)</p>
+      <p class="final-ans">$\pmat{9,-8,0;6,3,12}$</p>
+    </div></details>
+    <details class="sol"><summary><span class="pl">d</span> scalar multiple and dot product <span class="slide-ref">Slide 8</span><span class="tog"></span></summary><div class="sol-body">
+      $$6A = \pmat{6 \cdot 1,6 \cdot (-5),6 \cdot 4;6 \cdot 2,6 \cdot 5,6 \cdot 3} = \pmat{6,-30,24;12,30,18}$$
+      <p>For the dot product, multiply matching entries and add.</p>
+      $$1 \cdot 4 + (-5)(-2) + 4 \cdot 5 = 4 + 10 + 20 = 34$$
+      <p class="final-ans">$6A = \pmat{6,-30,24;12,30,18}$; dot product $= 34$</p>
+    </div></details>
+    <details class="sol"><summary><span class="pl">e</span> $CD$ <span class="slide-ref">Slide 9</span><span class="tog"></span></summary><div class="sol-body">
+      <p>$C$ is 2 × 3 and $D$ is 3 × 2. The columns of $C$ (3) equal the rows of $D$ (3), so $CD$ exists and is 2 × 2. Each entry is a row of $C$ times a column of $D$.</p>
+      $$CD = \pmat{3 \cdot 7 + (-9)(-2) + (-8) \cdot 6,3(-3) + (-9) \cdot 3 + (-8) \cdot 2;2 \cdot 7 + 4(-2) + 3 \cdot 6,2(-3) + 4 \cdot 3 + 3 \cdot 2}$$
+      $$= \pmat{21 + 18 - 48,-9 - 27 - 16;14 - 8 + 18,-6 + 12 + 6} = \pmat{-9,-52;24,12}$$
       <p class="final-ans">$CD = \pmat{-9,-52;24,12}$</p>
     </div></details>
-    <details class="sol"><summary><span class="pl">b</span> $A^{-1}$ for $A = \mat{4,5;-2,1}$ <span class="tog"></span></summary><div class="sol-body">
-      <p>First the determinant, because if it's zero there is no inverse.</p>
-      $$\det(A) = 4(1) - 5(-2) = 4 + 10 = 14$$
-      <p>It's not zero. Now swap the 4 and the 1, change the signs of the 5 and the $-2$, and divide by 14.</p>
-      $$A^{-1} = \frac{1}{14}\mat{1,-5;2,4}$$
-      <p class="final-ans">$A^{-1} = \frac{1}{14}\mat{1,-5;2,4}$</p>
+    <details class="sol"><summary><span class="pl">f</span> inverse of $\pmat{4,5;-2,1}$ <span class="slide-ref">Slides 12–13</span><span class="tog"></span></summary><div class="sol-body">
+      <p>Use the 2×2 formula: swap the diagonal entries, change the signs of the other two, and multiply by $\frac{1}{\det(A)}$.</p>
+      $$A^{-1} = \frac{1}{\det(A)}\pmat{1,-5;2,4} = \frac{1}{4 \cdot 1 - 5 \cdot (-2)}\pmat{1,-5;2,4} = \frac{1}{14}\pmat{1,-5;2,4}$$
+      $$= \pmat{\frac{1}{14},\frac{-5}{14};\frac{2}{14},\frac{4}{14}}$$
+      <p class="final-ans">$A^{-1} = \frac{1}{14}\pmat{1,-5;2,4}$</p>
     </div></details>
   </div>
 </section>

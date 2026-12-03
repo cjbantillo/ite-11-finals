@@ -73,190 +73,317 @@
 <!-- 3 -->
 <section class="sec" id="solve">
   <h2><span class="no">3</span>How to solve it</h2>
-  <p class="prose">This section works through the Topic 8 slides in order. First limits: plugging in, what to do when you get $\frac{0}{0}$, one-sided limits, and limits at infinity. Then derivatives: from the definition, and with the derivative rules (power, product and quotient).</p>
-  <p class="prose">For limits, the plan is always the same. <b>Try plugging in first.</b> Only if that fails do you need anything fancier, and the kind of failure tells you which method to use next.</p>
-  <div class="method-index"><a href="#m-plug">Plugging in</a><a href="#m-zero">0/0 limits</a><a href="#m-side">One-sided limits</a><a href="#m-inf">Limits at infinity</a><a href="#m-def">Definition of the derivative</a><a href="#m-rules">Derivative rules</a></div>
+  <div class="focus"><b>Main focus of the slides</b>Part 1 builds the idea of a <b>limit</b> from the <b>rate of change</b> and the <b>tangent line</b>, estimates limits with <b>tables</b>, then <b>computes</b> them: plug in first; if you get $\frac{0}{0}$, simplify (factor, expand, or use the conjugate); for piecewise functions, compare the two sides. Part 2 handles <b>limits at infinity</b> by <b>factoring out the highest power</b> of $x$ in the denominator. Part 3 defines the <b>derivative</b> as a limit, then gives the shortcut rules: <b>power, product and quotient</b>.</div>
+  <p class="prose">This section follows the three Topic 8 slide decks in order, with the slides' own examples and steps. Try each part, then click <b>Show Solution</b>.</p>
+  <div class="flow"><span>Part 1: Rate of change, tangent lines, computing limits</span><i>→</i><span>Part 2: Limits at infinity</span><i>→</i><span>Part 3: Derivatives</span></div>
+  <div class="method-index"><a href="#m-rate">Rate of change &amp; tangent</a><a href="#m-table">Estimating with a table</a><a href="#m-props">Limit properties</a><a href="#m-zero">0/0 limits</a><a href="#m-side">Piecewise &amp; one-sided</a><a href="#m-inf">Limits at infinity</a><a href="#m-def">Definition of the derivative</a><a href="#m-power">Power rule</a><a href="#m-pq">Product &amp; quotient rules</a></div>
   <div class="notes-bar"><button type="button">Show All Solutions</button><button type="button">Hide All Solutions</button></div>
 
-  <!-- ============ Plug in ============ -->
-  <h3 class="mh" id="m-plug">Computing Limits by Plugging In</h3>
-  <p class="prose">$\lim_{x \to a} f(x) = L$ means that as $x$ gets closer and closer to $a$ (from both sides), $f(x)$ gets closer and closer to $L$. The slides first estimate limits with a table of values. Then the limit properties say we can take the limit of each piece of a sum, product or quotient separately. For polynomials, that comes down to one thing: <b>just plug in</b>.</p>
-  <p class="caution">Put the number in parentheses when you plug it in, especially a negative number. $(-2)^2 = 4$, but $-2^2 = -4$.</p>
+  <!-- ============ Rate of change / tangent ============ -->
+  <h3 class="mh" id="m-rate">Rate of Change and the Tangent Line <span class="slide-ref">Part 1</span></h3>
+  <p class="prose">The <b>average rate of change</b> of $y = f(x)$ from $x_1$ to $x_1 + h$ is</p>
+  <p class="prose">$$\frac{\Delta y}{\Delta x} = \frac{f(x_1 + h) - f(x_1)}{h}$$</p>
+  <p class="prose">This is the slope of the <b>secant line</b> through two points on the graph. As $h$ gets closer and closer to 0, the second point slides toward the first, and the secant line turns into the <b>tangent line</b>. Its slope is the limit of the secant slopes. This is the idea that the whole topic is built on.</p>
 
   <div class="pex">
-    <p class="pex-title"><b>Example 1</b> Evaluate the following limit.</p>
-    <ol class="pex-list"><li>$\lim_{x \to -2}(3x^2 + 5x - 9)$</li></ol>
+    <p class="pex-title"><b>Example 1</b> Find the slope of the tangent line to $y = x^2$ at $P(2, 4)$, and the equation of the tangent line.</p>
+    <details class="sol"><summary><span class="pl">a</span> tangent to $y = x^2$ at $(2, 4)$ <span class="tog"></span></summary><div class="sol-body">
+      <p>Take a second point $Q(2 + h, (2 + h)^2)$. The slope of the secant line $PQ$ is</p>
+      $$m_{PQ} &= \frac{(2 + h)^2 - 4}{h} \\ &= \frac{4 + 4h + h^2 - 4}{h} = \frac{h(4 + h)}{h} = 4 + h$$
+      <p>Now let $h$ get closer to 0: $h = 0.1$ gives 4.1, $h = 0.01$ gives 4.01, $h = -0.01$ gives 3.99. The slopes approach 4.</p>
+      $$m = \lim_{h \to 0}(4 + h) = 4$$
+      <p>Point-slope form with $(2, 4)$:</p>
+      $$y = 4 + 4(x - 2) = 4x - 4$$
+      <p class="final-ans">slope $4$; tangent line $y = 4x - 4$</p>
+    </div></details>
+  </div>
+
+  <!-- ============ Table ============ -->
+  <h3 class="mh" id="m-table">Estimating a Limit with a Table <span class="slide-ref">Part 1</span></h3>
+  <p class="prose">$\lim_{x \to a} f(x) = L$ means: as $x$ gets closer and closer to $a$ (from both sides), $f(x)$ gets closer and closer to $L$. The value AT $x = a$ doesn't matter; the function doesn't even have to be defined there. To <b>estimate</b> a limit, the slides make a table of $x$ values approaching $a$ from the left and from the right.</p>
+
+  <div class="pex">
+    <p class="pex-title"><b>Example 2</b> Estimate each limit.</p>
+    <ol class="pex-list"><li>$\lim_{x \to 1} \frac{x^2 - 1}{x - 1}$</li><li>$\lim_{x \to 2} \frac{x^2 + 4x - 12}{x^2 - 2x}$</li></ol>
+    <details class="sol"><summary><span class="pl">a</span> $\lim_{x \to 1} \frac{x^2 - 1}{x - 1}$ <span class="tog"></span></summary><div class="sol-body">
+      <p>At $x = 1$ the function is undefined ($\frac{0}{0}$). But for $x \ne 1$ we can factor and cancel:</p>
+      $$\frac{x^2 - 1}{x - 1} = \frac{(x - 1)(x + 1)}{x - 1} = x + 1, \qquad x \ne 1$$
+      <p>So the graph is the line $y = x + 1$ with a <b>hole</b> at $(1, 2)$. The table agrees:</p>
+      <table class="vt"><tr><th>x</th><td>0.9</td><td>0.99</td><td>0.999</td><td>1</td><td>1.001</td><td>1.01</td><td>1.1</td></tr><tr><th>f(x)</th><td>1.9</td><td>1.99</td><td>1.999</td><td>—</td><td>2.001</td><td>2.01</td><td>2.1</td></tr></table>
+      <p class="final-ans">$2$</p>
+    </div></details>
+    <details class="sol"><summary><span class="pl">b</span> $\lim_{x \to 2} \frac{x^2 + 4x - 12}{x^2 - 2x}$ <span class="tog"></span></summary><div class="sol-body">
+      <p>Plug values close to 2 from both sides.</p>
+      <table class="vt"><tr><th>x</th><td>1.9</td><td>1.99</td><td>1.999</td><td>2</td><td>2.001</td><td>2.01</td><td>2.1</td></tr><tr><th>f(x)</th><td>4.1579</td><td>4.0151</td><td>4.0015</td><td>—</td><td>3.9985</td><td>3.9851</td><td>3.8571</td></tr></table>
+      <p>From both sides the values approach 4. (We'll compute it exactly in Example 4.)</p>
+      <p class="final-ans">$4$</p>
+    </div></details>
+  </div>
+
+  <!-- ============ Properties ============ -->
+  <h3 class="mh" id="m-props">Computing Limits: the Properties <span class="slide-ref">Part 1</span></h3>
+  <p class="prose">The slides list the <b>limit properties</b>: the limit of a sum/difference is the sum/difference of the limits; constants can be pulled out; the limit of a product/quotient is the product/quotient of the limits (bottom not 0); powers and roots can be moved outside; $\lim_{x \to a} c = c$; and $\lim_{x \to a} x = a$. Put together, for a polynomial (or a rational function whose bottom isn't 0 at $a$), the limit is found by simply <b>plugging in</b>.</p>
+  <p class="caution">Always try plugging in first. If you get a normal number, that's the limit. If you get $\frac{0}{0}$, you're NOT done; go to the next method.</p>
+
+  <div class="pex">
+    <p class="pex-title"><b>Example 3</b> Compute each limit.</p>
+    <ol class="pex-list"><li>$\lim_{x \to -2}(3x^2 + 5x - 9)$</li><li>$\lim_{z \to 1} \frac{6 - 3z + 10z^2}{-2z^4 + 7z^3 + 1}$</li></ol>
     <details class="sol"><summary><span class="pl">a</span> $\lim_{x \to -2}(3x^2 + 5x - 9)$ <span class="tog"></span></summary><div class="sol-body">
-      <p>This is a polynomial, so there's nothing that can go wrong. Plug in $x = -2$.</p>
-      $$\lim_{x \to -2}(3x^2 + 5x - 9) &= 3(-2)^2 + 5(-2) - 9 \\ &= 12 - 10 - 9 \\ &= -7$$
+      <p>Using the properties, split it up and evaluate each piece.</p>
+      $$\lim_{x \to -2}(3x^2 + 5x - 9) &= 3\lim_{x \to -2} x^2 + 5\lim_{x \to -2} x - \lim_{x \to -2} 9 \\ &= 3(-2)^2 + 5(-2) - 9 \\ &= 12 - 10 - 9 = -7$$
+      <p>Notice that's exactly what plugging in $x = -2$ gives.</p>
       <p class="final-ans">$-7$</p>
+    </div></details>
+    <details class="sol"><summary><span class="pl">b</span> $\lim_{z \to 1} \frac{6 - 3z + 10z^2}{-2z^4 + 7z^3 + 1}$ <span class="tog"></span></summary><div class="sol-body">
+      <p>The bottom at $z = 1$ is $-2 + 7 + 1 = 6 \ne 0$, so we can plug in.</p>
+      $$\frac{6 - 3(1) + 10(1)^2}{-2(1)^4 + 7(1)^3 + 1} = \frac{13}{6}$$
+      <p class="final-ans">$\frac{13}{6}$</p>
     </div></details>
   </div>
 
   <!-- ============ 0/0 ============ -->
-  <h3 class="mh" id="m-zero">Limits That Give 0/0</h3>
-  <p class="prose">Sometimes plugging in gives $\frac{0}{0}$. That is <b>not</b> an answer, and it doesn't mean the limit doesn't exist. It just means we need to simplify first. The usual cause is a common factor on the top and bottom, which is zero at $x = a$. Since a limit only cares about $x$ <b>near</b> $a$ (not at $a$), we're allowed to cancel it. Then plug in again.</p>
-  <p class="prose">If there's a square root, factoring won't work. Instead, multiply the top and bottom by the <b>conjugate</b> (the same expression with the sign in the middle changed).</p>
+  <h3 class="mh" id="m-zero">Limits That Give 0/0 <span class="slide-ref">Part 1</span></h3>
+  <p class="prose">$\frac{0}{0}$ means we must <b>simplify</b> first, then plug in again. The slides use three ways:</p>
+  <ul class="notes-list">
+    <li><b>Factor</b> the top and bottom and cancel the common factor.</li>
+    <li><b>Multiply out</b> (expand) the top, simplify, and cancel the $h$.</li>
+    <li>If there's a square root, multiply top and bottom by the <b>conjugate</b>.</li>
+  </ul>
 
   <div class="pex">
-    <p class="pex-title"><b>Example 2</b> Evaluate each of the following limits.</p>
-    <ol class="pex-list"><li>$\lim_{x \to 2}\frac{x^2 + 4x - 12}{x^2 - 2x}$</li><li>$\lim_{t \to 4}\frac{t - \sqrt{3t + 4}}{4 - t}$</li></ol>
-    <details class="sol"><summary><span class="pl">a</span> $\lim_{x \to 2}\frac{x^2 + 4x - 12}{x^2 - 2x}$ <span class="tog"></span></summary><div class="sol-body">
-      <p>First, always try plugging in.</p>
-      $$\frac{(2)^2 + 4(2) - 12}{(2)^2 - 2(2)} = \frac{0}{0}$$
-      <p>So we need to simplify. Factor the top and the bottom.</p>
-      $$\lim_{x \to 2}\frac{x^2 + 4x - 12}{x^2 - 2x} = \lim_{x \to 2}\frac{(x - 2)(x + 6)}{x(x - 2)}$$
-      <p>Both have an $(x - 2)$, which is exactly the factor that was making things zero. Cancel it, and now plugging in works.</p>
-      $$\lim_{x \to 2}\frac{x + 6}{x} = \frac{2 + 6}{2} = 4$$
-      <p>This matches the table of values in the slides, where $f(x)$ gets closer and closer to 4 from both sides.</p>
+    <p class="pex-title"><b>Example 4</b> Compute each limit.</p>
+    <ol class="pex-list"><li>$\lim_{x \to 2} \frac{x^2 + 4x - 12}{x^2 - 2x}$</li><li>$\lim_{h \to 0} \frac{2(-3 + h)^2 - 18}{h}$</li><li>$\lim_{t \to 4} \frac{t - \sqrt{3t + 4}}{4 - t}$</li></ol>
+    <details class="sol"><summary><span class="pl">a</span> $\lim_{x \to 2} \frac{x^2 + 4x - 12}{x^2 - 2x}$ <span class="tog"></span></summary><div class="sol-body">
+      <p>Plugging in gives $\frac{4 + 8 - 12}{4 - 4} = \frac{0}{0}$. Factor and cancel.</p>
+      $$\lim_{x \to 2} \frac{(x - 2)(x + 6)}{x(x - 2)} = \lim_{x \to 2} \frac{x + 6}{x} = \frac{2 + 6}{2} = 4$$
+      <p>This matches the estimate from the table in Example 2(b).</p>
       <p class="final-ans">$4$</p>
     </div></details>
-    <details class="sol"><summary><span class="pl">b</span> $\lim_{t \to 4}\frac{t - \sqrt{3t + 4}}{4 - t}$ <span class="tog"></span></summary><div class="sol-body">
-      <p>Plugging in gives $\frac{4 - \sqrt{16}}{0} = \frac{0}{0}$. We can't factor a square root, so multiply the top and bottom by the conjugate of the top, $t + \sqrt{3t + 4}$.</p>
-      $$\frac{t - \sqrt{3t + 4}}{4 - t} \cdot \frac{t + \sqrt{3t + 4}}{t + \sqrt{3t + 4}} = \frac{t^2 - (3t + 4)}{(4 - t)(t + \sqrt{3t + 4})}$$
-      <p>Leave the bottom alone and simplify the top. It factors, and the factor $(t - 4)$ is the negative of $(4 - t)$.</p>
-      $$\frac{t^2 - 3t - 4}{(4 - t)(t + \sqrt{3t + 4})} = \frac{(t - 4)(t + 1)}{(4 - t)(t + \sqrt{3t + 4})} = \frac{-(t + 1)}{t + \sqrt{3t + 4}}$$
-      <p>Now plug in $t = 4$.</p>
-      $$\frac{-(4 + 1)}{4 + \sqrt{16}} = -\frac{5}{8}$$
+    <details class="sol"><summary><span class="pl">b</span> $\lim_{h \to 0} \frac{2(-3 + h)^2 - 18}{h}$ <span class="tog"></span></summary><div class="sol-body">
+      <p>Plugging in gives $\frac{18 - 18}{0} = \frac{0}{0}$. Multiply out the top.</p>
+      $$\lim_{h \to 0} \frac{2(9 - 6h + h^2) - 18}{h} &= \lim_{h \to 0} \frac{-12h + 2h^2}{h} \\ &= \lim_{h \to 0} \frac{h(-12 + 2h)}{h} = \lim_{h \to 0}(-12 + 2h) = -12$$
+      <p class="final-ans">$-12$</p>
+    </div></details>
+    <details class="sol"><summary><span class="pl">c</span> $\lim_{t \to 4} \frac{t - \sqrt{3t + 4}}{4 - t}$ <span class="tog"></span></summary><div class="sol-body">
+      <p>Plugging in: $\frac{4 - \sqrt{16}}{0} = \frac{0}{0}$. There's a root, so multiply top and bottom by the conjugate $t + \sqrt{3t + 4}$.</p>
+      $$\lim_{t \to 4} \frac{(t - \sqrt{3t + 4})(t + \sqrt{3t + 4})}{(4 - t)(t + \sqrt{3t + 4})} &= \lim_{t \to 4} \frac{t^2 - (3t + 4)}{(4 - t)(t + \sqrt{3t + 4})} \\ &= \lim_{t \to 4} \frac{(t - 4)(t + 1)}{(4 - t)(t + \sqrt{3t + 4})}$$
+      <p>$t - 4 = -(4 - t)$, so they cancel and leave a minus sign.</p>
+      $$= \lim_{t \to 4} \frac{-(t + 1)}{t + \sqrt{3t + 4}} = \frac{-5}{4 + 4} = -\frac{5}{8}$$
       <p class="final-ans">$-\frac{5}{8}$</p>
     </div></details>
   </div>
 
-  <!-- ============ One-sided ============ -->
-  <h3 class="mh" id="m-side">One-Sided Limits</h3>
-  <p class="prose">$\lim_{x \to a^-}$ means $x$ approaches $a$ from the <b>left</b> (values smaller than $a$). $\lim_{x \to a^+}$ means from the <b>right</b> (values bigger than $a$). These matter most for piecewise functions, where the two sides use different pieces.</p>
-  <p class="prose">The (normal) limit exists only if both one-sided limits exist and are <b>equal</b>. If they're different, the limit does not exist.</p>
+  <!-- ============ Piecewise / one-sided ============ -->
+  <h3 class="mh" id="m-side">Limits of Piecewise Functions <span class="slide-ref">Part 1</span></h3>
+  <p class="prose">Away from the boundary, use the piece that applies and plug in. <b>At</b> the boundary, compute the two <b>one-sided limits</b>: $\lim_{x \to a^-}$ (from the left, using the left piece) and $\lim_{x \to a^+}$ (from the right). The limit exists only if they are <b>equal</b>.</p>
 
   <div class="pex">
-    <p class="pex-title"><b>Example 3</b> Evaluate $\lim_{y \to -2} g(y)$ for each function.</p>
-    <ol class="pex-list"><li>$g(y) = \cases{y^2 + 5 \if y \lt -2; 1 - 3y \if y \ge -2}$</li><li>$g(y) = \cases{y^2 + 5 \if y \lt -2; 3 - 3y \if y \ge -2}$</li></ol>
-    <details class="sol"><summary><span class="pl">a</span> right piece $1 - 3y$ <span class="tog"></span></summary><div class="sol-body">
-      <p>Take each side separately. From the left, $y \lt -2$, so we use the top piece.</p>
-      $$\lim_{y \to -2^-} g(y) = \lim_{y \to -2^-}(y^2 + 5) = (-2)^2 + 5 = 9$$
-      <p>From the right, $y \gt -2$, so we use the bottom piece.</p>
-      $$\lim_{y \to -2^+} g(y) = \lim_{y \to -2^+}(1 - 3y) = 1 - 3(-2) = 7$$
-      <p>The two sides give different numbers, $9 \ne 7$.</p>
-      <p class="final-ans">$\lim_{y \to -2} g(y)$ does not exist</p>
+    <p class="pex-title"><b>Example 5</b> Given $g(y) = \cases{y^2 + 5 \if y \lt -2; 1 - 3y \if y \ge -2}$, compute each limit.</p>
+    <ol class="pex-list"><li>$\lim_{y \to 6} g(y)$</li><li>$\lim_{y \to -2} g(y)$</li><li>$\lim_{y \to -2} g(y)$ if the second piece is $3 - 3y$ instead</li></ol>
+    <details class="sol"><summary><span class="pl">a</span> $\lim_{y \to 6} g(y)$ <span class="tog"></span></summary><div class="sol-body">
+      <p>Near 6, $y \ge -2$, so only the second piece matters.</p>
+      $$\lim_{y \to 6}(1 - 3y) = 1 - 18 = -17$$
+      <p class="final-ans">$-17$</p>
     </div></details>
-    <details class="sol"><summary><span class="pl">b</span> right piece $3 - 3y$ <span class="tog"></span></summary><div class="sol-body">
-      <p>The left side didn't change, so it's still 9. The right side is now</p>
-      $$\lim_{y \to -2^+}(3 - 3y) = 3 - 3(-2) = 9$$
-      <p>Both sides agree this time, so the limit exists.</p>
-      <p class="final-ans">$\lim_{y \to -2} g(y) = 9$</p>
+    <details class="sol"><summary><span class="pl">b</span> $\lim_{y \to -2} g(y)$ <span class="tog"></span></summary><div class="sol-body">
+      <p>$-2$ is the boundary, so check both sides.</p>
+      $$\lim_{y \to -2^-}(y^2 + 5) = 4 + 5 = 9 \qquad \lim_{y \to -2^+}(1 - 3y) = 1 + 6 = 7$$
+      <p>$9 \ne 7$: the two sides don't agree.</p>
+      <p class="final-ans">The limit does not exist</p>
+    </div></details>
+    <details class="sol"><summary><span class="pl">c</span> with $3 - 3y$ <span class="tog"></span></summary><div class="sol-body">
+      $$\lim_{y \to -2^-}(y^2 + 5) = 9 \qquad \lim_{y \to -2^+}(3 - 3y) = 3 + 6 = 9$$
+      <p>Both sides agree.</p>
+      <p class="final-ans">$9$</p>
     </div></details>
   </div>
 
-  <!-- ============ Infinity ============ -->
-  <h3 class="mh" id="m-inf">Limits at Infinity</h3>
-  <p class="prose">For $x \to \infty$ or $x \to -\infty$ we can't "plug in". Instead, <b>factor the highest power of $x$</b> out of the top and the bottom. Everything left that looks like $\frac{\text{number}}{x^n}$ goes to 0, because $x$ is getting huge. What remains tells you the answer.</p>
-  <p class="prose">Doing this a few times shows a pattern: the highest power on top and bottom decides everything. Same power: divide the numbers in front. Bigger power on the bottom: 0. Bigger power on top: $\infty$ or $-\infty$ (and you have to work out which sign).</p>
-  <p class="caution">With square roots, $\sqrt{x^2} = |x|$, not $x$. When $x \to -\infty$, $|x| = -x$. Forgetting this flips the sign of your answer.</p>
+  <!-- ============ Limits at infinity ============ -->
+  <h3 class="mh" id="m-inf">Limits at Infinity <span class="slide-ref">Part 2</span></h3>
+  <p class="prose">Now $x$ grows without bound ($x \to \infty$) or goes to $-\infty$. The slides use these facts:</p>
+  <ul class="notes-list">
+    <li>$\infty$ times a positive number is $\infty$; times a negative number is $-\infty$. But $\infty - \infty$ and $\frac{\infty}{\infty}$ are <b>indeterminate</b>: you can't tell the answer without more work.</li>
+    <li>If $r \gt 0$, then $\lim_{x \to \pm\infty} \frac{c}{x^r} = 0$ (a number over something huge is nearly 0).</li>
+    <li><b>Polynomials:</b> factor out the highest power. The limit is decided by the leading term alone.</li>
+    <li><b>Fractions:</b> factor the highest power of $x$ <b>in the denominator</b> out of the top and the bottom, cancel, then use $\frac{c}{x^r} \to 0$.</li>
+    <li><b>Square roots:</b> $\sqrt{x^2} = |x|$, which is $x$ if $x \to \infty$ but $-x$ if $x \to -\infty$.</li>
+  </ul>
+  <p class="caution">With a root and $x \to -\infty$, don't forget $|x| = -x$. That sign is where most mistakes happen.</p>
 
   <div class="pex">
-    <p class="pex-title"><b>Example 4</b> Evaluate each of the following limits.</p>
-    <ol class="pex-list"><li>$\lim_{x \to \infty}\frac{2x^4 - x^2 + 8x}{-5x^4 + 7}$</li><li>$\lim_{z \to \infty}\frac{4z^2 + z^6}{1 - 5z^3}$ and $\lim_{z \to -\infty}\frac{4z^2 + z^6}{1 - 5z^3}$</li><li>$\lim_{t \to \infty}(t^{\frac{1}{3}} + 12t - 2t^2)$</li><li>$\lim_{x \to -\infty}\frac{\sqrt{3x^2 + 6}}{5 - 2x}$</li></ol>
-    <details class="sol"><summary><span class="pl">a</span> $\lim_{x \to \infty}\frac{2x^4 - x^2 + 8x}{-5x^4 + 7}$ <span class="tog"></span></summary><div class="sol-body">
-      <p>The highest power on both the top and bottom is $x^4$. Factor it out of each.</p>
-      $$\lim_{x \to \infty}\frac{x^4\left(2 - \frac{1}{x^2} + \frac{8}{x^3}\right)}{x^4\left(-5 + \frac{7}{x^4}\right)} = \lim_{x \to \infty}\frac{2 - \frac{1}{x^2} + \frac{8}{x^3}}{-5 + \frac{7}{x^4}}$$
-      <p>The $x^4$'s cancel. Each little fraction goes to 0 as $x$ gets huge.</p>
-      $$= \frac{2 - 0 + 0}{-5 + 0} = -\frac{2}{5}$$
-      <p>Same power on top and bottom, so we got (front number on top) ÷ (front number on bottom), as expected.</p>
-      <p class="final-ans">$-\frac{2}{5}$</p>
+    <p class="pex-title"><b>Example 6</b> Polynomials.</p>
+    <ol class="pex-list"><li>$\lim_{x \to \infty}(2x^4 - x^2 - 8x)$</li><li>$\lim_{t \to -\infty}\left(\frac{1}{3}t^5 + 2t^3 - t^2 + 8\right)$</li><li>$\lim_{t \to \pm\infty}(\sqrt[3]{t} + 12t - 2t^2)$</li></ol>
+    <details class="sol"><summary><span class="pl">a</span> $\lim_{x \to \infty}(2x^4 - x^2 - 8x)$ <span class="tog"></span></summary><div class="sol-body">
+      <p>Plugging in "gives" $\infty - \infty - \infty$, which is indeterminate. Factor out the highest power, $x^4$.</p>
+      $$\lim_{x \to \infty} x^4\left(2 - \frac{1}{x^2} - \frac{8}{x^3}\right)$$
+      <p>The fractions go to 0, so the parentheses go to 2, and $x^4 \to \infty$. $\infty \cdot 2 = \infty$.</p>
+      <p class="final-ans">$\infty$</p>
     </div></details>
-    <details class="sol"><summary><span class="pl">b</span> $\frac{4z^2 + z^6}{1 - 5z^3}$ as $z \to \pm\infty$ <span class="tog"></span></summary><div class="sol-body">
-      <p>Here the top has $z^6$ and the bottom has $z^3$. Factor $z^3$ out of both (the bottom's highest power).</p>
-      $$\frac{z^3\left(\frac{4}{z} + z^3\right)}{z^3\left(\frac{1}{z^3} - 5\right)} = \frac{\frac{4}{z} + z^3}{\frac{1}{z^3} - 5}$$
-      <p>Now the bottom goes to $-5$ either way. The top is $z^3$, which keeps the sign of $z$. As $z \to \infty$ the top goes to $\infty$; as $z \to -\infty$ it goes to $-\infty$.</p>
-      $$\lim_{z \to \infty} = \frac{\infty}{-5} = -\infty, \qquad \lim_{z \to -\infty} = \frac{-\infty}{-5} = \infty$$
-      <p class="final-ans">$-\infty$ as $z \to \infty$, and $\infty$ as $z \to -\infty$</p>
-    </div></details>
-    <details class="sol"><summary><span class="pl">c</span> $\lim_{t \to \infty}(t^{\frac{1}{3}} + 12t - 2t^2)$ <span class="tog"></span></summary><div class="sol-body">
-      <p>There's no fraction, but the idea is the same. Factor out the highest power, $t^2$.</p>
-      $$\lim_{t \to \infty} t^2\left(\frac{1}{t^{\frac{5}{3}}} + \frac{12}{t} - 2\right)$$
-      <p>The first factor goes to $\infty$ and the parentheses go to $0 + 0 - 2 = -2$.</p>
-      $$(\infty)(-2) = -\infty$$
-      <p>(The slides also show that $t \to -\infty$ gives $-\infty$ too, since $t^2$ is still positive.)</p>
+    <details class="sol"><summary><span class="pl">b</span> $\lim_{t \to -\infty}\left(\frac{1}{3}t^5 + 2t^3 - t^2 + 8\right)$ <span class="tog"></span></summary><div class="sol-body">
+      $$\lim_{t \to -\infty} t^5\left(\frac{1}{3} + \frac{2}{t^2} - \frac{1}{t^3} + \frac{8}{t^5}\right)$$
+      <p>The parentheses go to $\frac{1}{3}$, and $t^5 \to -\infty$ (an odd power of a huge negative number).</p>
       <p class="final-ans">$-\infty$</p>
     </div></details>
-    <details class="sol"><summary><span class="pl">d</span> $\lim_{x \to -\infty}\frac{\sqrt{3x^2 + 6}}{5 - 2x}$ <span class="tog"></span></summary><div class="sol-body">
-      <p>Factor $x^2$ out from inside the root, and $x$ from the bottom.</p>
-      $$\frac{\sqrt{x^2\left(3 + \frac{6}{x^2}\right)}}{x\left(\frac{5}{x} - 2\right)} = \frac{|x|\sqrt{3 + \frac{6}{x^2}}}{x\left(\frac{5}{x} - 2\right)}$$
-      <p>Here's the careful part. $\sqrt{x^2} = |x|$, and since $x \to -\infty$, $x$ is negative, so $|x| = -x$.</p>
-      $$= \frac{-x\sqrt{3 + \frac{6}{x^2}}}{x\left(\frac{5}{x} - 2\right)} = \frac{-\sqrt{3 + \frac{6}{x^2}}}{\frac{5}{x} - 2} \to \frac{-\sqrt{3}}{-2}$$
-      <p>Sanity check: the top is a square root (positive) and the bottom $5 - 2x$ is positive when $x$ is very negative. So the answer should be positive, and it is.</p>
-      <p class="final-ans">$\frac{\sqrt{3}}{2}$</p>
+    <details class="sol"><summary><span class="pl">c</span> $h(t) = \sqrt[3]{t} + 12t - 2t^2$ <span class="tog"></span></summary><div class="sol-body">
+      <p>Write $\sqrt[3]{t} = t^{\frac{1}{3}}$. The highest power is $t^2$.</p>
+      $$\lim_{t \to \pm\infty} t^2\left(\frac{1}{t^{\frac{5}{3}}} + \frac{12}{t} - 2\right)$$
+      <p>The parentheses go to $-2$, and $t^2 \to \infty$ in both directions.</p>
+      <p class="final-ans">$-\infty$ as $t \to \infty$ and as $t \to -\infty$</p>
     </div></details>
   </div>
 
-  <!-- ============ Definition ============ -->
-  <h3 class="mh" id="m-def">The Definition of the Derivative</h3>
-  <p class="prose">The derivative of $f(x)$ is</p>
-  <p class="prose">$$f'(x) = \lim_{h \to 0}\frac{f(x + h) - f(x)}{h}$$</p>
-  <p class="prose">If you plug in $h = 0$ right away you get $\frac{0}{0}$, every time. So, just like in the 0/0 limits above, we simplify first. Multiply out $f(x + h)$, subtract $f(x)$ (everything without an $h$ cancels), divide every term by $h$, and only then let $h \to 0$.</p>
-  <p class="caution">$f(x + h)$ means replace EVERY $x$ with $(x + h)$. It is not $f(x) + h$.</p>
+  <div class="pex">
+    <p class="pex-title"><b>Example 7</b> Rational functions.</p>
+    <ol class="pex-list"><li>$\lim_{x \to \pm\infty} \frac{2x^4 - x^2 + 8x}{-5x^4 + 7}$</li><li>$\lim_{z \to \pm\infty} \frac{4z^2 + z^6}{1 - 5z^3}$</li><li>$\lim_{t \to \pm\infty} \frac{t^2 - 5t - 9}{2t^4 + 3t^3}$</li><li>$\lim_{x \to \pm\infty} \frac{8 - 4x^2}{9x^2 + 5x}$</li><li>$\lim_{x \to \pm\infty} \frac{3x^7 - 4x^2 + 1}{5 - 10x^2}$</li><li>$\lim_{x \to \pm\infty} \frac{x^3 - 2x + 11}{3 - 6x^5}$</li></ol>
+    <details class="sol"><summary><span class="pl">a</span> $\frac{2x^4 - x^2 + 8x}{-5x^4 + 7}$ <span class="tog"></span></summary><div class="sol-body">
+      <p>Highest power in the denominator: $x^4$. Factor it out of top and bottom and cancel.</p>
+      $$\lim_{x \to \pm\infty} \frac{x^4\left(2 - \frac{1}{x^2} + \frac{8}{x^3}\right)}{x^4\left(-5 + \frac{7}{x^4}\right)} = \lim_{x \to \pm\infty} \frac{2 - \frac{1}{x^2} + \frac{8}{x^3}}{-5 + \frac{7}{x^4}} = \frac{2}{-5}$$
+      <p class="final-ans">$-\frac{2}{5}$</p>
+    </div></details>
+    <details class="sol"><summary><span class="pl">b</span> $\frac{4z^2 + z^6}{1 - 5z^3}$ <span class="tog"></span></summary><div class="sol-body">
+      <p>Factor $z^3$ (highest in the bottom) out of both.</p>
+      $$\lim \frac{z^3\left(\frac{4}{z} + z^3\right)}{z^3\left(\frac{1}{z^3} - 5\right)} = \lim \frac{\frac{4}{z} + z^3}{\frac{1}{z^3} - 5}$$
+      <p>The bottom goes to $-5$. The top behaves like $z^3$: $\infty$ as $z \to \infty$ and $-\infty$ as $z \to -\infty$. Dividing by $-5$ flips the sign.</p>
+      <p class="final-ans">$-\infty$ as $z \to \infty$; $\infty$ as $z \to -\infty$</p>
+    </div></details>
+    <details class="sol"><summary><span class="pl">c</span> $\frac{t^2 - 5t - 9}{2t^4 + 3t^3}$ <span class="tog"></span></summary><div class="sol-body">
+      $$\lim \frac{t^4\left(\frac{1}{t^2} - \frac{5}{t^3} - \frac{9}{t^4}\right)}{t^4\left(2 + \frac{3}{t}\right)} = \frac{0}{2} = 0$$
+      <p class="final-ans">$0$ in both directions</p>
+    </div></details>
+    <details class="sol"><summary><span class="pl">d</span> $\frac{8 - 4x^2}{9x^2 + 5x}$ <span class="tog"></span></summary><div class="sol-body">
+      $$\lim \frac{x^2\left(\frac{8}{x^2} - 4\right)}{x^2\left(9 + \frac{5}{x}\right)} = \frac{-4}{9}$$
+      <p class="final-ans">$-\frac{4}{9}$ in both directions</p>
+    </div></details>
+    <details class="sol"><summary><span class="pl">e</span> $\frac{3x^7 - 4x^2 + 1}{5 - 10x^2}$ <span class="tog"></span></summary><div class="sol-body">
+      $$\lim \frac{x^2\left(3x^5 - 4 + \frac{1}{x^2}\right)}{x^2\left(\frac{5}{x^2} - 10\right)} = \lim \frac{3x^5 - 4 + \frac{1}{x^2}}{\frac{5}{x^2} - 10}$$
+      <p>The bottom goes to $-10$. The top behaves like $3x^5$: $-\infty$ as $x \to -\infty$ and $\infty$ as $x \to \infty$. Dividing by a negative flips each sign.</p>
+      <p class="final-ans">$\infty$ as $x \to -\infty$; $-\infty$ as $x \to \infty$</p>
+    </div></details>
+    <details class="sol"><summary><span class="pl">f</span> $\frac{x^3 - 2x + 11}{3 - 6x^5}$ <span class="tog"></span></summary><div class="sol-body">
+      $$\lim \frac{x^5\left(\frac{1}{x^2} - \frac{2}{x^4} + \frac{11}{x^5}\right)}{x^5\left(\frac{3}{x^5} - 6\right)} = \frac{0}{-6} = 0$$
+      <p class="final-ans">$0$ in both directions</p>
+    </div></details>
+  </div>
 
   <div class="pex">
-    <p class="pex-title"><b>Example 5</b> Use the definition of the derivative to find the derivative of the following function.</p>
-    <ol class="pex-list"><li>$f(x) = 2x^2 - 16x + 35$</li></ol>
+    <p class="pex-title"><b>Example 8</b> Functions with square roots.</p>
+    <ol class="pex-list"><li>$\lim_{x \to \pm\infty} \frac{\sqrt{3x^2 + 6}}{5 - 2x}$</li><li>$\lim_{x \to -\infty} \frac{\sqrt{7 + 9x^2}}{1 - 2x}$</li><li>$\lim_{x \to \pm\infty} \frac{x + 8}{\sqrt{2x^2 + 3}}$</li><li>$\lim_{x \to \infty} \frac{8 + x - 4x^2}{\sqrt{6 + x^2 + 7x^4}}$</li></ol>
+    <details class="sol"><summary><span class="pl">a</span> $\frac{\sqrt{3x^2 + 6}}{5 - 2x}$ <span class="tog"></span></summary><div class="sol-body">
+      <p>Inside the root, factor out $x^2$, then use $\sqrt{x^2} = |x|$.</p>
+      $$\sqrt{3x^2 + 6} = \sqrt{x^2\left(3 + \frac{6}{x^2}\right)} = |x|\sqrt{3 + \frac{6}{x^2}}$$
+      <p>Factor $x$ out of the bottom: $5 - 2x = x\left(\frac{5}{x} - 2\right)$.</p>
+      <p><b>$x \to \infty$:</b> $|x| = x$, so the $x$'s cancel.</p>
+      $$\lim_{x \to \infty} \frac{x\sqrt{3 + \frac{6}{x^2}}}{x\left(\frac{5}{x} - 2\right)} = \frac{\sqrt{3}}{-2}$$
+      <p><b>$x \to -\infty$:</b> $|x| = -x$, so a minus sign is left.</p>
+      $$\lim_{x \to -\infty} \frac{-x\sqrt{3 + \frac{6}{x^2}}}{x\left(\frac{5}{x} - 2\right)} = \frac{-\sqrt{3}}{-2} = \frac{\sqrt{3}}{2}$$
+      <p class="final-ans">$-\frac{\sqrt{3}}{2}$ as $x \to \infty$; $\frac{\sqrt{3}}{2}$ as $x \to -\infty$</p>
+    </div></details>
+    <details class="sol"><summary><span class="pl">b</span> $\frac{\sqrt{7 + 9x^2}}{1 - 2x}$, $x \to -\infty$ <span class="tog"></span></summary><div class="sol-body">
+      $$\lim_{x \to -\infty} \frac{|x|\sqrt{\frac{7}{x^2} + 9}}{x\left(\frac{1}{x} - 2\right)} = \lim_{x \to -\infty} \frac{-x\sqrt{\frac{7}{x^2} + 9}}{x\left(\frac{1}{x} - 2\right)} = \frac{-3}{-2}$$
+      <p class="final-ans">$\frac{3}{2}$</p>
+    </div></details>
+    <details class="sol"><summary><span class="pl">c</span> $\frac{x + 8}{\sqrt{2x^2 + 3}}$ <span class="tog"></span></summary><div class="sol-body">
+      $$\lim \frac{x\left(1 + \frac{8}{x}\right)}{|x|\sqrt{2 + \frac{3}{x^2}}}$$
+      <p>$x \to -\infty$: $|x| = -x$, giving $\frac{1}{-\sqrt{2}}$. $x \to \infty$: $|x| = x$, giving $\frac{1}{\sqrt{2}}$.</p>
+      <p class="final-ans">$-\frac{1}{\sqrt{2}}$ as $x \to -\infty$; $\frac{1}{\sqrt{2}}$ as $x \to \infty$</p>
+    </div></details>
+    <details class="sol"><summary><span class="pl">d</span> $\frac{8 + x - 4x^2}{\sqrt{6 + x^2 + 7x^4}}$ <span class="tog"></span></summary><div class="sol-body">
+      <p>Inside the root the highest power is $x^4$, and $\sqrt{x^4} = x^2$ (always positive, so no sign worry).</p>
+      $$\lim \frac{x^2\left(\frac{8}{x^2} + \frac{1}{x} - 4\right)}{x^2\sqrt{\frac{6}{x^4} + \frac{1}{x^2} + 7}} = \frac{-4}{\sqrt{7}}$$
+      <p class="final-ans">$-\frac{4}{\sqrt{7}}$</p>
+    </div></details>
+  </div>
+
+  <!-- ============ Definition of the derivative ============ -->
+  <h3 class="mh" id="m-def">The Definition of the Derivative <span class="slide-ref">Part 3</span></h3>
+  <p class="prose">The <b>derivative</b> of $f(x)$ with respect to $x$ is the function $f'(x)$ defined as</p>
+  <p class="prose">$$f'(x) = \lim_{h \to 0} \frac{f(x + h) - f(x)}{h}$$</p>
+  <p class="prose">It's the slope of the tangent line (Example 1), for every $x$ at once. The steps: (1) write $f(x + h)$ by replacing every $x$ with $(x + h)$; (2) subtract $f(x)$ and simplify the top until every term has an $h$; (3) factor out and cancel the $h$; (4) let $h \to 0$.</p>
+  <p class="caution">Plugging in $h = 0$ right away always gives $\frac{0}{0}$. You MUST simplify and cancel the $h$ first.</p>
+
+  <div class="pex">
+    <p class="pex-title"><b>Example 9</b> Use the definition of the derivative to find the derivative of each function.</p>
+    <ol class="pex-list"><li>$f(x) = 2x^2 - 16x + 35$</li><li>$g(t) = \frac{t}{t + 1}$</li><li>$R(z) = \sqrt{5z - 8}$</li></ol>
     <details class="sol"><summary><span class="pl">a</span> $f(x) = 2x^2 - 16x + 35$ <span class="tog"></span></summary><div class="sol-body">
-      <p>First, find $f(x + h)$ and multiply it out.</p>
-      $$f(x + h) &= 2(x + h)^2 - 16(x + h) + 35 \\ &= 2x^2 + 4xh + 2h^2 - 16x - 16h + 35$$
-      <p>Now subtract $f(x) = 2x^2 - 16x + 35$. Notice that every term without an $h$ cancels. That always happens, and it's a good check on your algebra.</p>
-      $$f(x + h) - f(x) = 4xh + 2h^2 - 16h$$
-      <p>Put it into the definition, factor out (or divide by) $h$, and then let $h \to 0$.</p>
-      $$f'(x) &= \lim_{h \to 0}\frac{4xh + 2h^2 - 16h}{h} \\ &= \lim_{h \to 0}(4x + 2h - 16) \\ &= 4x - 16$$
+      $$f'(x) &= \lim_{h \to 0} \frac{2(x + h)^2 - 16(x + h) + 35 - (2x^2 - 16x + 35)}{h} \\ &= \lim_{h \to 0} \frac{2x^2 + 4xh + 2h^2 - 16x - 16h + 35 - 2x^2 + 16x - 35}{h} \\ &= \lim_{h \to 0} \frac{4xh + 2h^2 - 16h}{h}$$
+      <p>Every term on top has an $h$. Factor it out and cancel.</p>
+      $$&= \lim_{h \to 0} \frac{h(4x + 2h - 16)}{h} = \lim_{h \to 0}(4x + 2h - 16) = 4x - 16$$
       <p class="final-ans">$f'(x) = 4x - 16$</p>
     </div></details>
+    <details class="sol"><summary><span class="pl">b</span> $g(t) = \frac{t}{t + 1}$ <span class="tog"></span></summary><div class="sol-body">
+      $$g'(t) = \lim_{h \to 0} \frac{1}{h}\left(\frac{t + h}{t + h + 1} - \frac{t}{t + 1}\right)$$
+      <p>Combine the two fractions over a common denominator.</p>
+      $$&= \lim_{h \to 0} \frac{1}{h}\left(\frac{(t + h)(t + 1) - t(t + h + 1)}{(t + h + 1)(t + 1)}\right) \\ &= \lim_{h \to 0} \frac{1}{h}\left(\frac{t^2 + t + th + h - t^2 - th - t}{(t + h + 1)(t + 1)}\right) \\ &= \lim_{h \to 0} \frac{1}{h}\left(\frac{h}{(t + h + 1)(t + 1)}\right) = \lim_{h \to 0} \frac{1}{(t + h + 1)(t + 1)}$$
+      $$= \frac{1}{(t + 1)(t + 1)} = \frac{1}{(t + 1)^2}$$
+      <p class="final-ans">$g'(t) = \frac{1}{(t + 1)^2}$</p>
+    </div></details>
+    <details class="sol"><summary><span class="pl">c</span> $R(z) = \sqrt{5z - 8}$ <span class="tog"></span></summary><div class="sol-body">
+      <p>There's a root, so multiply by the conjugate.</p>
+      $$R'(z) &= \lim_{h \to 0} \frac{\sqrt{5(z + h) - 8} - \sqrt{5z - 8}}{h} \cdot \frac{\sqrt{5(z + h) - 8} + \sqrt{5z - 8}}{\sqrt{5(z + h) - 8} + \sqrt{5z - 8}} \\ &= \lim_{h \to 0} \frac{5z + 5h - 8 - (5z - 8)}{h\left(\sqrt{5(z + h) - 8} + \sqrt{5z - 8}\right)} \\ &= \lim_{h \to 0} \frac{5h}{h\left(\sqrt{5(z + h) - 8} + \sqrt{5z - 8}\right)}$$
+      $$= \lim_{h \to 0} \frac{5}{\sqrt{5(z + h) - 8} + \sqrt{5z - 8}} = \frac{5}{\sqrt{5z - 8} + \sqrt{5z - 8}} = \frac{5}{2\sqrt{5z - 8}}$$
+      <p class="final-ans">$R'(z) = \frac{5}{2\sqrt{5z - 8}}$</p>
+    </div></details>
   </div>
 
-  <!-- ============ Rules ============ -->
-  <h3 class="mh" id="m-rules">Derivative Rules</h3>
-  <p class="prose">The definition always works, but it's slow. The slides give faster rules:</p>
-  <ul class="clues">
-    <li><b>Power rule:</b> $\frac{d}{dx}\left(x^n\right) = nx^{n - 1}$. Bring the power down in front, then subtract 1 from it. A constant's derivative is 0.</li>
-    <li><b>Product rule:</b> $(fg)' = f'g + fg'$</li>
-    <li><b>Quotient rule:</b> $\left(\frac{f}{g}\right)' = \frac{f'g - fg'}{g^2}$</li>
-  </ul>
-  <p class="prose">Before using the power rule, rewrite every root and every $x$ in a denominator as a power: $\sqrt{x} = x^{\frac{1}{2}}$, and $\frac{1}{x^5} = x^{-5}$.</p>
-  <p class="caution">The derivative of a product is NOT the product of the derivatives. And in the quotient rule the order matters: it's $f'g$ MINUS $fg'$, top first.</p>
+  <!-- ============ Power rule ============ -->
+  <h3 class="mh" id="m-power">Derivative Rules and the Power Rule <span class="slide-ref">Part 3</span></h3>
+  <p class="prose">The slides list the basic rules:</p>
+  <p class="prose">$$(f \pm g)' = f' \pm g' \qquad (cf)' = cf' \qquad \frac{d}{dx}(c) = 0 \qquad \frac{d}{dx}(x^n) = nx^{n - 1}$$</p>
+  <p class="prose">The power rule works for <b>any</b> number $n$, so first <b>rewrite</b> roots and fractions as powers: $\sqrt{x} = x^{\frac{1}{2}}$, $\sqrt[n]{x^m} = x^{\frac{m}{n}}$, $\frac{1}{x^n} = x^{-n}$. Then bring the exponent down in front and subtract 1 from it.</p>
+  <p class="caution">Rewrite BEFORE differentiating. $\frac{1}{3z^5}$ is $\frac{1}{3}z^{-5}$, not $3z^{-5}$: only the $z^5$ moves up.</p>
 
   <div class="pex">
-    <p class="pex-title"><b>Example 6</b> Differentiate each of the following functions.</p>
-    <ol class="pex-list"><li>$f(x) = 15x^{100} - 3x^{12} + 5x - 46$</li><li>$g(t) = 2t^6 + 7t^{-6}$</li><li>$y = 8z^3 - \frac{1}{3z^5} + z - 23$</li><li>$f(x) = (6x^3 - x)(10 - 20x)$</li><li>$W(z) = \frac{3z + 9}{2 - z}$</li><li>$h(x) = \frac{4\sqrt{x}}{x^2 - 2}$</li></ol>
+    <p class="pex-title"><b>Example 10</b> Differentiate each function.</p>
+    <ol class="pex-list"><li>$f(x) = 15x^{100} - 3x^{12} + 5x - 46$</li><li>$g(t) = 2t^6 + 7t^{-6}$</li><li>$y = 8z^3 - \frac{1}{3z^5} + z - 23$</li><li>$T(x) = \sqrt{x} + 9\sqrt[3]{x^7} - \frac{2}{\sqrt[5]{x^2}}$</li></ol>
     <details class="sol"><summary><span class="pl">a</span> $f(x) = 15x^{100} - 3x^{12} + 5x - 46$ <span class="tog"></span></summary><div class="sol-body">
-      <p>Use the power rule on each term. Remember $5x = 5x^1$, whose derivative is $5x^0 = 5$, and the constant 46 goes away.</p>
       $$f'(x) &= 15(100)x^{99} - 3(12)x^{11} + 5(1)x^0 - 0 \\ &= 1500x^{99} - 36x^{11} + 5$$
       <p class="final-ans">$f'(x) = 1500x^{99} - 36x^{11} + 5$</p>
     </div></details>
     <details class="sol"><summary><span class="pl">b</span> $g(t) = 2t^6 + 7t^{-6}$ <span class="tog"></span></summary><div class="sol-body">
-      <p>The power rule works for negative powers too. Be careful: subtracting 1 from $-6$ gives $-7$, not $-5$.</p>
       $$g'(t) &= 2(6)t^5 + 7(-6)t^{-7} \\ &= 12t^5 - 42t^{-7}$$
       <p class="final-ans">$g'(t) = 12t^5 - 42t^{-7}$</p>
     </div></details>
     <details class="sol"><summary><span class="pl">c</span> $y = 8z^3 - \frac{1}{3z^5} + z - 23$ <span class="tog"></span></summary><div class="sol-body">
-      <p>First rewrite the fraction as a power. Only the $z^5$ moves up; the 3 stays in the denominator.</p>
-      $$y = 8z^3 - \frac{1}{3}z^{-5} + z - 23$$
-      <p>Now the power rule. On the middle term, $-\frac{1}{3} \cdot (-5) = \frac{5}{3}$.</p>
-      $$y' = 24z^2 + \frac{5}{3}z^{-6} + 1$$
+      <p>Rewrite first: $\frac{1}{3z^5} = \frac{1}{3}z^{-5}$.</p>
+      $$y &= 8z^3 - \frac{1}{3}z^{-5} + z - 23 \\ y' &= 24z^2 - \frac{1}{3}(-5)z^{-6} + 1 = 24z^2 + \frac{5}{3}z^{-6} + 1$$
       <p class="final-ans">$y' = 24z^2 + \frac{5}{3}z^{-6} + 1$</p>
     </div></details>
-    <details class="sol"><summary><span class="pl">d</span> $f(x) = (6x^3 - x)(10 - 20x)$ <span class="tog"></span></summary><div class="sol-body">
-      <p>It's a product, so use the product rule. Call the first factor $f$ and the second $g$ and find each derivative.</p>
-      $$\text{first} = 6x^3 - x, \quad \text{first}' = 18x^2 - 1, \qquad \text{second} = 10 - 20x, \quad \text{second}' = -20$$
-      <p>Now (first′)(second) + (first)(second′):</p>
+    <details class="sol"><summary><span class="pl">d</span> $T(x) = \sqrt{x} + 9\sqrt[3]{x^7} - \frac{2}{\sqrt[5]{x^2}}$ <span class="tog"></span></summary><div class="sol-body">
+      <p>Rewrite every root as a power.</p>
+      $$T(x) &= x^{\frac{1}{2}} + 9(x^7)^{\frac{1}{3}} - \frac{2}{(x^2)^{\frac{1}{5}}} \\ &= x^{\frac{1}{2}} + 9x^{\frac{7}{3}} - 2x^{-\frac{2}{5}}$$
+      <p>Now the power rule.</p>
+      $$T'(x) &= \frac{1}{2}x^{-\frac{1}{2}} + 9\left(\frac{7}{3}\right)x^{\frac{4}{3}} - 2\left(-\frac{2}{5}\right)x^{-\frac{7}{5}} \\ &= \frac{1}{2}x^{-\frac{1}{2}} + 21x^{\frac{4}{3}} + \frac{4}{5}x^{-\frac{7}{5}}$$
+      <p class="final-ans">$T'(x) = \frac{1}{2}x^{-\frac{1}{2}} + 21x^{\frac{4}{3}} + \frac{4}{5}x^{-\frac{7}{5}}$</p>
+    </div></details>
+  </div>
+
+  <!-- ============ Product / quotient ============ -->
+  <h3 class="mh" id="m-pq">Product Rule and Quotient Rule <span class="slide-ref">Part 3</span></h3>
+  <p class="prose">If $f$ and $g$ are differentiable (the derivatives exist), then</p>
+  <p class="prose">$$\text{Product Rule:}\quad (fg)' = f'g + fg' \qquad\qquad \text{Quotient Rule:}\quad \left(\frac{f}{g}\right)' = \frac{f'g - fg'}{g^2}$$</p>
+  <p class="prose">Steps: name $f$ and $g$, find $f'$ and $g'$ with the power rule, plug everything into the formula, then multiply out and simplify.</p>
+  <p class="caution">The derivative of a product is NOT $f'g'$. And in the quotient rule the order matters: $f'g$ comes FIRST, then the minus.</p>
+
+  <div class="pex">
+    <p class="pex-title"><b>Example 11</b> Differentiate each function.</p>
+    <ol class="pex-list"><li>$y = \sqrt[3]{x^2}(2x - x^2)$</li><li>$f(x) = (6x^3 - x)(10 - 20x)$</li><li>$W(z) = \frac{3z + 9}{2 - z}$</li><li>$h(x) = \frac{4\sqrt{x}}{x^2 - 2}$</li></ol>
+    <details class="sol"><summary><span class="pl">a</span> $y = \sqrt[3]{x^2}(2x - x^2)$ <span class="tog"></span></summary><div class="sol-body">
+      <p>Rewrite: $y = x^{\frac{2}{3}}(2x - x^2)$. Product rule with $f = x^{\frac{2}{3}}$ and $g = 2x - x^2$.</p>
+      $$y' &= \frac{2}{3}x^{-\frac{1}{3}}(2x - x^2) + x^{\frac{2}{3}}(2 - 2x) \\ &= \frac{4}{3}x^{\frac{2}{3}} - \frac{2}{3}x^{\frac{5}{3}} + 2x^{\frac{2}{3}} - 2x^{\frac{5}{3}} \\ &= \frac{10}{3}x^{\frac{2}{3}} - \frac{8}{3}x^{\frac{5}{3}}$$
+      <p class="final-ans">$y' = \frac{10}{3}x^{\frac{2}{3}} - \frac{8}{3}x^{\frac{5}{3}}$</p>
+    </div></details>
+    <details class="sol"><summary><span class="pl">b</span> $f(x) = (6x^3 - x)(10 - 20x)$ <span class="tog"></span></summary><div class="sol-body">
       $$f'(x) &= (18x^2 - 1)(10 - 20x) + (6x^3 - x)(-20) \\ &= 180x^2 - 360x^3 - 10 + 20x - 120x^3 + 20x \\ &= -480x^3 + 180x^2 + 40x - 10$$
       <p class="final-ans">$f'(x) = -480x^3 + 180x^2 + 40x - 10$</p>
     </div></details>
-    <details class="sol"><summary><span class="pl">e</span> $W(z) = \frac{3z + 9}{2 - z}$ <span class="tog"></span></summary><div class="sol-body">
-      <p>A quotient. The top is $3z + 9$ (derivative 3) and the bottom is $2 - z$ (derivative $-1$).</p>
-      $$W'(z) &= \frac{3(2 - z) - (3z + 9)(-1)}{(2 - z)^2} \\ &= \frac{6 - 3z + 3z + 9}{(2 - z)^2} \\ &= \frac{15}{(2 - z)^2}$$
-      <p>Watch the double negative: minus $(3z + 9)(-1)$ becomes $+3z + 9$.</p>
+    <details class="sol"><summary><span class="pl">c</span> $W(z) = \frac{3z + 9}{2 - z}$ <span class="tog"></span></summary><div class="sol-body">
+      <p>Quotient rule with $f = 3z + 9$ ($f' = 3$) and $g = 2 - z$ ($g' = -1$).</p>
+      $$W'(z) &= \frac{3(2 - z) - (3z + 9)(-1)}{(2 - z)^2} \\ &= \frac{6 - 3z + 3z + 9}{(2 - z)^2} = \frac{15}{(2 - z)^2}$$
       <p class="final-ans">$W'(z) = \frac{15}{(2 - z)^2}$</p>
     </div></details>
-    <details class="sol"><summary><span class="pl">f</span> $h(x) = \frac{4\sqrt{x}}{x^2 - 2}$ <span class="tog"></span></summary><div class="sol-body">
-      <p>Write the root as a power first: the top is $4x^{\frac{1}{2}}$, with derivative $4\left(\frac{1}{2}\right)x^{-\frac{1}{2}} = 2x^{-\frac{1}{2}}$. The bottom $x^2 - 2$ has derivative $2x$. Now use the quotient rule.</p>
-      $$h'(x) &= \frac{2x^{-\frac{1}{2}}(x^2 - 2) - 4x^{\frac{1}{2}}(2x)}{(x^2 - 2)^2} \\ &= \frac{2x^{\frac{3}{2}} - 4x^{-\frac{1}{2}} - 8x^{\frac{3}{2}}}{(x^2 - 2)^2} \\ &= \frac{-6x^{\frac{3}{2}} - 4x^{-\frac{1}{2}}}{(x^2 - 2)^2}$$
-      <p>When multiplying powers, add the exponents: $x^{-\frac{1}{2}} \cdot x^2 = x^{\frac{3}{2}}$ and $x^{\frac{1}{2}} \cdot x = x^{\frac{3}{2}}$.</p>
+    <details class="sol"><summary><span class="pl">d</span> $h(x) = \frac{4\sqrt{x}}{x^2 - 2}$ <span class="tog"></span></summary><div class="sol-body">
+      <p>$f = 4x^{\frac{1}{2}}$, so $f' = 4\left(\frac{1}{2}\right)x^{-\frac{1}{2}} = 2x^{-\frac{1}{2}}$. $g = x^2 - 2$, so $g' = 2x$.</p>
+      $$h'(x) &= \frac{4\left(\frac{1}{2}\right)x^{-\frac{1}{2}}(x^2 - 2) - 4x^{\frac{1}{2}}(2x)}{(x^2 - 2)^2} \\ &= \frac{2x^{\frac{3}{2}} - 4x^{-\frac{1}{2}} - 8x^{\frac{3}{2}}}{(x^2 - 2)^2} \\ &= \frac{-6x^{\frac{3}{2}} - 4x^{-\frac{1}{2}}}{(x^2 - 2)^2}$$
       <p class="final-ans">$h'(x) = \frac{-6x^{\frac{3}{2}} - 4x^{-\frac{1}{2}}}{(x^2 - 2)^2}$</p>
     </div></details>
   </div>

@@ -62,6 +62,11 @@ create table if not exists public.exam_attempts (
 );
 create index if not exists exam_attempts_account_idx on public.exam_attempts(account_id);
 
+-- Added later (safe on a database that already has the tables):
+-- each question is worth `points`, and the pass mark is a percent of the total points.
+alter table public.exam_questions add column if not exists points int not null default 1 check (points between 1 and 100);
+alter table public.exam_settings add column if not exists pass_percent int not null default 60 check (pass_percent between 1 and 100);
+
 alter table public.accounts       enable row level security;
 alter table public.sessions       enable row level security;
 alter table public.exam_settings  enable row level security;
@@ -99,12 +104,12 @@ begin
   select answers into v_answers from public.exam_attempts where id = p_attempt;
 
   with marked as (
-    select q.topic,
+    select q.topic, q.points,
            (case when (v_answers ->> q.id::text) ~ '^[0-9]+$'
                  then (v_answers ->> q.id::text)::int end) = q.answer as ok
       from public.exam_questions q
   ), per_topic as (
-    select topic, count(*) filter (where ok) as s, count(*) as t from marked group by topic
+    select topic, coalesce(sum(points) filter (where ok), 0) as s, sum(points) as t from marked group by topic
   )
   select coalesce(sum(s), 0), coalesce(sum(t), 0),
          coalesce(jsonb_object_agg(topic::text, jsonb_build_object('score', s, 'total', t)), '{}'::jsonb)
@@ -222,7 +227,7 @@ end $$;
 create or replace function public.exam_status(p_token text)
 returns json
 language plpgsql security definer set search_path = public, extensions as $$
-declare a public.accounts; st public.exam_settings; v_used int; v_open bigint; v_attempts json; v_qcount int;
+declare a public.accounts; st public.exam_settings; v_used int; v_open bigint; v_attempts json; v_qcount int; v_points int;
 begin
   a := public._auth(p_token);
   perform public._close_expired(a.id);
@@ -230,7 +235,7 @@ begin
   select count(*) into v_used from public.exam_attempts where account_id = a.id and submitted_at is not null;
   select id into v_open from public.exam_attempts where account_id = a.id and submitted_at is null
    order by started_at desc limit 1;
-  select count(*) into v_qcount from public.exam_questions;
+  select count(*), coalesce(sum(points), 0) into v_qcount, v_points from public.exam_questions;
   select coalesce(json_agg(json_build_object('id', id, 'started_at', started_at, 'submitted_at', submitted_at,
            'score', score, 'total', total, 'topic_scores', topic_scores, 'late', late) order by started_at desc), '[]'::json)
     into v_attempts
@@ -244,6 +249,8 @@ begin
     'attempts_left', case when a.role = 'admin' then 999 else greatest(st.max_attempts - v_used, 0) end,
     'in_progress', v_open,
     'question_count', v_qcount,
+    'total_points', v_points,
+    'pass_percent', st.pass_percent,
     'show_review', st.show_review,
     'attempts', v_attempts);
 end $$;
@@ -274,7 +281,7 @@ begin
     returning * into t;
   end if;
 
-  select coalesce(json_agg(json_build_object('id', id, 'topic', topic, 'prompt', prompt, 'choices', choices)
+  select coalesce(json_agg(json_build_object('id', id, 'topic', topic, 'prompt', prompt, 'choices', choices, 'points', points)
            order by topic, id), '[]'::json)
     into v_questions from public.exam_questions;
 
@@ -344,7 +351,7 @@ begin
 
   if v_show then
     select json_agg(json_build_object(
-             'id', q.id, 'topic', q.topic, 'prompt', q.prompt, 'choices', q.choices,
+             'id', q.id, 'topic', q.topic, 'prompt', q.prompt, 'choices', q.choices, 'points', q.points,
              'answer', q.answer, 'explanation', q.explanation,
              'chosen', case when (t.answers ->> q.id::text) ~ '^[0-9]+$'
                             then (t.answers ->> q.id::text)::int end)
@@ -354,7 +361,7 @@ begin
 
   return json_build_object('attempt_id', t.id, 'score', t.score, 'total', t.total,
     'topic_scores', t.topic_scores, 'late', t.late, 'submitted_at', t.submitted_at,
-    'started_at', t.started_at, 'show_review', v_show, 'items', v_items);
+    'started_at', t.started_at, 'show_review', v_show, 'pass_percent', st.pass_percent, 'items', v_items);
 end $$;
 
 -- ---------------------------------------------------------------- admin
@@ -397,10 +404,12 @@ begin
   ) y;
 
   return json_build_object('settings', v_settings, 'students', v_students,
-    'question_stats', v_qstats, 'question_count', (select count(*) from public.exam_questions));
+    'question_stats', v_qstats, 'question_count', (select count(*) from public.exam_questions),
+    'total_points', (select coalesce(sum(points), 0) from public.exam_questions));
 end $$;
 
-create or replace function public.admin_update_settings(p_token text, p_open boolean, p_minutes int, p_max_attempts int, p_show_review boolean)
+drop function if exists public.admin_update_settings(text, boolean, int, int, boolean);
+create or replace function public.admin_update_settings(p_token text, p_open boolean, p_minutes int, p_max_attempts int, p_show_review boolean, p_pass_percent int default null)
 returns json
 language plpgsql security definer set search_path = public, extensions as $$
 begin
@@ -409,7 +418,8 @@ begin
      set exam_open = coalesce(p_open, exam_open),
          time_limit_minutes = coalesce(p_minutes, time_limit_minutes),
          max_attempts = coalesce(p_max_attempts, max_attempts),
-         show_review = coalesce(p_show_review, show_review)
+         show_review = coalesce(p_show_review, show_review),
+         pass_percent = coalesce(p_pass_percent, pass_percent)
    where id = 1;
   return (select row_to_json(s) from public.exam_settings s where id = 1);
 end $$;
@@ -521,7 +531,7 @@ revoke execute on function
   public.submit_exam(text, bigint, jsonb),
   public.review_attempt(text, bigint),
   public.admin_overview(text),
-  public.admin_update_settings(text, boolean, int, int, boolean),
+  public.admin_update_settings(text, boolean, int, int, boolean, int),
   public.admin_reset_password(text, text, text),
   public.admin_rename(text, text, text),
   public.admin_create_account(text, text, text, text),
@@ -540,7 +550,7 @@ grant execute on function
   public.submit_exam(text, bigint, jsonb),
   public.review_attempt(text, bigint),
   public.admin_overview(text),
-  public.admin_update_settings(text, boolean, int, int, boolean),
+  public.admin_update_settings(text, boolean, int, int, boolean, int),
   public.admin_reset_password(text, text, text),
   public.admin_rename(text, text, text),
   public.admin_create_account(text, text, text, text),

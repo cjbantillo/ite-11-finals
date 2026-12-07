@@ -22,7 +22,7 @@ npm run dev                  # http://localhost:3000
 
 1. **Create the database.** In Supabase → SQL Editor, run these files in order:
    1. `supabase/schema.sql`: tables and functions (safe to run again)
-   2. `private/questions.sql`: the 40 questions and answer key
+   2. `private/questions.sql`: the 100 questions (200 points) and answer key
    3. `private/seed_accounts.sql`: the class accounts and the admin
 2. **Set the environment variables** in Vercel → Project → Settings → Environment Variables
    (and in `.env.local` for local dev):
@@ -44,9 +44,18 @@ somewhere safe.
 - One more student later: use **Add a student** in the admin page (username = their ID number).
 - You can rename students in the admin page.
 
+### The exam
+
+100 multiple-choice questions, 25 per topic, 2 points each: 200 points. Passing is 60% (120 points).
+The default time limit is 3 hours. Every question stays inside what the Topic 5–8 slides teach.
+
+To change questions, edit `private/question-bank.mjs` (the first choice of each question is the
+correct one), run `npm run build-questions`, then run the new `private/questions.sql` in Supabase.
+The builder shuffles the choices and refuses math the site can't display.
+
 ### Admin page
 
-Open or close the exam, set the time limit and attempts per student, and choose whether students
+Open or close the exam, set the time limit, attempts per student and passing score, and choose whether students
 see the answers after submitting. You can also reset passwords, delete a try (the student gets the
 attempt back), review any attempt, see which questions the class missed most, and download results as CSV.
 

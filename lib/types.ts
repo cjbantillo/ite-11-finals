@@ -8,13 +8,13 @@ export type Attempt = {
 };
 export type ExamStatus = {
   exam_open: boolean; time_limit_minutes: number; max_attempts: number; attempts_left: number;
-  question_count: number; in_progress: boolean; attempts: Attempt[];
+  question_count: number; total_points: number; pass_percent: number; in_progress: boolean; attempts: Attempt[];
 };
-export type Question = { id: number; topic: number; prompt: string; choices: string[] };
+export type Question = { id: number; topic: number; prompt: string; choices: string[]; points?: number };
 export type StartedExam = { attempt_id: number; questions: Question[]; answers: Record<string, number> | null; seconds_left: number };
 export type ReviewItem = Question & { answer: number; chosen: number | null; explanation: string | null };
 export type ExamResult = {
-  score: number; total: number; late?: boolean; submitted_at?: string;
+  score: number; total: number; late?: boolean; submitted_at?: string; pass_percent?: number;
   topic_scores: TopicScores; items?: ReviewItem[] | null;
 };
 
@@ -28,8 +28,9 @@ export type StudentRow = {
   history: HistoryRow[];
 };
 export type Overview = {
-  settings: { exam_open: boolean; time_limit_minutes: number; max_attempts: number; show_review: boolean };
+  settings: { exam_open: boolean; time_limit_minutes: number; max_attempts: number; show_review: boolean; pass_percent: number };
   question_count: number;
+  total_points: number;
   students: StudentRow[];
   question_stats: { id: number; topic: number; prompt: string; answered: number; correct: number }[];
 };

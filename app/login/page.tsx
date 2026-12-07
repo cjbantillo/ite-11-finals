@@ -24,7 +24,7 @@ export default async function LoginPage({ searchParams }: { searchParams: Promis
           <section className="auth-intro">
             <p className="eyebrow">ITE 11 · Final term</p>
             <h1>Final <em>mock</em> exam.</h1>
-            <p>40 multiple-choice questions taken from the Topic 5–8 slides and practice sets. Sign in with your ID number to start.</p>
+            <p>100 multiple-choice questions (200 points) on everything the Topic 5–8 slides covered. You pass with 60%. Sign in with your ID number to start.</p>
             <div className="topic-strip">
               <span className="t5">5 · Equations</span>
               <span className="t6">6 · Systems &amp; Matrices</span>

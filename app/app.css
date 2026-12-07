@@ -265,3 +265,11 @@ table.data .num { text-align: right; font-variant-numeric: tabular-nums; }
 /* topic bars in the narrow admin sidebar: label on its own line */
 aside .tbar { grid-template-columns: 1fr 44px; row-gap: 2px; }
 aside .tbar-l { grid-column: 1 / -1; }
+
+/* pass / fail */
+.pass-tag, .fail-tag { display: inline-block; margin-left: 8px; padding: 1px 8px; border-radius: 999px; font-size: 12px; font-weight: 700; letter-spacing: .02em; }
+.pass-tag { background: var(--good-bg); color: var(--good); }
+.fail-tag { background: var(--bad-bg); color: var(--bad); }
+.verdict { display: inline-block; margin: 4px 0 2px; padding: 6px 14px; border-radius: 10px; font-weight: 700; font-size: 15px; }
+.verdict.pass { background: var(--good-bg); color: var(--good); }
+.verdict.fail { background: var(--bad-bg); color: var(--bad); }

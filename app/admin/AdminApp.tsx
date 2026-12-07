@@ -32,7 +32,10 @@ export default function AdminApp({ me, initial }: { me: Me; initial: Overview | 
   useEffect(() => { if (!initial) load().catch((e) => toast(errMsg(e), true)); }, [initial, load]);
   useEffect(() => { setShareUrl(location.origin + "/login"); }, []);
 
-  const total = data?.question_count || 40;
+  const total = data?.total_points || data?.question_count || 0;
+  const passPercent = data?.settings.pass_percent ?? 60;
+  const passPts = Math.ceil((passPercent * total) / 100);
+  const passed = (s: StudentRow) => s.best != null && s.best >= passPts;
   const students = useMemo(() => (data ? data.students.filter((s) => s.role === "student") : []), [data]);
   const took = students.filter((s) => s.attempts > 0);
 
@@ -77,6 +80,7 @@ export default function AdminApp({ me, initial }: { me: Me; initial: Overview | 
       await api("admin_update_settings", {
         p_open: f.get("open") === "on", p_minutes: +String(f.get("minutes")),
         p_max_attempts: +String(f.get("max")), p_show_review: f.get("review") === "on",
+        p_pass_percent: +String(f.get("pass")),
       });
       setSetMsg({ text: "Saved.", ok: true });
       load();
@@ -160,13 +164,13 @@ export default function AdminApp({ me, initial }: { me: Me; initial: Overview | 
     if (!data) return;
     const esc = (v: unknown) => { const s = v == null ? "" : String(v); return /[",\n]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s; };
     const head = ["username", "full_name", "attempts", "best_score", "best_percent", "last_score", "last_submitted",
-      "best_topic5", "best_topic6", "best_topic7", "best_topic8"];
+      "best_topic5", "best_topic6", "best_topic7", "best_topic8", "passed"];
     const lines = [head.join(",")];
     students.forEach((s) => {
       const b = bestTry(s);
       const t = (n: number) => (b?.topic_scores?.[n] ? b.topic_scores[n].score + "/" + b.topic_scores[n].total : "");
       lines.push([s.username, s.full_name, s.attempts, s.best, s.best == null ? "" : pct(s.best, total), s.last_score,
-        s.last_submitted ? new Date(s.last_submitted).toISOString() : "", t(5), t(6), t(7), t(8)].map(esc).join(","));
+        s.last_submitted ? new Date(s.last_submitted).toISOString() : "", t(5), t(6), t(7), t(8), s.best == null ? "" : passed(s) ? "yes" : "no"].map(esc).join(","));
     });
     const blob = new Blob(["﻿" + lines.join("\n")], { type: "text/csv;charset=utf-8" });
     const a = document.createElement("a");
@@ -209,7 +213,7 @@ export default function AdminApp({ me, initial }: { me: Me; initial: Overview | 
 
           <div className="stats">
             <div className="stat"><b>{students.length}</b><span>student accounts</span></div>
-            <div className="stat"><b>{took.length}</b><span>have submitted</span></div>
+            <div className="stat"><b>{took.filter(passed).length}/{took.length}</b><span>passed / submitted (pass = {passPts} of {total})</span></div>
             <div className="stat"><b>{took.length ? pct(took.reduce((a, s) => a + (s.best || 0), 0), took.length * total) + "%" : "—"}</b><span>average best score</span></div>
             <div className="stat"><b>{students.filter((s) => s.in_progress).length}</b><span>taking it right now</span></div>
           </div>
@@ -222,6 +226,7 @@ export default function AdminApp({ me, initial }: { me: Me; initial: Overview | 
                 <div className="row"><label htmlFor="set-open">Students can start the exam</label><span className="switch"><input type="checkbox" id="set-open" name="open" defaultChecked={st.exam_open} /><span /></span></div>
                 <div className="row"><label htmlFor="set-min">Time limit (minutes)</label><input type="number" id="set-min" name="minutes" min={5} max={600} required defaultValue={st.time_limit_minutes} /></div>
                 <div className="row"><label htmlFor="set-max">Attempts per student</label><input type="number" id="set-max" name="max" min={1} max={50} required defaultValue={st.max_attempts} /></div>
+                <div className="row"><label htmlFor="set-pass">Passing score (%)</label><input type="number" id="set-pass" name="pass" min={1} max={100} required defaultValue={st.pass_percent ?? 60} /></div>
                 <div className="row"><label htmlFor="set-review">Show answers after submitting</label><span className="switch"><input type="checkbox" id="set-review" name="review" defaultChecked={st.show_review} /><span /></span></div>
                 <p className={"form-msg" + (setMsg.ok ? " ok" : "")} id="set-msg">{setMsg.text}</p>
                 <button className="btn" type="submit">Save settings</button>
@@ -297,7 +302,7 @@ export default function AdminApp({ me, initial }: { me: Me; initial: Overview | 
                               </div>
                             </td>
                             <td className="num">{s.attempts}</td>
-                            <td className="num">{s.best == null ? "—" : s.best + "/" + total + " (" + pct(s.best, total) + "%)"}</td>
+                            <td className="num">{s.best == null ? "—" : s.best + "/" + total + " (" + pct(s.best, total) + "%)"}{s.best != null && <span className={passed(s) ? "pass-tag" : "fail-tag"}>{passed(s) ? "pass" : "fail"}</span>}</td>
                             <td>{fmtDate(s.last_submitted)}</td>
                             <td>
                               <div className="actions">

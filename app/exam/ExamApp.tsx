@@ -11,6 +11,14 @@ type Shown = { data: ExamResult; title: string };
 
 const LS = (id: number) => "ite11.exam." + id;
 
+/** Points needed to pass, e.g. 60% of 200 = 120. */
+const passPts = (passPercent: number, total: number) => Math.ceil((passPercent * total) / 100);
+const isPass = (score: number, total: number, passPercent: number) => total > 0 && score >= passPts(passPercent, total);
+
+function PassTag({ score, total, passPercent }: { score: number; total: number; passPercent: number }) {
+  return isPass(score, total, passPercent) ? <span className="pass-tag">passed</span> : <span className="fail-tag">not passed</span>;
+}
+
 function clock(s: number) {
   const h = Math.floor(s / 3600), m = Math.floor((s % 3600) / 60), sec = s % 60;
   return (h ? h + ":" + String(m).padStart(2, "0") : m) + ":" + String(sec).padStart(2, "0");
@@ -245,7 +253,7 @@ export default function ExamApp({ me, initialStatus }: { me: Me; initialStatus: 
         {view === "loading" && <p className="muted" id="loading" style={{ padding: "40px 0" }}>Loading…</p>}
         {view === "dash" && status && <Dashboard status={status} isAdmin={isAdmin} firstName={firstName} onStart={startOrResume} onReview={openReview} />}
         {taking && <ExamView exam={exam} onChoose={choose} onFlag={toggleFlag} onSubmit={confirmSubmit} submitBusy={submitBusy} />}
-        {view === "result" && shown && <Result shown={shown} onBack={backToDash} />}
+        {view === "result" && shown && <Result shown={shown} onBack={backToDash} passPercent={status?.pass_percent ?? 60} />}
       </main>
       {dialog}
     </div>
@@ -277,16 +285,16 @@ function Dashboard({ status, isAdmin, firstName, onStart, onReview }: {
       </div>
 
       <div className="facts">
-        <div className="fact"><b id="f-q">{status.question_count}</b><span>questions, multiple choice</span></div>
+        <div className="fact"><b id="f-q">{status.total_points}</b><span>points · {status.question_count} questions</span></div>
         <div className="fact"><b id="f-time">{status.time_limit_minutes}</b><span>minutes, one sitting</span></div>
         <div className="fact"><b id="f-left">{isAdmin ? "∞" : status.attempts_left}</b><span>{isAdmin ? "attempts (admin test mode)" : "of " + status.max_attempts + " attempts left"}</span></div>
-        <div className="fact"><b id="f-best">{best ? best.score + "/" + best.total : "—"}</b><span>your best score</span></div>
+        <div className="fact"><b id="f-best">{best ? best.score + "/" + best.total : "—"}</b><span>your best score · pass {passPts(status.pass_percent, status.total_points)}</span></div>
       </div>
 
       <div className="cover">
         {TOPIC_NUMBERS.map((t) => (
           <Link key={t} className={"t" + t} href={"/topics/" + t}>
-            <b>Topic {t}</b><span>{TOPICS[t].name}</span><small>10 questions · review →</small>
+            <b>Topic {t}</b><span>{TOPICS[t].name}</span><small>{Math.round(status.question_count / 4)} questions · review →</small>
           </Link>
         ))}
       </div>
@@ -298,6 +306,7 @@ function Dashboard({ status, isAdmin, firstName, onStart, onReview }: {
           <li>The timer starts when you press <b>Start</b> and keeps running if you close the page. Come back and press <b>Resume</b>.</li>
           <li>Your answers save automatically. When time runs out, the exam is submitted for you.</li>
           <li>Use <b>Flag</b> to mark a question you want to come back to. Unanswered questions count as wrong.</li>
+          <li>Each question is worth {status.question_count ? Math.round(status.total_points / status.question_count) : 0} points. You pass with <b>{status.pass_percent}%</b>: at least <b>{passPts(status.pass_percent, status.total_points)} of {status.total_points}</b> points.</li>
         </ul>
       </div>
 
@@ -310,6 +319,7 @@ function Dashboard({ status, isAdmin, firstName, onStart, onReview }: {
               <div className="big">{a.score}<small> / {a.total} · {pct(a.score, a.total)}%</small></div>
               <div className="when">
                 Attempt {status.attempts.length - idx} · {fmtDate(a.submitted_at)} · {fmtDuration(a.started_at, a.submitted_at)}
+                <PassTag score={a.score} total={a.total} passPercent={status.pass_percent} />
                 {a.late && <span className="late-tag">auto-submitted</span>}
               </div>
             </div>
@@ -348,7 +358,7 @@ function ExamView({ exam, onChoose, onFlag, onSubmit, submitBusy }: {
                   <article key={q.id} className={"q-card t" + q.topic} id={"q-" + n}>
                     <div className="q-head">
                       <span className="qnum">{n}</span>
-                      <span className="muted">Question {n} of {exam.questions.length}</span>
+                      <span className="muted">Question {n} of {exam.questions.length}{q.points ? " · " + q.points + " pts" : ""}</span>
                       <button className="flag-btn" type="button" aria-pressed={flagged} onClick={() => onFlag(q.id)}>⚑ Flag</button>
                     </div>
                     <MathText as="p" className="q-prompt" text={q.prompt} />
@@ -395,16 +405,18 @@ function ExamView({ exam, onChoose, onFlag, onSubmit, submitBusy }: {
 }
 
 /* ================================================================ result */
-function Result({ shown, onBack }: { shown: Shown; onBack: () => void }) {
+function Result({ shown, onBack, passPercent }: { shown: Shown; onBack: () => void; passPercent: number }) {
   const r = shown.data;
   const p = pct(r.score, r.total);
+  const pass = r.pass_percent ?? passPercent;
+  const passed = isPass(r.score, r.total, pass);
   const ts = r.topic_scores || {};
   const weakest = TOPIC_NUMBERS.filter((t) => ts[t]).sort((a, b) => pct(ts[a].score, ts[a].total) - pct(ts[b].score, ts[b].total))[0];
   const sub = (r.late ? "This attempt was submitted automatically when the time ran out. " : "") +
     (weakest && pct(ts[weakest].score, ts[weakest].total) < 100
       ? "Your lowest topic was Topic " + weakest + " (" + TOPICS[weakest].name + "). Start your review there."
       : "A perfect score in every topic.");
-  const ring = { "--p": p, "--ring": p >= 75 ? "#15803d" : p >= 50 ? "#b45309" : "#b42318" } as CSSProperties;
+  const ring = { "--p": p, "--ring": passed ? "#15803d" : p >= pass - 15 ? "#b45309" : "#b42318" } as CSSProperties;
 
   return (
     <section id="view-result">
@@ -412,6 +424,9 @@ function Result({ shown, onBack }: { shown: Shown; onBack: () => void }) {
         <div className="ring" id="ring" style={ring}><div><div><b id="r-pct">{p}%</b><span id="r-score">{r.score} / {r.total}</span></div></div></div>
         <div>
           <h1 id="r-title">{shown.title}</h1>
+          <p id="r-verdict" className={"verdict " + (passed ? "pass" : "fail")}>
+            {passed ? "PASSED" : "NOT YET PASSED"} · {r.score} of {r.total} points · passing is {passPts(pass, r.total)} ({pass}%)
+          </p>
           <p id="r-sub">{sub}</p>
           <div id="r-bars"><TopicBars scores={r.topic_scores} /></div>
           <div className="result-actions">

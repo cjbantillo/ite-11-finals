@@ -42,7 +42,7 @@ export default function Home() {
 
       <section className="exam-cta">
         <Link href="/login">
-          <div><b>Ready? Take the final mock exam.</b><span>40 timed multiple-choice questions from Topics 5–8 (10 per topic). Sign in with your class account to see your score by topic and review every answer.</span></div>
+          <div><b>Ready? Take the final mock exam.</b><span>100 timed multiple-choice questions from Topics 5–8 (25 per topic), 200 points, passing is 60%. Sign in with your class account to see your score by topic and review every answer.</span></div>
           <span className="go">Sign in to start →</span>
         </Link>
       </section>

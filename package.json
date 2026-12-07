@@ -6,7 +6,8 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "make-accounts": "node tools/make-accounts.mjs"
+    "make-accounts": "node tools/make-accounts.mjs",
+    "build-questions": "node tools/build-questions.mjs"
   },
   "dependencies": {
     "@supabase/ssr": "^0.12.7",

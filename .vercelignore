@@ -1,3 +1,5 @@
-# Only the study-guide folder is the website; skip the source slides and media.
+# Source slides and media are not part of the site.
 *.pptx
 *.gif
+# Answer key and starting passwords never leave this computer.
+private/

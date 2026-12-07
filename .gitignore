@@ -1,0 +1,9 @@
+# Answer key and starting passwords. Never commit these.
+private/
+node_modules/
+.next/
+next-env.d.ts
+*.tsbuildinfo
+.env*.local
+.vercel
+.env.local

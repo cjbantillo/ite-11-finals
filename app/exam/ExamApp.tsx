@@ -252,7 +252,14 @@ export default function ExamApp({ me, initialStatus }: { me: Me; initialStatus: 
       <main>
         {view === "loading" && <p className="muted" id="loading" style={{ padding: "40px 0" }}>Loading…</p>}
         {view === "dash" && status && <Dashboard status={status} isAdmin={isAdmin} firstName={firstName} onStart={startOrResume} onReview={openReview} />}
-        {taking && <ExamView exam={exam} onChoose={choose} onFlag={toggleFlag} onSubmit={confirmSubmit} submitBusy={submitBusy} />}
+        {taking && !exam.questions.length && (
+          <section style={{ padding: "40px 0" }}>
+            <h2>No questions loaded</h2>
+            <p className="muted">The exam has no questions yet, so there is nothing to answer. Don&apos;t submit. Your instructor needs to load the questions first.</p>
+            <button className="btn" type="button" onClick={backToDash}>Back</button>
+          </section>
+        )}
+        {taking && !!exam.questions.length && <ExamView exam={exam} onChoose={choose} onFlag={toggleFlag} onSubmit={confirmSubmit} submitBusy={submitBusy} />}
         {view === "result" && shown && <Result shown={shown} onBack={backToDash} passPercent={status?.pass_percent ?? 60} />}
       </main>
       {dialog}
@@ -266,7 +273,8 @@ function Dashboard({ status, isAdmin, firstName, onStart, onReview }: {
 }) {
   const best = status.attempts.reduce<ExamStatus["attempts"][number] | null>((b, a) => (a.score != null && (b == null || a.score > b.score) ? a : b), null);
   let label = status.attempts.length ? "Start a new attempt →" : "Start the exam →", disabled = false;
-  if (status.in_progress) label = "Resume my attempt →";
+  if (!status.question_count) { label = "No questions loaded yet"; disabled = true; }
+  else if (status.in_progress) label = "Resume my attempt →";
   else if (!status.exam_open) { label = "Exam is closed"; disabled = true; }
   else if (status.attempts_left <= 0) { label = "No attempts left"; disabled = true; }
 
@@ -280,7 +288,8 @@ function Dashboard({ status, isAdmin, firstName, onStart, onReview }: {
         </div>
         <div id="start-wrap">
           <button className="btn lg" type="button" disabled={disabled} onClick={onStart}>{label}</button>
-          {!status.exam_open && !status.in_progress && <p className="muted">Your instructor will open it.</p>}
+          {!status.question_count && <p className="muted">Your instructor still needs to load the exam questions.</p>}
+          {!!status.question_count && !status.exam_open && !status.in_progress && <p className="muted">Your instructor will open it.</p>}
         </div>
       </div>
 

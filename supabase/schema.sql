@@ -264,6 +264,11 @@ begin
   perform public._close_expired(a.id);
   select * into st from public.exam_settings where id = 1;
 
+  -- Never hand out an empty exam (it happens when questions.sql has not been run yet).
+  if not exists (select 1 from public.exam_questions) then
+    raise exception 'The exam has no questions yet. Your instructor needs to load them.' using errcode = 'P0001';
+  end if;
+
   select * into t from public.exam_attempts
    where account_id = a.id and submitted_at is null
    order by started_at desc limit 1;

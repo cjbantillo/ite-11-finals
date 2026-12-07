@@ -4,11 +4,12 @@ import Link from "next/link";
 import { AppHeader, MathText, Review, TopicBars, useDialog } from "@/components/ui";
 import { api, errMsg, newPassword, toast } from "@/lib/client";
 import { fmtDate, pct } from "@/lib/topics";
+import { ID_PATTERN } from "@/lib/routes";
 import type { ExamResult, HistoryRow, Me, Overview, StudentRow, TopicScores } from "@/lib/types";
 
 type SortKey = "username" | "full_name" | "status" | "attempts" | "best" | "last_submitted";
 const COLS: [SortKey, string, string?][] = [
-  ["username", "Username"], ["full_name", "Name"], ["status", "Status"],
+  ["username", "ID number"], ["full_name", "Name"], ["status", "Status"],
   ["attempts", "Tries", "num"], ["best", "Best", "num"], ["last_submitted", "Last submitted"],
 ];
 
@@ -55,7 +56,6 @@ export default function AdminApp({ me, initial }: { me: Me; initial: Overview | 
     const val = (s: StudentRow, k: SortKey) => (k === "status" ? statusOf(s) : s[k]);
     return data.students.filter((s) => {
       if (q && !(s.username + " " + s.full_name).toLowerCase().includes(q)) return false;
-      if (filter === "pw") return s.must_change_password;
       if (filter === "locked") return s.locked;
       if (filter !== "all") return statusOf(s) === filter;
       return true;
@@ -89,13 +89,12 @@ export default function AdminApp({ me, initial }: { me: Me; initial: Overview | 
     const f = new FormData(form);
     const u = String(f.get("user") || "").trim().toLowerCase(), n = String(f.get("name") || "").trim();
     setAddMsg("");
-    if (!u) return setAddMsg("Enter a username.");
-    const pw = newPassword();
+    if (!ID_PATTERN.test(u)) return setAddMsg("Enter the student's ID number, for example 261-00000.");
+    const pw = newPassword(); // students sign in with their ID only; this password is never used
     try {
       await api("admin_create_account", { p_username: u, p_full_name: n, p_password: pw });
       form.reset();
-      try { await navigator.clipboard.writeText(pw); } catch { /* clipboard not allowed */ }
-      await ask({ title: "Account created", body: ["Give these to " + (n || u) + " (the password is also copied to your clipboard):", <Pw key="p" text={u + "  ·  " + pw} />], ok: "Done", cancel: false });
+      toast("Added " + u.toUpperCase() + ". They can sign in with that ID now.");
       load();
     } catch (err) { setAddMsg(errMsg(err)); }
   }
@@ -161,13 +160,13 @@ export default function AdminApp({ me, initial }: { me: Me; initial: Overview | 
     if (!data) return;
     const esc = (v: unknown) => { const s = v == null ? "" : String(v); return /[",\n]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s; };
     const head = ["username", "full_name", "attempts", "best_score", "best_percent", "last_score", "last_submitted",
-      "best_topic5", "best_topic6", "best_topic7", "best_topic8", "must_change_password"];
+      "best_topic5", "best_topic6", "best_topic7", "best_topic8"];
     const lines = [head.join(",")];
     students.forEach((s) => {
       const b = bestTry(s);
       const t = (n: number) => (b?.topic_scores?.[n] ? b.topic_scores[n].score + "/" + b.topic_scores[n].total : "");
       lines.push([s.username, s.full_name, s.attempts, s.best, s.best == null ? "" : pct(s.best, total), s.last_score,
-        s.last_submitted ? new Date(s.last_submitted).toISOString() : "", t(5), t(6), t(7), t(8), s.must_change_password].map(esc).join(","));
+        s.last_submitted ? new Date(s.last_submitted).toISOString() : "", t(5), t(6), t(7), t(8)].map(esc).join(","));
     });
     const blob = new Blob(["﻿" + lines.join("\n")], { type: "text/csv;charset=utf-8" });
     const a = document.createElement("a");
@@ -236,7 +235,7 @@ export default function AdminApp({ me, initial }: { me: Me; initial: Overview | 
 
               <form className="panel" id="add-form" onSubmit={addStudent}>
                 <h2>Add a student</h2>
-                <label className="field"><span>Username</span><input id="add-user" name="user" placeholder="student41" autoCapitalize="none" spellCheck={false} required /></label>
+                <label className="field"><span>ID number</span><input id="add-user" name="user" placeholder="261-00000" autoCapitalize="none" spellCheck={false} required /></label>
                 <label className="field"><span>Full name</span><input id="add-name" name="name" placeholder="Juan Dela Cruz" /></label>
                 <p className="form-msg" id="add-msg">{addMsg}</p>
                 <button className="btn" type="submit">Create account</button>
@@ -244,7 +243,7 @@ export default function AdminApp({ me, initial }: { me: Me; initial: Overview | 
 
               <div className="panel">
                 <h2>Share with students</h2>
-                <p style={{ fontSize: 14.5, marginTop: 0 }}>Students sign in here with the username and starting password from <code>private/accounts.csv</code>:</p>
+                <p style={{ fontSize: 14.5, marginTop: 0 }}>Students sign in here with their ID number (no password):</p>
                 <p className="pw-show" style={{ fontSize: 14 }} id="share-link">{shareUrl}</p>
               </div>
             </aside>
@@ -257,7 +256,6 @@ export default function AdminApp({ me, initial }: { me: Me; initial: Overview | 
                   <option value="none">Not started</option>
                   <option value="live">Taking it now</option>
                   <option value="done">Submitted</option>
-                  <option value="pw">Hasn&apos;t changed password</option>
                   <option value="locked">Locked out</option>
                 </select>
               </div>
@@ -295,7 +293,6 @@ export default function AdminApp({ me, initial }: { me: Me; initial: Overview | 
                               <div className="flags">
                                 {s.role === "admin" && <span className="flag">admin</span>}
                                 <span className={"flag " + (stv === "live" ? "warn" : stv === "done" ? "good" : "")}>{stv === "live" ? "taking now" : stv === "done" ? "submitted" : "not started"}</span>
-                                {s.must_change_password && <span className="flag">temp password</span>}
                                 {s.locked && <span className="flag bad">locked 10 min</span>}
                               </div>
                             </td>
@@ -305,7 +302,7 @@ export default function AdminApp({ me, initial }: { me: Me; initial: Overview | 
                             <td>
                               <div className="actions">
                                 <button className="btn ghost sm" type="button" disabled={!s.history.length} onClick={() => toggleOpen(s.username)}>{isOpen ? "Hide tries" : "Tries"}</button>
-                                <button className="btn ghost sm" type="button" onClick={() => resetPassword(s)}>Reset pw</button>
+                                {s.role === "admin" && <button className="btn ghost sm" type="button" onClick={() => resetPassword(s)}>Reset pw</button>}
                               </div>
                             </td>
                           </tr>

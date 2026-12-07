@@ -19,11 +19,15 @@ export async function call(fn: string, args: Record<string, unknown> = {}): Prom
   return r;
 }
 
-type LoginReply = { ok: boolean; error?: string; token?: string; role?: Role; must_change_password?: boolean };
+type LoginReply = { ok: boolean; error?: string; need_password?: boolean; token?: string; role?: Role; must_change_password?: boolean };
 
-export async function signIn(username: string, password: string) {
-  const r = await rpc<LoginReply>("login", { p_username: String(username || ""), p_password: String(password || "") });
+/** Students sign in with their ID number only. The admin also needs a password (needPassword asks for it). */
+export async function signIn(username: string, password?: string) {
+  const r = password
+    ? await rpc<LoginReply>("login", { p_username: String(username || ""), p_password: String(password) })
+    : await rpc<LoginReply>("login_id", { p_username: String(username || "") });
   if (r.error !== undefined) return { ok: false as const, error: r.error };
+  if (r.data.need_password) return { ok: false as const, needPassword: true as const, error: "" };
   if (!r.data.ok || !r.data.token) return { ok: false as const, error: r.data.error || "Couldn't sign in." };
   (await cookies()).set(SESSION_COOKIE, r.data.token, {
     httpOnly: true,

@@ -3,7 +3,7 @@ import { useState, type FormEvent } from "react";
 import { useRouter } from "next/navigation";
 import { changePassword, signIn } from "@/app/actions";
 import type { Role } from "@/lib/types";
-import { homeFor } from "@/lib/routes";
+import { ID_PATTERN, homeFor } from "@/lib/routes";
 
 function PwInput(props: React.InputHTMLAttributes<HTMLInputElement>) {
   const [show, setShow] = useState(false);
@@ -24,6 +24,7 @@ export default function LoginForm({ next, configured, expired, changeRole }: Pro
   const [msg, setMsg] = useState(expired ? "Your session ended. Please sign in again." : "");
   const [busy, setBusy] = useState(false);
   const [okMsg, setOkMsg] = useState("");
+  const [askPw, setAskPw] = useState(false); // only the instructor's account needs a password
 
   const go = (role: Role) => {
     router.replace(homeFor(role, next));
@@ -34,11 +35,16 @@ export default function LoginForm({ next, configured, expired, changeRole }: Pro
     e.preventDefault();
     const f = new FormData(e.currentTarget);
     const u = String(f.get("username") || "").trim(), p = String(f.get("password") || "");
-    if (!u || !p) return setMsg("Enter your username and password.");
+    if (!u) return setMsg("Enter your ID number.");
+    if (!ID_PATTERN.test(u)) return setMsg("Sign in with your ID number, for example 261-00000.");
+    if (askPw && !p) return setMsg("Enter your password.");
     setBusy(true); setMsg("");
     try {
-      const r = await signIn(u, p);
-      if (!r.ok) return setMsg(r.error);
+      const r = await signIn(u, askPw ? p : undefined);
+      if (!r.ok) {
+        if ("needPassword" in r) { setAskPw(true); setMsg("This is the instructor account. Enter your password."); return; }
+        return setMsg(r.error);
+      }
       if (r.mustChange) { setChange({ role: r.role, oldPw: p }); setMsg(""); }
       else go(r.role);
     } catch {
@@ -107,16 +113,19 @@ export default function LoginForm({ next, configured, expired, changeRole }: Pro
       )}
       <form key="login" id="login-card" className="card" noValidate onSubmit={onLogin}>
         <h2>Sign in</h2>
-        <p className="sub">Use your class account (for example <b>student07</b>).</p>
-        <label className="field"><span>Username</span>
-          <input id="username" name="username" autoComplete="username" autoCapitalize="none" spellCheck={false} required />
+        <p className="sub">Use your <b>ID number</b>, for example <b>261-00000</b>.</p>
+        <label className="field"><span>ID number</span>
+          <input id="username" name="username" placeholder="261-00000" autoComplete="username" autoCapitalize="none" spellCheck={false} required
+            onChange={() => askPw && (setAskPw(false), setMsg(""))} />
         </label>
-        <label className="field"><span>Password</span>
-          <PwInput id="password" name="password" autoComplete="current-password" required />
-        </label>
+        {askPw && (
+          <label className="field"><span>Password</span>
+            <PwInput id="password" name="password" autoComplete="current-password" autoFocus required />
+          </label>
+        )}
         <p className="form-msg" id="login-msg" role="alert">{msg}</p>
         <button className="btn lg" id="login-btn" type="submit" disabled={busy || !configured}>{busy ? "Signing in…" : "Sign in"}</button>
-        <p className="alt">Forgot your password? Ask your instructor to reset it.</p>
+        <p className="alt">Can&apos;t sign in? Check your ID number with your instructor.</p>
       </form>
     </>
   );

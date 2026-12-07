@@ -214,7 +214,7 @@ table.data td { padding: 8px 10px; border-bottom: 1px solid #eee9de; vertical-al
 table.data tr:last-child td { border-bottom: none; }
 table.data tr.sub td { background: #fbfaf6; padding: 6px 12px 12px 40px; }
 table.data .num { text-align: right; font-variant-numeric: tabular-nums; }
-.uname { font-family: ui-monospace, "Cascadia Mono", Consolas, monospace; font-size: 13.5px; }
+.uname { text-transform: uppercase; font-family: ui-monospace, "Cascadia Mono", Consolas, monospace; font-size: 13.5px; }
 .name-cell { display: flex; align-items: center; gap: 6px; }
 .name-cell input { font: inherit; font-size: 14.5px; padding: 4px 8px; border: 1.5px solid transparent; background: transparent; border-radius: 7px; width: 100%; min-width: 120px; }
 .name-cell input:hover { border-color: var(--line); }

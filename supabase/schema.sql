@@ -470,6 +470,34 @@ begin
   return json_build_object('ok', true);
 end $$;
 
+-- ---------------------------------------------------------------- ID-only sign-in
+-- Students sign in with just their ID number (it's a mock exam). Admins still need
+-- their password: this returns need_password for them and never creates their session.
+create or replace function public.login_id(p_username text)
+returns json
+language plpgsql security definer set search_path = public, extensions as $$
+declare a public.accounts; v_token text;
+begin
+  select * into a from public.accounts where username = lower(trim(coalesce(p_username, '')));
+  if not found then
+    perform pg_sleep(0.3);
+    return json_build_object('ok', false, 'error', 'No student with that ID number. Check it and try again.');
+  end if;
+  if a.role <> 'student' then
+    return json_build_object('ok', false, 'need_password', true);
+  end if;
+
+  update public.accounts set must_change_password = false, failed_logins = 0, locked_until = null where id = a.id;
+  delete from public.sessions where expires_at < now();
+
+  v_token := encode(gen_random_bytes(32), 'hex');
+  insert into public.sessions (token_hash, account_id, expires_at)
+  values (digest(v_token, 'sha256'), a.id, now() + interval '12 hours');
+
+  return json_build_object('ok', true, 'token', v_token, 'username', a.username,
+    'full_name', a.full_name, 'role', a.role, 'must_change_password', false);
+end $$;
+
 -- ---------------------------------------------------------------- permissions
 -- Supabase grants EXECUTE on new public functions to anon by default. The
 -- helpers must never be callable from the site, so take that away from them.
@@ -483,6 +511,7 @@ from public, anon, authenticated;
 -- The site's API: callable with the public (anon/publishable) key only.
 revoke execute on function
   public.login(text, text),
+  public.login_id(text),
   public.logout(text),
   public.me(text),
   public.change_password(text, text, text),
@@ -501,6 +530,7 @@ from public, authenticated;
 
 grant execute on function
   public.login(text, text),
+  public.login_id(text),
   public.logout(text),
   public.me(text),
   public.change_password(text, text, text),

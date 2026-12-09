@@ -10,6 +10,14 @@ type Exam = { id: number; questions: Question[]; answers: Record<string, number>
 type Shown = { data: ExamResult; title: string };
 
 const LS = (id: number) => "ite11.exam." + id;
+/** Set when the student leaves the page mid-exam, so a reload can't undo the auto-submit. */
+const LEFT = (id: number) => "ite11.left." + id;
+type SubmitReason = "manual" | "time" | "left";
+const SUBMIT_TITLE: Record<SubmitReason, string> = {
+  manual: "Submitted. Here's how you did.",
+  time: "Time's up. Your exam was submitted.",
+  left: "You left the exam page, so your exam was submitted.",
+};
 
 /** Points needed to pass, e.g. 60% of 200 = 120. */
 const passPts = (passPercent: number, total: number) => Math.ceil((passPercent * total) / 100);
@@ -24,7 +32,7 @@ function clock(s: number) {
   return (h ? h + ":" + String(m).padStart(2, "0") : m) + ":" + String(sec).padStart(2, "0");
 }
 
-export default function ExamApp({ me, initialStatus }: { me: Me; initialStatus: ExamStatus | null }) {
+export default function ExamApp({ me, examId, initialStatus }: { me: Me; examId: string; initialStatus: ExamStatus | null }) {
   const isAdmin = me.role === "admin";
   const [status, setStatus] = useState<ExamStatus | null>(initialStatus);
   const [view, setView] = useState<"loading" | "dash" | "exam" | "result">(initialStatus ? "dash" : "loading");
@@ -48,11 +56,11 @@ export default function ExamApp({ me, initialStatus }: { me: Me; initialStatus: 
 
   /* ------------------------------------------------------------ dashboard */
   const loadDash = useCallback(async () => {
-    const s = await api<ExamStatus>("exam_status");
+    const s = await api<ExamStatus>("exam_status", { p_exam: examId });
     setStatus(s);
     setView("dash");
     window.scrollTo(0, 0);
-  }, []);
+  }, [examId]);
 
   useEffect(() => {
     if (!initialStatus) loadDash().catch((e) => toast(errMsg(e), true));
@@ -62,16 +70,18 @@ export default function ExamApp({ me, initialStatus }: { me: Me; initialStatus: 
     if (!status) return;
     if (!status.in_progress) {
       const ok = await ask({
-        title: "Start the mock exam?",
+        title: "Start " + status.title + "?",
         body: [
           "You'll have " + status.time_limit_minutes + " minutes for " + status.question_count + " questions.",
-          "The timer keeps running even if you close this page. Your answers save as you go.",
+          status.lock_tab
+            ? "Stay on this page until you submit. If you switch tabs, open another app or window, or leave this page, your exam is submitted right away."
+            : "The timer keeps running even if you close this page. Your answers save as you go.",
         ],
         ok: "Start now", cancel: "Not yet",
       });
       if (!ok) return;
     }
-    try { beginExam(await api<StartedExam>("start_exam")); }
+    try { beginExam(await api<StartedExam>("start_exam", { p_exam: examId })); }
     catch (e) { toast(errMsg(e), true); loadDash().catch(() => {}); }
   }
 
@@ -95,6 +105,10 @@ export default function ExamApp({ me, initialStatus }: { me: Me; initialStatus: 
     showView("exam");
     setSaveState(dirty.current ? "" : "Saved ✓");
     if (dirty.current) scheduleSave(200);
+    // Left the page last time (closed or reloaded it before the submit got through): submit now.
+    let left = false;
+    try { left = localStorage.getItem(LEFT(e.id)) === "1"; } catch { /* storage blocked */ }
+    if (left && status?.lock_tab) submit("left");
   }
 
   function choose(qid: number, ci: number) {
@@ -135,7 +149,7 @@ export default function ExamApp({ me, initialStatus }: { me: Me; initialStatus: 
     } catch (e) {
       if (submitting.current || examRef.current?.id !== ex.id) return;
       dirty.current = true;
-      if (/time is up|already submitted/i.test(errMsg(e))) submit(true);
+      if (/time is up|already submitted/i.test(errMsg(e))) submit("time");
       else { setSaveState("Offline · retrying"); scheduleSave(5000); }
     } finally {
       saving.current = false;
@@ -151,10 +165,10 @@ export default function ExamApp({ me, initialStatus }: { me: Me; initialStatus: 
     if (unanswered) lines.push(unanswered + " question" + (unanswered > 1 ? "s are" : " is") + " unanswered and will count as wrong.");
     if (flagged) lines.push("You flagged " + flagged + " question" + (flagged > 1 ? "s" : "") + " to check again.");
     lines.push("Once you submit you can't change your answers.");
-    if (await ask({ title: "Submit your answers?", body: lines, ok: "Submit", cancel: "Keep working" })) submit(false);
+    if (await ask({ title: "Submit your answers?", body: lines, ok: "Submit", cancel: "Keep working" })) submit("manual");
   }
 
-  async function submit(auto: boolean) {
+  async function submit(reason: SubmitReason) {
     const ex = examRef.current;
     if (submitting.current || !ex) return;
     submitting.current = true;
@@ -162,11 +176,11 @@ export default function ExamApp({ me, initialStatus }: { me: Me; initialStatus: 
     clearTimeout(saveTimer.current);
     setSaveState("Submitting…");
     try {
-      const result = await api<ExamResult>("submit_exam", { p_attempt: ex.id, p_answers: ex.answers });
-      try { localStorage.removeItem(LS(ex.id)); } catch { /* ignore */ }
+      const result = await api<ExamResult>("submit_exam", { p_attempt: ex.id, p_answers: ex.answers, p_left: reason === "left" });
+      try { localStorage.removeItem(LS(ex.id)); localStorage.removeItem(LEFT(ex.id)); } catch { /* ignore */ }
       dirty.current = false;
       setExam(null);
-      showResult(result, auto ? "Time's up. Your exam was submitted." : "Submitted. Here's how you did.");
+      showResult(result, SUBMIT_TITLE[reason]);
     } catch (e) {
       submitting.current = false;
       setSubmitBusy(false);
@@ -176,7 +190,7 @@ export default function ExamApp({ me, initialStatus }: { me: Me; initialStatus: 
         body: [errMsg(e), "Your answers are still saved on this device. Check your connection and try again."],
         ok: "Try again", cancel: false,
       });
-      if (retry) submit(auto);
+      if (retry) submit(reason);
     }
   }
 
@@ -188,7 +202,7 @@ export default function ExamApp({ me, initialStatus }: { me: Me; initialStatus: 
       if (!e) return;
       const s = Math.max(0, Math.round((e.deadline - Date.now()) / 1000));
       setSecsLeft(s);
-      if (s <= 0 && !submitting.current) submit(true);
+      if (s <= 0 && !submitting.current) submit("time");
     };
     tick();
     const t = setInterval(tick, 1000);
@@ -207,6 +221,31 @@ export default function ExamApp({ me, initialStatus }: { me: Me; initialStatus: 
     return () => { window.removeEventListener("beforeunload", before); document.removeEventListener("visibilitychange", vis); };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
+
+  // Anti-cheating: leaving the page during the exam submits it. "blur" catches Alt+Tab and clicking
+  // another window; "visibilitychange" catches switching or opening tabs, minimizing, and phone app switches;
+  // "pagehide" catches closing or reloading. The LEFT flag makes it stick even if the page is closed
+  // before the submit reaches the server (beginExam submits on the next visit).
+  const lockTab = !!status?.lock_tab;
+  useEffect(() => {
+    if (view !== "exam" || !lockTab) return;
+    const leave = () => {
+      const e = examRef.current;
+      if (!e || submitting.current || !e.questions.length) return;
+      try { localStorage.setItem(LEFT(e.id), "1"); } catch { /* storage blocked */ }
+      submit("left");
+    };
+    const vis = () => { if (document.visibilityState === "hidden") leave(); };
+    window.addEventListener("blur", leave);
+    window.addEventListener("pagehide", leave);
+    document.addEventListener("visibilitychange", vis);
+    return () => {
+      window.removeEventListener("blur", leave);
+      window.removeEventListener("pagehide", leave);
+      document.removeEventListener("visibilitychange", vis);
+    };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [view, lockTab]);
 
   /* ------------------------------------------------------------ results */
   function showResult(data: ExamResult, title: string) {
@@ -231,13 +270,14 @@ export default function ExamApp({ me, initialStatus }: { me: Me; initialStatus: 
 
   return (
     <div className="app-shell">
-      <AppHeader label="Final Mock Exam" name={me.full_name || me.username} hidden={!!taking}>
+      <AppHeader label={status?.title || "Mock Exam"} name={me.full_name || me.username} hidden={!!taking}>
+        <Link className="btn ghost sm" href="/exam">All exams</Link>
         {isAdmin && <Link className="btn ghost sm" id="admin-link" href="/admin">Admin</Link>}
       </AppHeader>
 
       {taking && (
         <div className="exam-bar" id="exam-bar">
-          <span className="title">ITE 11 Mock Exam <span>· Topics 5–8</span></span>
+          <span className="title">{status?.title || "ITE 11 Mock Exam"} <span>· {status?.subtitle}</span></span>
           <span className="progress-txt" id="progress-txt">
             {exam.questions.filter((q) => exam.answers[q.id] != null).length} / {exam.questions.length} answered
           </span>
@@ -245,6 +285,7 @@ export default function ExamApp({ me, initialStatus }: { me: Me; initialStatus: 
           <span className={"timer" + (secsLeft <= 60 ? " danger" : secsLeft <= 300 ? " warn" : "")} id="timer" role="timer" aria-label="Time left">
             {clock(secsLeft)}
           </span>
+          {lockTab && <span className="lock-note" title="Switching tabs or apps submits your exam">Stay on this page</span>}
           <button className="btn sm" id="submit-top" type="button" onClick={confirmSubmit} disabled={submitBusy}>Submit</button>
         </div>
       )}
@@ -284,7 +325,7 @@ function Dashboard({ status, isAdmin, firstName, onStart, onReview }: {
         <div>
           <p className="eyebrow">ITE 11 · Final term</p>
           <h1 id="hello">Hi, {firstName}.</h1>
-          <p>Every question comes from the Topic 5–8 lecture and practice slides.</p>
+          <p><b>{status.title}</b> · {status.subtitle}. Every question comes from the lecture and practice slides.</p>
         </div>
         <div id="start-wrap">
           <button className="btn lg" type="button" disabled={disabled} onClick={onStart}>{label}</button>
@@ -301,9 +342,9 @@ function Dashboard({ status, isAdmin, firstName, onStart, onReview }: {
       </div>
 
       <div className="cover">
-        {TOPIC_NUMBERS.map((t) => (
+        {TOPIC_NUMBERS.filter((t) => status.topic_counts?.[t]).map((t) => (
           <Link key={t} className={"t" + t} href={"/topics/" + t}>
-            <b>Topic {t}</b><span>{TOPICS[t].name}</span><small>{Math.round(status.question_count / 4)} questions · review →</small>
+            <b>Topic {t}</b><span>{TOPICS[t].name}</span><small>{status.topic_counts[t]} questions · review →</small>
           </Link>
         ))}
       </div>
@@ -312,7 +353,11 @@ function Dashboard({ status, isAdmin, firstName, onStart, onReview }: {
         <h3>Before you start</h3>
         <ul>
           <li>Have paper and a pencil ready. Work each problem out, then pick the answer that matches yours.</li>
-          <li>The timer starts when you press <b>Start</b> and keeps running if you close the page. Come back and press <b>Resume</b>.</li>
+          {status.lock_tab ? (
+            <li className="rule-warn"><b>Stay on the exam page.</b> If you switch to another tab, open a new tab or window, Alt+Tab to another app, minimize, or reload or close the page, your exam is <b>submitted immediately</b> with the answers you have so far.</li>
+          ) : (
+            <li>The timer starts when you press <b>Start</b> and keeps running if you close the page. Come back and press <b>Resume</b>.</li>
+          )}
           <li>Your answers save automatically. When time runs out, the exam is submitted for you.</li>
           <li>Use <b>Flag</b> to mark a question you want to come back to. Unanswered questions count as wrong.</li>
           <li>Each question is worth {status.question_count ? Math.round(status.total_points / status.question_count) : 0} points. You pass with <b>{status.pass_percent}%</b>: at least <b>{passPts(status.pass_percent, status.total_points)} of {status.total_points}</b> points.</li>
@@ -330,6 +375,7 @@ function Dashboard({ status, isAdmin, firstName, onStart, onReview }: {
                 Attempt {status.attempts.length - idx} · {fmtDate(a.submitted_at)} · {fmtDuration(a.started_at, a.submitted_at)}
                 <PassTag score={a.score} total={a.total} passPercent={status.pass_percent} />
                 {a.late && <span className="late-tag">auto-submitted</span>}
+                {a.left_page && <span className="late-tag">left the page</span>}
               </div>
             </div>
             <TopicBars scores={a.topic_scores} />
@@ -421,7 +467,7 @@ function Result({ shown, onBack, passPercent }: { shown: Shown; onBack: () => vo
   const passed = isPass(r.score, r.total, pass);
   const ts = r.topic_scores || {};
   const weakest = TOPIC_NUMBERS.filter((t) => ts[t]).sort((a, b) => pct(ts[a].score, ts[a].total) - pct(ts[b].score, ts[b].total))[0];
-  const sub = (r.late ? "This attempt was submitted automatically when the time ran out. " : "") +
+  const sub = (r.left_page ? "This attempt was submitted automatically because you left the exam page. " : r.late ? "This attempt was submitted automatically when the time ran out. " : "") +
     (weakest && pct(ts[weakest].score, ts[weakest].total) < 100
       ? "Your lowest topic was Topic " + weakest + " (" + TOPICS[weakest].name + "). Start your review there."
       : "A perfect score in every topic.");
@@ -440,6 +486,7 @@ function Result({ shown, onBack, passPercent }: { shown: Shown; onBack: () => vo
           <div id="r-bars"><TopicBars scores={r.topic_scores} /></div>
           <div className="result-actions">
             <button className="btn" id="back-dash" type="button" onClick={onBack}>← Back to my attempts</button>
+            <Link className="btn ghost" href="/exam">All exams</Link>
           </div>
         </div>
       </div>

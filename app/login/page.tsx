@@ -6,7 +6,7 @@ import { getMe } from "@/lib/session";
 import { homeFor, safeNext } from "@/lib/routes";
 import { supabaseConfigured } from "@/utils/supabase/server";
 
-export const metadata: Metadata = { title: "Sign in · Final Mock Exam" };
+export const metadata: Metadata = { title: "Sign in · Mock Exams" };
 
 export default async function LoginPage({ searchParams }: { searchParams: Promise<Record<string, string | undefined>> }) {
   const sp = await searchParams;
@@ -23,8 +23,8 @@ export default async function LoginPage({ searchParams }: { searchParams: Promis
         <div className="auth-wrap">
           <section className="auth-intro">
             <p className="eyebrow">ITE 11 · Final term</p>
-            <h1>Final <em>mock</em> exam.</h1>
-            <p>100 multiple-choice questions (200 points) on everything the Topic 5–8 slides covered. You pass with 60%. Sign in with your ID number to start.</p>
+            <h1>Final <em>mock</em> exams.</h1>
+            <p>Three exams on what the Topic 5–8 slides covered: the final mock exam (200 points), a word-problems mock exam (100 points) and a Topic 8 summative quiz (100 points). You pass each with 60%. Sign in with your ID number to start.</p>
             <div className="topic-strip">
               <span className="t5">5 · Equations</span>
               <span className="t6">6 · Systems &amp; Matrices</span>
@@ -42,7 +42,7 @@ export default async function LoginPage({ searchParams }: { searchParams: Promis
           </section>
         </div>
       </main>
-      <footer className="foot">ITE 11 Mathematical Applications for ITE · Final mock exam.</footer>
+      <footer className="foot">ITE 11 Mathematical Applications for ITE · Final mock exams.</footer>
     </div>
   );
 }

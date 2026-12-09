@@ -17,8 +17,9 @@ const statusOf = (s: StudentRow) => (s.in_progress ? "live" : s.attempts > 0 ? "
 const bestTry = (s: StudentRow) => s.history.filter((h) => h.score != null).sort((a, b) => b.score! - a.score!)[0];
 const Pw = ({ text }: { text: string }) => <p className="pw-show">{text}</p>;
 
-export default function AdminApp({ me, initial }: { me: Me; initial: Overview | null }) {
+export default function AdminApp({ me, initial, initialExam }: { me: Me; initial: Overview | null; initialExam: string }) {
   const [data, setData] = useState<Overview | null>(initial);
+  const [examId, setExamId] = useState(initialExam);
   const [search, setSearch] = useState("");
   const [filter, setFilter] = useState("all");
   const [sort, setSort] = useState<{ key: SortKey; dir: number }>({ key: "username", dir: 1 });
@@ -28,8 +29,19 @@ export default function AdminApp({ me, initial }: { me: Me; initial: Overview | 
   const [shareUrl, setShareUrl] = useState("");
   const [dialog, ask] = useDialog();
 
-  const load = useCallback(async () => { setData(await api<Overview>("admin_overview")); }, []);
+  const load = useCallback(async (id?: string) => {
+    setData(await api<Overview>("admin_overview", { p_exam: id ?? examId }));
+  }, [examId]);
   useEffect(() => { if (!initial) load().catch((e) => toast(errMsg(e), true)); }, [initial, load]);
+
+  function switchExam(id: string) {
+    if (id === examId) return;
+    setExamId(id);
+    setOpen(new Set());
+    setSetMsg({ text: "" });
+    history.replaceState(null, "", id === "final" ? "/admin" : "/admin?e=" + encodeURIComponent(id));
+    load(id).catch((e) => toast(errMsg(e), true));
+  }
   useEffect(() => { setShareUrl(location.origin + "/login"); }, []);
 
   const total = data?.total_points || data?.question_count || 0;
@@ -78,6 +90,7 @@ export default function AdminApp({ me, initial }: { me: Me; initial: Overview | 
     setSetMsg({ text: "" });
     try {
       await api("admin_update_settings", {
+        p_exam: examId, p_lock_tab: f.get("lock") === "on",
         p_open: f.get("open") === "on", p_minutes: +String(f.get("minutes")),
         p_max_attempts: +String(f.get("max")), p_show_review: f.get("review") === "on",
         p_pass_percent: +String(f.get("pass")),
@@ -150,7 +163,7 @@ export default function AdminApp({ me, initial }: { me: Me; initial: Overview | 
         title: "Attempt review",
         body: (
           <div>
-            <p>{(s.full_name || s.username) + " · " + r.score + "/" + r.total + " (" + pct(r.score, r.total) + "%) · " + fmtDate(r.submitted_at)}</p>
+            <p>{(s.full_name || s.username) + " · " + r.score + "/" + r.total + " (" + pct(r.score, r.total) + "%) · " + fmtDate(r.submitted_at) + (r.left_page ? " · submitted because they left the page" : "")}</p>
             <TopicBars scores={r.topic_scores} />
             <Review data={r} studyLinks={false} />
           </div>
@@ -164,18 +177,18 @@ export default function AdminApp({ me, initial }: { me: Me; initial: Overview | 
     if (!data) return;
     const esc = (v: unknown) => { const s = v == null ? "" : String(v); return /[",\n]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s; };
     const head = ["username", "full_name", "attempts", "best_score", "best_percent", "last_score", "last_submitted",
-      "best_topic5", "best_topic6", "best_topic7", "best_topic8", "passed"];
+      "best_topic5", "best_topic6", "best_topic7", "best_topic8", "passed", "left_page"];
     const lines = [head.join(",")];
     students.forEach((s) => {
       const b = bestTry(s);
       const t = (n: number) => (b?.topic_scores?.[n] ? b.topic_scores[n].score + "/" + b.topic_scores[n].total : "");
       lines.push([s.username, s.full_name, s.attempts, s.best, s.best == null ? "" : pct(s.best, total), s.last_score,
-        s.last_submitted ? new Date(s.last_submitted).toISOString() : "", t(5), t(6), t(7), t(8), s.best == null ? "" : passed(s) ? "yes" : "no"].map(esc).join(","));
+        s.last_submitted ? new Date(s.last_submitted).toISOString() : "", t(5), t(6), t(7), t(8), s.best == null ? "" : passed(s) ? "yes" : "no", s.left_page ? "yes" : ""].map(esc).join(","));
     });
     const blob = new Blob(["﻿" + lines.join("\n")], { type: "text/csv;charset=utf-8" });
     const a = document.createElement("a");
     a.href = URL.createObjectURL(blob);
-    a.download = "ite11-mock-exam-results-" + new Date().toISOString().slice(0, 10) + ".csv";
+    a.download = "ite11-" + examId + "-results-" + new Date().toISOString().slice(0, 10) + ".csv";
     document.body.append(a); a.click(); a.remove();
     setTimeout(() => URL.revokeObjectURL(a.href), 1000);
   }
@@ -185,7 +198,7 @@ export default function AdminApp({ me, initial }: { me: Me; initial: Overview | 
   /* ------------------------------------------------------------ render */
   const header = (
     <AppHeader label="Mock Exam · Admin" name={me.full_name || me.username}>
-      <Link className="btn ghost sm" href="/exam">Take the exam (test)</Link>
+      <Link className="btn ghost sm" href={"/exam?e=" + encodeURIComponent(examId)}>Take this exam (test)</Link>
     </AppHeader>
   );
   if (!data) return <div className="app-shell">{header}<main><p className="muted" style={{ padding: "40px 0" }}>Loading…</p></main></div>;
@@ -203,13 +216,25 @@ export default function AdminApp({ me, initial }: { me: Me; initial: Overview | 
           <div className="admin-head">
             <div>
               <p className="eyebrow">Instructor dashboard</p>
-              <h1>Final mock exam</h1>
+              <h1>{st.title}</h1>
+              <p className="muted" style={{ margin: "4px 0 0" }}>{st.subtitle} · {data.question_count} questions · {total} points</p>
             </div>
             <div className="toolbar" style={{ margin: 0 }}>
               <button className="btn ghost" id="refresh" type="button" onClick={() => load().then(() => toast("Up to date.")).catch((e) => toast(errMsg(e), true))}>↻ Refresh</button>
               <button className="btn" id="export" type="button" onClick={exportCsv}>Download results (CSV)</button>
             </div>
           </div>
+
+          {data.exams?.length > 1 && (
+            <div className="exam-tabs" role="tablist" aria-label="Choose an exam">
+              {data.exams.map((x) => (
+                <button key={x.id} type="button" role="tab" aria-selected={x.id === examId} className={"exam-tab" + (x.id === examId ? " on" : "")} onClick={() => switchExam(x.id)}>
+                  {x.title}<span className={"status-pill " + (x.exam_open ? "open" : "closed")}>{x.exam_open ? "Open" : "Closed"}</span>
+                </button>
+              ))}
+            </div>
+          )}
+          {!data.question_count && <p className="form-msg">This exam has no questions yet. Run its questions SQL file in Supabase (see the README).</p>}
 
           <div className="stats">
             <div className="stat"><b>{students.length}</b><span>student accounts</span></div>
@@ -228,6 +253,7 @@ export default function AdminApp({ me, initial }: { me: Me; initial: Overview | 
                 <div className="row"><label htmlFor="set-max">Attempts per student</label><input type="number" id="set-max" name="max" min={1} max={50} required defaultValue={st.max_attempts} /></div>
                 <div className="row"><label htmlFor="set-pass">Passing score (%)</label><input type="number" id="set-pass" name="pass" min={1} max={100} required defaultValue={st.pass_percent ?? 60} /></div>
                 <div className="row"><label htmlFor="set-review">Show answers after submitting</label><span className="switch"><input type="checkbox" id="set-review" name="review" defaultChecked={st.show_review} /><span /></span></div>
+                <div className="row"><label htmlFor="set-lock">Submit if the student leaves the page (new tab, Alt+Tab)</label><span className="switch"><input type="checkbox" id="set-lock" name="lock" defaultChecked={st.lock_tab ?? true} /><span /></span></div>
                 <p className={"form-msg" + (setMsg.ok ? " ok" : "")} id="set-msg">{setMsg.text}</p>
                 <button className="btn" type="submit">Save settings</button>
               </form>
@@ -299,6 +325,7 @@ export default function AdminApp({ me, initial }: { me: Me; initial: Overview | 
                                 {s.role === "admin" && <span className="flag">admin</span>}
                                 <span className={"flag " + (stv === "live" ? "warn" : stv === "done" ? "good" : "")}>{stv === "live" ? "taking now" : stv === "done" ? "submitted" : "not started"}</span>
                                 {s.locked && <span className="flag bad">locked 10 min</span>}
+                                {s.left_page && <span className="flag bad" title="At least one try was submitted because they left the exam page">left page</span>}
                               </div>
                             </td>
                             <td className="num">{s.attempts}</td>
@@ -318,7 +345,7 @@ export default function AdminApp({ me, initial }: { me: Me; initial: Overview | 
                                   {s.history.map((h, i) => (
                                     <div key={h.id} className="hist-row">
                                       <b>{h.score == null ? "in progress" : h.score + "/" + h.total}</b>
-                                      <span className="muted">#{i + 1} · {fmtDate(h.submitted_at || h.started_at)}{h.late ? " · auto" : ""}</span>
+                                      <span className="muted">#{i + 1} · {fmtDate(h.submitted_at || h.started_at)}{h.left_page ? " · left the page" : h.late ? " · auto" : ""}</span>
                                       {h.topic_scores ? <TopicBars scores={h.topic_scores} /> : <span className="muted">Deadline: in progress</span>}
                                       <div className="actions">
                                         {h.submitted_at && <button className="btn ghost sm" type="button" onClick={() => review(s, h.id)}>Review</button>}

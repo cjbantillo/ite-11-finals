@@ -1,12 +1,12 @@
 # ite-11-finals
 
-ITE 11 final-term study guide (Topics 5–8) plus a timed final mock exam with class accounts.
+ITE 11 final-term study guide (Topics 5–8) plus timed mock exams with class accounts.
 Built with Next.js (App Router) and Supabase.
 
 | Route | What it is |
 | --- | --- |
 | `/` and `/topics/5` … `/topics/8` | Study guide (static pages; topic text lives in `content/topicN.html`) |
-| `/login`, `/exam`, `/admin` | Mock exam (needs the Supabase backend) |
+| `/login`, `/exam`, `/admin` | Mock exams (need the Supabase backend). `/exam` lists the exams; `/exam?e=worded` opens one |
 
 Old addresses such as `/topic5.html` or `/login.html` redirect to the new ones.
 
@@ -22,8 +22,10 @@ npm run dev                  # http://localhost:3000
 
 1. **Create the database.** In Supabase → SQL Editor, run these files in order:
    1. `supabase/schema.sql`: tables and functions (safe to run again)
-   2. `private/questions.sql`: the 100 questions (200 points) and answer key
-   3. `private/seed_accounts.sql`: the class accounts and the admin
+   2. `private/questions.sql`: the Final Mock Exam, 100 questions (200 points) and answer key
+   3. `private/questions-worded.sql`: the Word Problems Mock Exam, 20 questions (100 points)
+   4. `private/questions-quiz8.sql`: the Topic 8 Summative Quiz, 25 questions (100 points)
+   5. `private/seed_accounts.sql`: the class accounts and the admin
 2. **Set the environment variables** in Vercel → Project → Settings → Environment Variables
    (and in `.env.local` for local dev):
    - `NEXT_PUBLIC_SUPABASE_URL`
@@ -44,18 +46,38 @@ somewhere safe.
 - One more student later: use **Add a student** in the admin page (username = their ID number).
 - You can rename students in the admin page.
 
-### The exam
+### The exams
 
-100 multiple-choice questions, 25 per topic, 2 points each: 200 points. Passing is 60% (120 points).
-The default time limit is 3 hours. Every question stays inside what the Topic 5–8 slides teach.
+Each exam has its own questions, settings, attempts and scores. Students pick one at `/exam`.
 
-To change questions, edit `private/question-bank.mjs` (the first choice of each question is the
-correct one), run `npm run build-questions`, then run the new `private/questions.sql` in Supabase.
-The builder shuffles the choices and refuses math the site can't display.
+| Exam (id) | Questions | Points | Time | Bank |
+| --- | --- | --- | --- | --- |
+| Final Mock Exam (`final`) | 100 multiple choice, 25 per topic, 2 pts each | 200 | 3 h | `private/question-bank.mjs` |
+| Word Problems Mock Exam (`worded`) | 20 word problems, 5 per topic (5–8), 5 pts each | 100 | 2 h | `private/worded-bank.mjs` |
+| Summative Quiz: Topic 8 (`quiz8`) | 25 questions on limits and derivatives, 4 pts each | 100 | 1 h | `private/quiz8-bank.mjs` |
+
+Passing is 60% for all three. Every question stays inside what the Topic 5–8 slides teach.
+
+To change questions, edit the bank (the first choice of each question is the correct one), run
+`npm run build-questions`, then run that exam's new SQL file in Supabase. Each file only replaces its own
+exam's questions and keeps the settings you changed in the admin page. The builder shuffles the choices
+and refuses math the site can't display. Question ids must be unique across all exams.
+
+### Leaving the page submits the exam
+
+While a student is taking an exam, switching to another tab, opening a new tab or window, Alt+Tab to
+another app, minimizing, or reloading or closing the page submits the exam at once with the answers so far.
+The student is warned on the exam page and before starting. If the page is closed before the submit gets
+through, the browser remembers it and submits as soon as the student resumes. Such tries are marked
+**left the page** for the student and in the admin page (and in the CSV). Turn it off per exam in the
+admin settings ("Submit if the student leaves the page").
+
+This is a deterrent, not proof: a student can still use a second device. It can also trigger by
+accident (a notification clicked, a reload), so tell students before the exam.
 
 ### Admin page
 
-Open or close the exam, set the time limit, attempts per student and passing score, and choose whether students
+Switch between the exams with the tabs at the top. For each exam: open or close it, set the time limit, attempts per student and passing score, and choose whether students
 see the answers after submitting. You can also reset passwords, delete a try (the student gets the
 attempt back), review any attempt, see which questions the class missed most, and download results as CSV.
 

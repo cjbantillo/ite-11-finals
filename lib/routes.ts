@@ -1,14 +1,15 @@
 import type { Role } from "./types";
+import { isExamPath } from "./exams";
 
 /** `next` may only ever be one of our own pages. */
 export function safeNext(v: unknown) {
-  return v === "/exam" || v === "/admin" ? v : null;
+  return isExamPath(v) || v === "/admin" ? v : null;
 }
 
 /** Where to send someone after signing in. */
 export function homeFor(role: Role, next?: string | null) {
   if (next === "/admin" && role === "admin") return "/admin";
-  if (next === "/exam") return "/exam";
+  if (isExamPath(next)) return next;
   return role === "admin" ? "/admin" : "/exam";
 }
 

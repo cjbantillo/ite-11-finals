@@ -88,6 +88,13 @@ select 'final', 'Final Mock Exam', 'Topics 5–8 · multiple choice', 1,
        s.exam_open, s.time_limit_minutes, s.max_attempts, s.show_review, s.pass_percent
   from public.exam_settings s where s.id = 1
 on conflict (id) do nothing;
+-- The other two exam pages (/exam/worded and /exam/quiz8). Their questions come from
+-- private/questions-worded.sql and private/questions-quiz8.sql; until those are run the
+-- pages load and say the exam has no questions yet.
+insert into public.exams (id, title, subtitle, sort, time_limit_minutes, pass_percent) values
+  ('worded', 'Word Problems Mock Exam', 'Topics 5–8 · word problems', 2, 120, 60),
+  ('quiz8', 'Summative Quiz: Topic 8', 'Limits & Derivatives', 3, 60, 60)
+on conflict (id) do nothing;
 
 alter table public.exam_questions add column if not exists exam_id text not null default 'final'
   references public.exams(id) on delete cascade;

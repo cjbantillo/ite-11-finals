@@ -5,6 +5,7 @@ import { AppHeader, MathText, Review, TopicBars, useDialog } from "@/components/
 import { api, errMsg, newPassword, toast } from "@/lib/client";
 import { fmtDate, pct } from "@/lib/topics";
 import { ID_PATTERN } from "@/lib/routes";
+import { examHref } from "@/lib/exams";
 import type { ExamResult, HistoryRow, Me, Overview, StudentRow, TopicScores } from "@/lib/types";
 
 type SortKey = "username" | "full_name" | "status" | "attempts" | "best" | "last_submitted";
@@ -198,7 +199,7 @@ export default function AdminApp({ me, initial, initialExam }: { me: Me; initial
   /* ------------------------------------------------------------ render */
   const header = (
     <AppHeader label="Mock Exam · Admin" name={me.full_name || me.username}>
-      <Link className="btn ghost sm" href={"/exam?e=" + encodeURIComponent(examId)}>Take this exam (test)</Link>
+      <Link className="btn ghost sm" href={examHref(examId)}>Take this exam (test)</Link>
     </AppHeader>
   );
   if (!data) return <div className="app-shell">{header}<main><p className="muted" style={{ padding: "40px 0" }}>Loading…</p></main></div>;

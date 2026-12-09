@@ -1,26 +1,13 @@
 import type { Metadata } from "next";
 import { redirect } from "next/navigation";
-import ExamApp from "./ExamApp";
-import ExamPicker from "./ExamPicker";
-import { getMe, rpcAsUser } from "@/lib/session";
-import { examIdFrom } from "@/lib/routes";
-import type { ExamInfo, ExamStatus } from "@/lib/types";
-import ServerDown from "@/components/ServerDown";
+import ExamScreen from "./ExamScreen";
+import { EXAMS, examHref } from "@/lib/exams";
 
-export const metadata: Metadata = { title: "Mock Exams" };
+export const metadata: Metadata = { title: EXAMS[0].title };
 
-/** /exam lists every exam; /exam?e=worded opens one of them. */
+/** /exam is the Final Mock Exam. The other two exams are /exam/worded and /exam/quiz8. */
 export default async function ExamPage({ searchParams }: { searchParams: Promise<Record<string, string | string[] | undefined>> }) {
-  const { me, error } = await getMe();
-  if (error) return <ServerDown message={error} />;
-  if (!me || me.must_change_password) redirect("/login?next=/exam");
-
-  const examId = examIdFrom((await searchParams).e);
-  if (!examId) {
-    const list = await rpcAsUser<ExamInfo[]>("exam_list");
-    return <ExamPicker me={me} initial={list.data ?? null} error={list.error} />;
-  }
-  const status = await rpcAsUser<ExamStatus>("exam_status", { p_exam: examId });
-  if (status.error !== undefined && !status.auth) redirect("/exam");
-  return <ExamApp key={examId} me={me} examId={examId} initialStatus={status.data ?? null} />;
+  const e = (await searchParams).e;
+  if (typeof e === "string" && e !== "final" && examHref(e) !== "/exam") redirect(examHref(e)); // old ?e= links
+  return <ExamScreen examId="final" path="/exam" />;
 }

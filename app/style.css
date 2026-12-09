@@ -497,4 +497,5 @@ h3.mh .slide-ref { font-size: 12.5px; }
 .exam-cta b { display: block; font-family: var(--serif); font-size: 26px; }
 .exam-cta span { color: #cfd5e1; }
 .exam-cta .go { background: #fff; color: var(--ink); font-weight: 700; padding: 10px 20px; border-radius: 999px; white-space: nowrap; }
+.exam-cta { display: grid; gap: 12px; }
 @media (max-width: 640px) { .exam-cta a { grid-template-columns: 1fr; } }

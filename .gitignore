@@ -8,3 +8,7 @@ next-env.d.ts
 .vercel
 .env.local
 .env 
+
+# Supabase CLI local state (contains local keys)
+supabase/.temp/
+supabase/.branches/

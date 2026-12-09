@@ -7,7 +7,7 @@ import type { Role } from "@/lib/types";
 
 // The only database functions the pages may call through `call`. Each one checks the session token itself.
 const ALLOWED = new Set([
-  "me", "exam_list", "exam_status", "start_exam", "save_answers", "submit_exam", "review_attempt",
+  "me", "exam_status", "start_exam", "save_answers", "submit_exam", "review_attempt",
   "admin_overview", "admin_update_settings", "admin_reset_password", "admin_rename",
   "admin_create_account", "admin_delete_attempt",
 ]);

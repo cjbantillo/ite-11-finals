@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { EXAMS } from "@/lib/exams";
 import GuideHeader from "@/components/GuideHeader";
 
 const CARDS = [
@@ -41,10 +42,12 @@ export default function Home() {
       </div>
 
       <section className="exam-cta">
-        <Link href="/login">
-          <div><b>Ready? Take the final mock exam.</b><span>100 timed multiple-choice questions from Topics 5–8 (25 per topic), 200 points, passing is 60%. Sign in with your class account to see your score by topic and review every answer.</span></div>
-          <span className="go">Sign in to start →</span>
-        </Link>
+        {EXAMS.map((x) => (
+          <Link key={x.id} href={"/login?next=" + encodeURIComponent(x.href)}>
+            <div><b>{x.title}</b><span>{x.blurb}. Timed, passing is 60%. Sign in with your ID number to see your score by topic and review every answer.</span></div>
+            <span className="go">Start →</span>
+          </Link>
+        ))}
       </section>
 
       <section className="how">

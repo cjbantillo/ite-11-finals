@@ -6,7 +6,10 @@ Built with Next.js (App Router) and Supabase.
 | Route | What it is |
 | --- | --- |
 | `/` and `/topics/5` … `/topics/8` | Study guide (static pages; topic text lives in `content/topicN.html`) |
-| `/login`, `/exam`, `/admin` | Mock exams (need the Supabase backend). `/exam` lists the exams; `/exam?e=worded` opens one |
+| `/exam` | Final Mock Exam (200 points) |
+| `/exam/worded` | Word Problems Mock Exam (100 points) |
+| `/exam/quiz8` | Summative Quiz: Topic 8 (100 points) |
+| `/login`, `/admin` | Sign-in and instructor page. The exam pages need the Supabase backend |
 
 Old addresses such as `/topic5.html` or `/login.html` redirect to the new ones.
 
@@ -48,7 +51,7 @@ somewhere safe.
 
 ### The exams
 
-Each exam has its own questions, settings, attempts and scores. Students pick one at `/exam`.
+Each exam is its own page with its own questions, settings, attempts and scores. Tabs at the top of each page switch between the three.
 
 | Exam (id) | Questions | Points | Time | Bank |
 | --- | --- | --- | --- | --- |

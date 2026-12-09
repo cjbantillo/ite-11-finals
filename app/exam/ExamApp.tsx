@@ -4,6 +4,7 @@ import Link from "next/link";
 import { AppHeader, MathText, Review, TopicBars, useDialog } from "@/components/ui";
 import { api, errMsg, toast } from "@/lib/client";
 import { TOPICS, TOPIC_NUMBERS, fmtDate, fmtDuration, pct } from "@/lib/topics";
+import { EXAMS } from "@/lib/exams";
 import type { ExamResult, ExamStatus, Me, Question, StartedExam } from "@/lib/types";
 
 type Exam = { id: number; questions: Question[]; answers: Record<string, number>; flags: number[]; deadline: number };
@@ -271,7 +272,6 @@ export default function ExamApp({ me, examId, initialStatus }: { me: Me; examId:
   return (
     <div className="app-shell">
       <AppHeader label={status?.title || "Mock Exam"} name={me.full_name || me.username} hidden={!!taking}>
-        <Link className="btn ghost sm" href="/exam">All exams</Link>
         {isAdmin && <Link className="btn ghost sm" id="admin-link" href="/admin">Admin</Link>}
       </AppHeader>
 
@@ -291,6 +291,13 @@ export default function ExamApp({ me, examId, initialStatus }: { me: Me; examId:
       )}
 
       <main>
+        {!taking && (
+          <nav className="exam-tabs page-tabs" aria-label="Exams">
+            {EXAMS.map((x) => (
+              <Link key={x.id} href={x.href} className={"exam-tab" + (x.id === examId ? " on" : "")} aria-current={x.id === examId ? "page" : undefined}>{x.short}</Link>
+            ))}
+          </nav>
+        )}
         {view === "loading" && <p className="muted" id="loading" style={{ padding: "40px 0" }}>Loading…</p>}
         {view === "dash" && status && <Dashboard status={status} isAdmin={isAdmin} firstName={firstName} onStart={startOrResume} onReview={openReview} />}
         {taking && !exam.questions.length && (
@@ -486,7 +493,6 @@ function Result({ shown, onBack, passPercent }: { shown: Shown; onBack: () => vo
           <div id="r-bars"><TopicBars scores={r.topic_scores} /></div>
           <div className="result-actions">
             <button className="btn" id="back-dash" type="button" onClick={onBack}>← Back to my attempts</button>
-            <Link className="btn ghost" href="/exam">All exams</Link>
           </div>
         </div>
       </div>

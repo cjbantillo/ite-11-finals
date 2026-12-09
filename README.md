@@ -29,6 +29,9 @@ npm run dev                  # http://localhost:3000
    3. `private/questions-worded.sql`: the Word Problems Mock Exam, 20 questions (100 points)
    4. `private/questions-quiz8.sql`: the Topic 8 Summative Quiz, 25 questions (100 points)
    5. `private/seed_accounts.sql`: the class accounts and the admin
+
+   Not sure what you've already run? Paste `supabase/check.sql` into the SQL Editor. It changes
+   nothing and lists every step as OK or MISSING, with the file to run next to each missing one.
 2. **Set the environment variables** in Vercel → Project → Settings → Environment Variables
    (and in `.env.local` for local dev):
    - `NEXT_PUBLIC_SUPABASE_URL`
